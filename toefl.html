@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEFL PBT Prep Studio — Complete Guide &amp; Barron's</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .underline-part {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+    .underline-part:hover { background-color: #e0e7ff; color: #3730a3; }
+    .underline-part.selected { background-color: #4f46e5; color: #ffffff; text-decoration-color: #ffffff; }
+    .underline-part.correct { background-color: #16a34a; color: #ffffff; text-decoration-color: #ffffff; }
+    .underline-part.wrong { background-color: #dc2626; color: #ffffff; text-decoration-color: #ffffff; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-sm">
+            TP
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">TOEFL PBT Prep Studio</h1>
+            <p class="text-xs text-slate-500 hidden sm:block">Bruce Rogers &amp; Barron's Strategies</p>
+          </div>
+        </div>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-1" id="desktop-nav">
+          <button data-tab="study-plan" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+            <i data-lucide="calendar-check" class="w-4 h-4"></i> Lộ trình 10 buổi
+          </button>
+          <button data-tab="skill-drills" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+            <i data-lucide="book-open" class="w-4 h-4"></i> Skill Drills
+          </button>
+          <button data-tab="vocab" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-4 h-4"></i> Vocab &amp; Idioms
+          </button>
+          <button data-tab="twe" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+            <i data-lucide="pen-tool" class="w-4 h-4"></i> TWE Writing
+          </button>
+          <button data-tab="mock-exam" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+            <i data-lucide="award" class="w-4 h-4"></i> Mock &amp; ETS Score
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Mở menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Nav -->
+      <div id="mobile-nav" class="hidden md:hidden pb-3 pt-1 border-t border-slate-100 flex flex-col gap-1">
+        <button data-tab="study-plan" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i> Lộ trình 10 buổi
+        </button>
+        <button data-tab="skill-drills" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+          <i data-lucide="book-open" class="w-4 h-4"></i> Skill Drills
+        </button>
+        <button data-tab="vocab" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+          <i data-lucide="layers" class="w-4 h-4"></i> Vocab &amp; Idioms
+        </button>
+        <button data-tab="twe" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+          <i data-lucide="pen-tool" class="w-4 h-4"></i> TWE Writing
+        </button>
+        <button data-tab="mock-exam" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+          <i data-lucide="award" class="w-4 h-4"></i> Mock &amp; ETS Score
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 transition-opacity">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- TAB 1: STUDY PLAN (Lộ trình 10 buổi) -->
+    <section id="tab-study-plan" class="tab-panel space-y-6">
+      <div class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-6 text-white shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-1 bg-white/20 rounded-full text-xs font-semibold mb-2">Study Plan Mode</span>
+            <h2 class="text-xl sm:text-2xl font-bold">Lộ trình 10 buổi cấp tốc TOEFL PBT</h2>
+            <p class="text-indigo-100 text-sm mt-1">Tích hợp hệ thống 4 phần chuẩn ETS từ Complete Guide &amp; Barron's.</p>
+          </div>
+          <div class="bg-white/15 backdrop-blur-sm rounded-xl p-4 min-w-[180px]">
+            <div class="text-xs text-indigo-100">Tiến độ hoàn thành</div>
+            <div class="text-2xl font-bold mt-0.5" id="plan-progress-text">0 / 10 buổi</div>
+            <div class="w-full bg-white/25 h-2 rounded-full mt-2 overflow-hidden">
+              <div id="plan-progress-bar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Database Schema / Modules Overview -->
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-3">Cấu trúc 4 phần thi chuẩn ETS (Database Modules)</h3>
+        <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- 10-Session Cards -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500">Chi tiết 10 buổi học</h3>
+          <button id="reset-plan-btn" class="text-xs text-slate-500 hover:text-rose-600 underline">Đặt lại tiến độ</button>
+        </div>
+        <div id="sessions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Mistake Review Panel (Session 9) -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="rotate-ccw" class="w-5 h-5 text-amber-500"></i>
+              Buổi 9: Mistake Review (Kho câu làm sai)
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Tự động lưu các câu bạn trả lời sai ở Skill Drills để ôn tập lại.</p>
+          </div>
+          <button id="clear-mistakes-btn" class="text-xs px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50">Xóa danh sách lỗi</button>
+        </div>
+        <div id="mistakes-container" class="text-sm text-slate-600"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SKILL DRILLS -->
+    <section id="tab-skill-drills" class="tab-panel hidden space-y-6">
+      <!-- Drill Selector Pills -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2" id="drill-selector">
+          <button data-drill="listening" class="drill-tab px-3.5 py-2 rounded-xl text-sm font-medium transition-colors">1. Listening Part A</button>
+          <button data-drill="structure" class="drill-tab px-3.5 py-2 rounded-xl text-sm font-medium transition-colors">2. Structure Part A</button>
+          <button data-drill="written" class="drill-tab px-3.5 py-2 rounded-xl text-sm font-medium transition-colors">3. Written Expression (Part B)</button>
+          <button data-drill="reading" class="drill-tab px-3.5 py-2 rounded-xl text-sm font-medium transition-colors">4. Reading Comprehension</button>
+        </div>
+        <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl" id="drill-step-tabs">
+          <button data-step="tactics" class="step-btn px-3 py-1.5 rounded-lg text-xs font-semibold">1. Tactics</button>
+          <button data-step="sample" class="step-btn px-3 py-1.5 rounded-lg text-xs font-semibold">2. Sample &amp; Exercise</button>
+        </div>
+      </div>
+
+      <!-- Drill Content Area -->
+      <div id="drill-content"></div>
+    </section>
+
+    <!-- TAB 3: VOCAB & IDIOMS -->
+    <section id="tab-vocab" class="tab-panel hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Deck: idioms_listening_01</span>
+            <h2 class="text-xl font-bold text-slate-900">Idioms in Daily Conversations</h2>
+            <p class="text-sm text-slate-500">Học qua Flashcards, kiểm tra trắc nghiệm chọn đáp án hoặc nối từ Matching.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl" id="vocab-mode-tabs">
+              <button data-vmode="flashcard" class="vmode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Flashcards</button>
+              <button data-vmode="quiz" class="vmode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Chọn đáp án</button>
+              <button data-vmode="matching" class="vmode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Matching nối</button>
+            </div>
+            <button id="add-card-toggle" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-sm font-medium hover:bg-indigo-100">+ Thêm thẻ mới</button>
+          </div>
+        </div>
+
+        <!-- Add Card Inline Form -->
+        <form id="add-card-form" class="hidden mb-6 p-4 bg-slate-50 border border-slate-200 rounded-xl grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="text" id="new-term" placeholder="Thành ngữ / Từ vựng (VD: break a leg)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" required />
+          <input type="text" id="new-meaning" placeholder="Nghĩa tiếng Việt" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" required />
+          <input type="text" id="new-example" placeholder="Câu ví dụ tiếng Anh" class="px-3 py-2 rounded-lg border border-slate-300 text-sm sm:col-span-2" required />
+          <div class="sm:col-span-2 flex justify-end gap-2">
+            <button type="button" id="cancel-add-card" class="px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-200 rounded-lg">Hủy</button>
+            <button type="submit" class="px-4 py-1.5 text-sm bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700">Lưu vào Deck</button>
+          </div>
+        </form>
+
+        <!-- Sub-view 1: Flashcard 3D Container -->
+        <div id="vocab-view-flashcard" class="max-w-xl mx-auto">
+          <div class="flex justify-end mb-3">
+            <span id="card-counter" class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg">1 / 6</span>
+          </div>
+          <div id="flashcard" class="perspective-1000 cursor-pointer h-64 sm:h-72 select-none">
+            <div id="flashcard-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+              <!-- Front -->
+              <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-indigo-50 to-white border-2 border-indigo-100 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-sm">
+                <span class="text-xs font-semibold uppercase tracking-wider text-indigo-500 mb-3">Term / Idiom</span>
+                <div id="fc-term" class="text-2xl sm:text-3xl font-bold text-slate-900"></div>
+                <span id="fc-status-badge" class="mt-4 text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Chưa ôn</span>
+                <p class="text-xs text-slate-400 mt-4">Nhấn để xem nghĩa</p>
+              </div>
+              <!-- Back -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-sm">
+                <span class="text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-2">Nghĩa &amp; Ví dụ</span>
+                <div id="fc-meaning" class="text-lg sm:text-xl font-bold text-white mb-3"></div>
+                <p id="fc-example" class="text-sm text-indigo-100 italic mb-3"></p>
+                <span id="fc-source" class="text-xs text-indigo-300/80"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spaced Repetition Controls -->
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <button id="prev-card-btn" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-medium hover:bg-slate-50 flex items-center gap-1">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> Trước
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button data-srs="again" class="srs-btn px-3 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-100">Học lại</button>
+              <button data-srs="good" class="srs-btn px-3 py-2 rounded-xl bg-amber-50 text-amber-700 text-xs font-semibold hover:bg-amber-100">Tạm nhớ</button>
+              <button data-srs="mastered" class="srs-btn px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-semibold hover:bg-emerald-100">Đã thuộc</button>
+            </div>
+
+            <button id="next-card-btn" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-medium hover:bg-slate-50 flex items-center gap-1">
+              Sau <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-view 2: Vocab Multiple-Choice Quiz -->
+        <div id="vocab-view-quiz" class="hidden max-w-2xl mx-auto space-y-5"></div>
+
+        <!-- Sub-view 3: Vocab Matching Pairs -->
+        <div id="vocab-view-matching" class="hidden space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TWE WRITING -->
+    <section id="tab-twe" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left: Outline Templates & Timer -->
+        <div class="space-y-4">
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Thời gian làm bài (30 phút)</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-medium">Section 4</span>
+            </div>
+            <div id="twe-timer-display" class="text-4xl font-extrabold text-slate-900 tabular-nums tracking-tight">30:00</div>
+            <div class="flex items-center gap-2 mt-4">
+              <button id="twe-start-btn" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">Bắt đầu</button>
+              <button id="twe-pause-btn" class="py-2 px-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:bg-slate-50">Tạm dừng</button>
+              <button id="twe-reset-btn" class="py-2 px-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:bg-slate-50">Đặt lại</button>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <h3 class="font-bold text-slate-900">Khung dàn ý chuẩn TWE</h3>
+            <div class="flex gap-2">
+              <button data-tpl="A" class="tpl-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold border transition-colors">Dạng A: Contrast</button>
+              <button data-tpl="B" class="tpl-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold border transition-colors">Dạng B: Importance</button>
+            </div>
+            <div id="twe-template-body" class="text-xs text-slate-600 space-y-2 bg-slate-50 p-3.5 rounded-xl border border-slate-100"></div>
+            <button id="insert-outline-btn" class="w-full py-2 px-3 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
+              Chèn khung dàn ý vào bài viết
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Essay Editor -->
+        <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Test of Written English (TWE) Editor</h2>
+              <p class="text-xs text-slate-500">Mục tiêu chuẩn: 200 – 300 từ trong 30 phút.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="text-right">
+                <div class="text-xs text-slate-500">Số từ</div>
+                <div id="twe-word-count" class="text-lg font-bold text-indigo-600">0 từ</div>
+              </div>
+              <button id="twe-save-btn" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Lưu bài</button>
+            </div>
+          </div>
+
+          <div class="w-full bg-slate-100 h-2 rounded-full mb-4 overflow-hidden">
+            <div id="twe-word-bar" class="bg-indigo-600 h-full transition-all duration-200" style="width: 0%"></div>
+          </div>
+
+          <textarea id="twe-editor" rows="16" placeholder="Nhập bài luận tiếng Anh của bạn tại đây..." class="w-full flex-1 p-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm leading-relaxed resize-y"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MOCK EXAM & ETS SCORE CALCULATOR -->
+    <section id="tab-mock-exam" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Left: ETS Score Calculator -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">ETS Conversion Logic</span>
+            <h2 class="text-xl font-bold text-slate-900">Tính điểm TOEFL PBT &amp; Quy đổi iBT</h2>
+            <p class="text-xs text-slate-500 mt-1">Áp dụng quy tắc tối thiểu 25% số câu mỗi phần và công thức chuẩn ETS.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-1">
+                <label for="raw-listening">Section 1: Listening (0 – 50 câu đúng)</label>
+                <span id="val-listening" class="font-bold text-indigo-600">35</span>
+              </div>
+              <input id="raw-listening" type="range" min="0" max="50" value="35" class="w-full accent-indigo-600" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-1">
+                <label for="raw-structure">Section 2: Structure (0 – 40 câu đúng)</label>
+                <span id="val-structure" class="font-bold text-indigo-600">30</span>
+              </div>
+              <input id="raw-structure" type="range" min="0" max="40" value="30" class="w-full accent-indigo-600" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-1">
+                <label for="raw-reading">Section 3: Reading (0 – 50 câu đúng)</label>
+                <span id="val-reading" class="font-bold text-indigo-600">40</span>
+              </div>
+              <input id="raw-reading" type="range" min="0" max="50" value="40" class="w-full accent-indigo-600" />
+            </div>
+          </div>
+
+          <!-- Score Output Card -->
+          <div id="ets-result-card" class="rounded-2xl p-5 bg-slate-900 text-white space-y-4"></div>
+        </div>
+
+        <!-- Right: Quick Mini-Mock Quiz -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Mini-Mock Challenge</span>
+            <h2 class="text-xl font-bold text-slate-900">Kiểm tra nhanh 4 câu mẫu chuẩn</h2>
+            <p class="text-xs text-slate-500 mt-1">Tổng hợp 4 dạng bài (Listening, Structure, Written Expression, Reading) để test nhanh.</p>
+          </div>
+
+          <div id="mini-mock-container" class="space-y-4"></div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+            <span id="mini-mock-score" class="text-sm font-semibold text-slate-700">Chưa chấm điểm</span>
+            <div class="flex gap-2">
+              <button id="mini-mock-reset" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold hover:bg-slate-50">Làm lại</button>
+              <button id="mini-mock-submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">Chấm điểm</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    TOEFL PBT Prep Studio • Dựa trên khung kiến trúc Complete Guide (Bruce Rogers) &amp; Barron's TOEFL Strategies
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. DATA SCHEMA & QUESTION BANK (FROM SPEC)
+    // ==========================================
+    const DATABASE_SCHEMA = {
+      modules: [
+        { id: "mod_listening", section: 1, title: "Listening Comprehension", time_limit_seconds: 2100, total_questions: 50 },
+        { id: "mod_structure", section: 2, title: "Structure and Written Expression", time_limit_seconds: 1500, total_questions: 40 },
+        { id: "mod_reading", section: 3, title: "Reading Comprehension", time_limit_seconds: 3300, total_questions: 50 },
+        { id: "mod_twe", section: 4, title: "Test of Written English (TWE)", time_limit_seconds: 1800, total_questions: 1 }
+      ]
+    };
+
+    const STUDY_SESSIONS = [
+      { id: 1, title: "Buổi 1–3: Listening Part A, B, C + Idioms", desc: "Listening Part A (Lessons 1–5) → Part B (Lessons 11–12 + Mini-Test 2) → Part C (Lessons 14–16 + Mini-Test 3) + Học Idioms.", targetTab: "skill-drills", targetDrill: "listening" },
+      { id: 2, title: "Buổi 4–6: Structure & Written Expression", desc: "Structure (Lessons 17–23) → Written Expression (Lessons 32–37) → Làm tổng hợp Mini-Test 4, 5, 6.", targetTab: "skill-drills", targetDrill: "structure" },
+      { id: 3, title: "Buổi 7–8: Reading Comprehension & Vocab", desc: "Reading Comprehension (Lessons 44–48) → Làm Mini-Test 8 + Học bộ từ vựng Vocabulary Building.", targetTab: "skill-drills", targetDrill: "reading" },
+      { id: 4, title: "Buổi 9: Mistake Review Mode", desc: "Tự động lọc toàn bộ câu làm sai từ Buổi 1–8 để làm lại và ghi nhớ lỗi.", targetTab: "study-plan", targetDrill: null },
+      { id: 5, title: "Buổi 10: Full Mock Exam & TWE", desc: "Mở khóa Full Mock Exam (Practice Test 1 hoặc 2) có bấm giờ thật + Viết luận TWE 30 phút.", targetTab: "mock-exam", targetDrill: null }
+    ];
+
+    const DRILL_DATA = {
+      listening: {
+        lessonTitle: "Listening - Part A (Lesson 1: Anticipating Questions)",
+        tactics: [
+          { label: "Quy tắc vàng", text: "Giữa mỗi hội thoại ngắn có 12 giây nghỉ. Hãy chọn đáp án ngay và dùng thời gian còn lại đọc lướt 4 lựa chọn của câu kế tiếp để đoán trước chủ đề và câu hỏi." },
+          { label: "Mẹo nhận diện", text: "Nếu 4 đáp án bắt đầu bằng động từ đuôi -ing (VD: Buying groceries, Cooking breakfast), câu hỏi gần như chắc chắn là \"What are they probably doing?\"." }
+        ],
+        question: {
+          question_id: "L01_Q01",
+          lesson_id: "lesson_01",
+          type: "listening_dialog",
+          pause_after_seconds: 12,
+          transcript: {
+            speaker_1: "F1: Professor Petrakis said that Mark Twain was his favorite writer.",
+            speaker_2: "M1: When did he say that?",
+            question_voice: "M2: What does the man want to know?"
+          },
+          options: [
+            { key: "A", text: "When Mark Twain lived." },
+            { key: "B", text: "What the professor said about Mark Twain." },
+            { key: "C", text: "When the professor made his remark." },
+            { key: "D", text: "What books Mark Twain wrote." }
+          ],
+          correct_answer: "C",
+          explanation: "Người nói thứ hai hỏi 'When did he say that?' (Ông ấy nói điều đó khi nào?), nghĩa là muốn biết thời điểm giáo sư đưa ra nhận xét (made his remark)."
+        }
+      },
+      structure: {
+        lessonTitle: "Structure - Part A (Lesson 27: Parallel Structures)",
+        tactics: [
+          { label: "Quy tắc", text: "Các thành phần liệt kê nối với nhau bằng liên từ (and, but, or) hoặc dấu phẩy (A, B, and C) phải cùng từ loại hoặc cấu trúc ngữ pháp (cùng là danh từ, cùng là V-ing, hoặc cùng là mệnh đề)." }
+        ],
+        question: {
+          question_id: "S27_Q01",
+          lesson_id: "lesson_27",
+          type: "multiple_choice_blank",
+          prompt: "Insects provide many beneficial services, such as ______, breaking down deadwood, and pollinating plants.",
+          options: [
+            { key: "A", text: "they condition soils" },
+            { key: "B", text: "to condition soil" },
+            { key: "C", text: "conditioning the soil" },
+            { key: "D", text: "soil conditioned" }
+          ],
+          correct_answer: "C",
+          explanation: "Phía sau có hai cụm danh động từ 'breaking down...' và 'pollinating...', nên chỗ trống cũng cần một cụm V-ing để đảm bảo cấu trúc song song."
+        }
+      },
+      written: {
+        lessonTitle: "Written Expression - Part B (Error Identification)",
+        tactics: [
+          { label: "Chiến thuật làm bài", text: "Đọc lướt cả câu để nắm cấu trúc chính (Chủ ngữ - Động từ). Kiểm tra từng cụm gạch chân A, B, C, D trực tiếp trên màn hình. Chú ý động từ khuyết thiếu, hòa hợp chủ vị và từ loại." }
+        ],
+        question: {
+          question_id: "PT1_S2_Q16",
+          lesson_id: "practice_test_1",
+          type: "error_identification",
+          sentence_parts: [
+            { text: "Lenses ", underline: null },
+            { text: "may to have", underline: "A" },
+            { text: " ", underline: null },
+            { text: "either", underline: "B" },
+            { text: " ", underline: null },
+            { text: "concave", underline: "C" },
+            { text: " or ", underline: null },
+            { text: "convex", underline: "D" },
+            { text: " shapes.", underline: null }
+          ],
+          correct_answer: "A",
+          correction: "may have",
+          explanation: "Sau động từ khuyết thiếu 'may' phải là động từ nguyên mẫu không 'to' (bare infinitive)."
+        }
+      },
+      reading: {
+        lessonTitle: "Reading Comprehension (Lessons 44–48)",
+        tactics: [
+          { label: "Chiến thuật Split-Screen", text: "Đọc câu hỏi trước để xác định từ khóa hoặc số dòng (Line 5, 10, 15...). Sau đó đối chiếu trực tiếp sang cột đoạn văn bên trái để tìm câu trả lời chính xác." }
+        ],
+        passage: {
+          passage_id: "R_PASSAGE_01",
+          title: "The North American Tomahawk",
+          lines: [
+            "A tomahawk is a small ax used as a tool and a weapon by the North American Indian",
+            "tribes. An average tomahawk was not very long and did not weigh a great deal. Originally,",
+            "the head of the tomahawk was made of a shaped stone or an animal bone and was mounted on",
+            "a wooden handle. After the arrival of the European settlers, the Indians began to use toma-",
+            "hawks with iron heads. Indian males and females of all ages used tomahawks to chop and cut",
+            "wood, pound stakes into the ground to put up wigwams, and do many other chores. Indian",
+            "warriors relied on tomahawks as weapons and even threw them at their enemies. Some types",
+            "of tomahawks were used in religious ceremonies. Contemporary American idioms reflect",
+            "this aspect of American heritage."
+          ],
+          questions: [
+            {
+              question_id: "R01_Q01",
+              skill_tag: "factual_detail",
+              prompt: "Early tomahawk heads were made of",
+              options: [
+                { key: "A", text: "stone or bone" },
+                { key: "B", text: "wood or sticks" },
+                { key: "C", text: "European iron" },
+                { key: "D", text: "religious weapons" }
+              ],
+              correct_answer: "A",
+              evidence_lines: [2, 3],
+              explanation: "Dòng 2-3 nêu rõ: 'Originally, the head of the tomahawk was made of a shaped stone or an animal bone'."
+            }
+          ]
+        }
+      }
+    };
+
+    const INITIAL_FLASHCARDS = [
+      {
+        id: "card_1",
+        term: "put (a town) on the map",
+        meaning: "Làm cho một nơi trở nên nổi tiếng, được nhiều người biết đến",
+        example: "That golf tournament really put our little town on the map.",
+        source: "Complete Guide - Practice Test 1",
+        status: "new"
+      },
+      {
+        id: "card_2",
+        term: "in hot water",
+        meaning: "Gặp rắc rối lớn (was in trouble)",
+        example: "He found himself in hot water after missing the deadline.",
+        source: "Complete Guide - Exercise 4.1",
+        status: "new"
+      },
+      {
+        id: "card_3",
+        term: "hit the books",
+        meaning: "Học bài chăm chỉ (study hard)",
+        example: "I can't go out tonight; I really need to hit the books for the exam.",
+        source: "Complete Guide - Listening Mini-Lesson",
+        status: "new"
+      },
+      {
+        id: "card_4",
+        term: "under the weather",
+        meaning: "Cảm thấy không khỏe, hơi ốm (feeling slightly ill)",
+        example: "She's been feeling a bit under the weather since yesterday.",
+        source: "Barron's TOEFL Strategies - Idioms",
+        status: "new"
+      },
+      {
+        id: "card_5",
+        term: "call it a day",
+        meaning: "Dừng làm việc/học tập trong ngày (stop working for the day)",
+        example: "We've been studying for four hours—let's call it a day.",
+        source: "Complete Guide - Listening Mini-Lesson",
+        status: "new"
+      },
+      {
+        id: "card_6",
+        term: "on the fence",
+        meaning: "Lưỡng lự, chưa quyết định được (undecided)",
+        example: "He's still on the fence about which university to attend.",
+        source: "Barron's TOEFL Strategies - Idioms",
+        status: "new"
+      }
+    ];
+
+    const TWE_TEMPLATES = {
+      A: {
+        title: "Dạng A: Contrast / Opinion (Đối chiếu quan điểm)",
+        paragraphs: [
+          "Paragraph 1 (Intro): Giới thiệu 2 mặt của vấn đề + bối cảnh ngắn gọn.",
+          "Paragraph 2 (Body 1): Phân tích mặt tiêu cực + ví dụ cụ thể.",
+          "Paragraph 3 (Body 2): Phân tích mặt tích cực + ví dụ cụ thể.",
+          "Paragraph 4 (Conclusion): Nêu quan điểm cá nhân + lý do cốt lõi."
+        ],
+        scaffold: "In today's society, there is an ongoing debate regarding...\n\nOn the one hand, some people argue that... For example, ...\n\nOn the other hand, others believe that... For instance, ...\n\nIn conclusion, while there are valid arguments on both sides, I personally believe that..."
+      },
+      B: {
+        title: "Dạng B: Explain Importance (Giải thích tầm quan trọng)",
+        paragraphs: [
+          "Paragraph 1 (Intro): Nêu tên phát minh/sự kiện lựa chọn và lý do chọn.",
+          "Paragraph 2 (Body 1): Khía cạnh quan trọng thứ nhất + ví dụ.",
+          "Paragraph 3 (Body 2): Khía cạnh quan trọng thứ hai + ví dụ.",
+          "Paragraph 4 (Conclusion): Tóm tắt lại 2 ý chính."
+        ],
+        scaffold: "Throughout human history, few inventions/events have had as profound an impact as...\n\nFirst and foremost, it plays a crucial role in... For example, ...\n\nFurthermore, another significant benefit is that... For instance, ...\n\nTo summarize, because of its influence on both... and..., this remains one of the most important developments."
+      }
+    };
+
+    // ==========================================
+    // 2. ETS SCORE CONVERSION LOGIC
+    // ==========================================
+    const SCORE_ANCHORS = {
+      listening: [[0, 31], [25, 48], [30, 51], [35, 54], [40, 58], [45, 63], [50, 68]],
+      structure: [[0, 31], [15, 41], [20, 45], [25, 50], [30, 55], [35, 61], [40, 68]],
+      reading:   [[0, 31], [25, 45], [30, 48], [35, 52], [40, 56], [45, 61], [50, 67]]
+    };
+
+    function interpolateScore(section, raw) {
+      const anchors = SCORE_ANCHORS[section];
+      for (let i = 0; i < anchors.length - 1; i++) {
+        const [x0, y0] = anchors[i];
+        const [x1, y1] = anchors[i + 1];
+        if (raw >= x0 && raw <= x1) {
+          return Math.round(y0 + ((raw - x0) / (x1 - x0)) * (y1 - y0));
+        }
+      }
+      return anchors[anchors.length - 1][1];
+    }
+
+    function convertPBTtoIBT(pbt) {
+      if (pbt >= 677) return 120;
+      if (pbt >= 650) return 115;
+      if (pbt >= 620) return 105;
+      if (pbt >= 600) return 100;
+      if (pbt >= 570) return 90;
+      if (pbt >= 550) return 80;
+      if (pbt >= 523) return 70;
+      if (pbt >= 497) return 60;
+      if (pbt >= 463) return 50;
+      return 40;
+    }
+
+    function calculateTOEFLPBTScore(raw) {
+      if (raw.listening < 13 || raw.structure < 10 || raw.reading < 13) {
+        return { status: "INCOMPLETE", message: "Cần hoàn thành ít nhất 25% số câu mỗi phần (Listening ≥ 13, Structure ≥ 10, Reading ≥ 13)." };
+      }
+      const s1 = interpolateScore("listening", raw.listening);
+      const s2 = interpolateScore("structure", raw.structure);
+      const s3 = interpolateScore("reading", raw.reading);
+      const totalPBT = Math.round(((s1 + s2 + s3) * 10) / 3);
+      return {
+        status: "COMPLETED",
+        scaledScores: { listening: s1, structure: s2, reading: s3 },
+        totalPBT,
+        estimatedIBT: convertPBTtoIBT(totalPBT)
+      };
+    }
+
+    // ==========================================
+    // 3. STATE MANAGEMENT & STORAGE
+    // ==========================================
+    const STORAGE_KEY = "toefl_pbt_prep_v1";
+    const defaultState = {
+      activeTab: "study-plan",
+      activeDrill: "listening",
+      activeDrillStep: "sample",
+      completedSessions: [],
+      mistakes: [],
+      flashcards: INITIAL_FLASHCARDS,
+      currentCardIdx: 0,
+      isFlipped: false,
+      tweTemplate: "A",
+      tweText: "",
+      drillAnswers: {},
+      showTranscript: false,
+      showEvidence: false,
+      miniMockAnswers: {},
+      miniMockSubmitted: false
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return { ...defaultState, ...JSON.parse(saved) };
+      } catch (e) {}
+      return { ...defaultState };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let state = loadState();
+    let pauseInterval = null;
+    let tweInterval = null;
+    let tweSecondsLeft = 1800;
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2500);
+    }
+
+    // ==========================================
+    // 4. TAB NAVIGATION
+    // ==========================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
+      document.getElementById(`tab-${tabId}`).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add("bg-indigo-50", "text-indigo-700");
+          btn.classList.remove("text-slate-600", "hover:bg-slate-100");
+        } else {
+          btn.classList.remove("bg-indigo-50", "text-indigo-700");
+          btn.classList.add("text-slate-600", "hover:bg-slate-100");
+        }
+      });
+      document.getElementById("mobile-nav").classList.add("hidden");
+      if (tabId === "study-plan") renderStudyPlan();
+      if (tabId === "skill-drills") renderSkillDrills();
+      if (tabId === "vocab") renderVocabModule();
+      if (tabId === "twe") renderTWE();
+      if (tabId === "mock-exam") renderMockAndETS();
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-nav").classList.toggle("hidden");
+    });
+
+    // ==========================================
+    // 5. RENDER STUDY PLAN
+    // ==========================================
+    function renderStudyPlan() {
+      const modGrid = document.getElementById("modules-grid");
+      modGrid.innerHTML = DATABASE_SCHEMA.modules.map(m => {
+        const mins = Math.round(m.time_limit_seconds / 60);
+        return `
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+            <div class="flex items-center justify-between text-xs font-semibold text-indigo-600 mb-1">
+              <span>Section ${m.section}</span>
+              <span>${mins} phút</span>
+            </div>
+            <div class="font-bold text-slate-900 text-sm">${m.title}</div>
+            <div class="text-xs text-slate-500 mt-1">${m.total_questions} câu hỏi</div>
+          </div>
+        `;
+      }).join("");
+
+      const completedCount = state.completedSessions.length;
+      const pct = Math.round((completedCount / STUDY_SESSIONS.length) * 100);
+      document.getElementById("plan-progress-text").textContent = `${completedCount * 2} / 10 buổi`;
+      document.getElementById("plan-progress-bar").style.width = `${pct}%`;
+
+      const list = document.getElementById("sessions-list");
+      list.innerHTML = STUDY_SESSIONS.map(s => {
+        const done = state.completedSessions.includes(s.id);
+        return `
+          <div class="bg-white border ${done ? "border-emerald-300 bg-emerald-50/30" : "border-slate-200"} rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <input type="checkbox" data-session-id="${s.id}" ${done ? "checked" : ""} class="session-checkbox mt-1 w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm ${done ? "line-through text-slate-400" : ""}">${s.title}</h4>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">${s.desc}</p>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button data-goto-tab="${s.targetTab}" data-goto-drill="${s.targetDrill || ""}" class="goto-session-btn px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-semibold hover:bg-indigo-100">
+                Mở bài học →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".session-checkbox").forEach(cb => {
+        cb.addEventListener("change", (e) => {
+          const id = Number(e.target.dataset.sessionId);
+          if (e.target.checked) {
+            if (!state.completedSessions.includes(id)) state.completedSessions.push(id);
+          } else {
+            state.completedSessions = state.completedSessions.filter(x => x !== id);
+          }
+          saveState();
+          renderStudyPlan();
+        });
+      });
+
+      list.querySelectorAll(".goto-session-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.gotoDrill) state.activeDrill = btn.dataset.gotoDrill;
+          switchTab(btn.dataset.gotoTab);
+        });
+      });
+
+      renderMistakes();
+    }
+
+    function renderMistakes() {
+      const container = document.getElementById("mistakes-container");
+      if (!state.mistakes.length) {
+        container.innerHTML = `<div class="p-4 bg-slate-50 rounded-xl text-center text-slate-500 text-xs">Chưa có câu làm sai nào. Hãy luyện tập ở mục Skill Drills!</div>`;
+        return;
+      }
+      container.innerHTML = `<div class="space-y-3">` + state.mistakes.map(m => `
+        <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold text-rose-700">${m.question_id}</span>
+            <p class="text-xs text-slate-700 mt-0.5">${m.explanation}</p>
+          </div>
+          <span class="text-xs font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg shrink-0">Đáp án đúng: ${m.correct_answer}</span>
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    document.getElementById("reset-plan-btn").addEventListener("click", () => {
+      state.completedSessions = [];
+      saveState();
+      renderStudyPlan();
+      showToast("Đã đặt lại lộ trình 10 buổi.");
+    });
+
+    document.getElementById("clear-mistakes-btn").addEventListener("click", () => {
+      state.mistakes = [];
+      saveState();
+      renderMistakes();
+      showToast("Đã xóa danh sách câu sai.");
+    });
+
+    // ==========================================
+    // 6. RENDER SKILL DRILLS
+    // ==========================================
+    function recordMistake(qId, correctAns, explanation) {
+      if (!state.mistakes.some(m => m.question_id === qId)) {
+        state.mistakes.push({ question_id: qId, correct_answer: correctAns, explanation });
+        saveState();
+      }
+    }
+
+    function renderSkillDrills() {
+      document.querySelectorAll(".drill-tab").forEach(btn => {
+        if (btn.dataset.drill === state.activeDrill) {
+          btn.classList.add("bg-indigo-600", "text-white");
+          btn.classList.remove("bg-slate-100", "text-slate-700", "hover:bg-slate-200");
+        } else {
+          btn.classList.remove("bg-indigo-600", "text-white");
+          btn.classList.add("bg-slate-100", "text-slate-700", "hover:bg-slate-200");
+        }
+      });
+
+      document.querySelectorAll(".step-btn").forEach(btn => {
+        if (btn.dataset.step === state.activeDrillStep) {
+          btn.classList.add("bg-white", "text-indigo-700", "shadow-sm");
+          btn.classList.remove("text-slate-600");
+        } else {
+          btn.classList.remove("bg-white", "text-indigo-700", "shadow-sm");
+          btn.classList.add("text-slate-600");
+        }
+      });
+
+      const container = document.getElementById("drill-content");
+      const drill = DRILL_DATA[state.activeDrill];
+
+      if (state.activeDrillStep === "tactics") {
+        container.innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+            <h2 class="text-lg font-bold text-slate-900">${drill.lessonTitle}</h2>
+            <div class="space-y-3">
+              ${drill.tactics.map(t => `
+                <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-1">${t.label}</div>
+                  <p class="text-sm text-slate-700 leading-relaxed">${t.text}</p>
+                </div>
+              `).join("")}
+            </div>
+            <div class="pt-2">
+              <button id="go-to-exercise-btn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">
+                Chuyển sang Ví dụ &amp; Bài tập →
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById("go-to-exercise-btn").addEventListener("click", () => {
+          state.activeDrillStep = "sample";
+          renderSkillDrills();
+        });
+        return;
+      }
+
+      // Sample & Exercise Views
+      if (state.activeDrill === "listening") renderListeningDrill(container, drill);
+      else if (state.activeDrill === "structure") renderStructureDrill(container, drill);
+      else if (state.activeDrill === "written") renderWrittenDrill(container, drill);
+      else if (state.activeDrill === "reading") renderReadingDrill(container, drill);
+    }
+
+    function renderListeningDrill(container, drill) {
+      const q = drill.question;
+      const picked = state.drillAnswers[q.question_id];
+      container.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-semibold text-indigo-600">${q.question_id} • ${q.lesson_id}</span>
+              <h2 class="text-lg font-bold text-slate-900">${drill.lessonTitle}</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="pause-timer-badge" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200">
+                Nghỉ giữa câu: ${q.pause_after_seconds}s
+              </span>
+            </div>
+          </div>
+
+          <!-- Audio & Transcript Controls -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button id="play-tts-btn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 flex items-center gap-2">
+                <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe hội thoại (TTS)
+              </button>
+              <button id="start-12s-btn" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-white">
+                Bấm giờ 12s nghỉ
+              </button>
+            </div>
+            <button id="toggle-transcript-btn" class="text-xs font-semibold text-indigo-600 hover:underline">
+              ${state.showTranscript ? "Ẩn Transcript" : "Xem Transcript"}
+            </button>
+          </div>
+
+          <div id="transcript-box" class="${state.showTranscript ? "" : "hidden"} p-4 rounded-xl bg-slate-900 text-slate-100 text-sm space-y-1.5">
+            <div>${q.transcript.speaker_1}</div>
+            <div>${q.transcript.speaker_2}</div>
+            <div class="text-indigo-300 font-semibold pt-1">${q.transcript.question_voice}</div>
+          </div>
+
+          <!-- Options -->
+          <div class="space-y-2.5">
+            ${q.options.map(opt => renderOptionButton(q.question_id, opt, picked, q.correct_answer)).join("")}
+          </div>
+
+          ${picked ? renderExplanationBox(picked === q.correct_answer, q.explanation) : ""}
+        </div>
+      `;
+      lucide.createIcons();
+
+      document.getElementById("play-tts-btn").addEventListener("click", () => {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const lines = [
+            "Professor Petrakis said that Mark Twain was his favorite writer.",
+            "When did he say that?",
+            "What does the man want to know?"
+          ];
+          lines.forEach(txt => {
+            const u = new SpeechSynthesisUtterance(txt);
+            u.lang = "en-US";
+            u.rate = 0.95;
+            window.speechSynthesis.speak(u);
+          });
+        } else {
+          showToast("Trình duyệt không hỗ trợ đọc tự động; hãy mở Transcript.");
+        }
+      });
+
+      document.getElementById("start-12s-btn").addEventListener("click", () => {
+        if (pauseInterval) clearInterval(pauseInterval);
+        let left = q.pause_after_seconds;
+        const badge = document.getElementById("pause-timer-badge");
+        badge.textContent = `Còn lại: ${left}s`;
+        pauseInterval = setInterval(() => {
+          left--;
+          if (left <= 0) {
+            clearInterval(pauseInterval);
+            badge.textContent = "Hết 12s nghỉ!";
+          } else {
+            badge.textContent = `Còn lại: ${left}s`;
+          }
+        }, 1000);
+      });
+
+      document.getElementById("toggle-transcript-btn").addEventListener("click", () => {
+        state.showTranscript = !state.showTranscript;
+        renderSkillDrills();
+      });
+
+      attachOptionListeners(q);
+    }
+
+    function renderStructureDrill(container, drill) {
+      const q = drill.question;
+      const picked = state.drillAnswers[q.question_id];
+      container.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
+          <div>
+            <span class="text-xs font-semibold text-indigo-600">${q.question_id} • ${q.lesson_id}</span>
+            <h2 class="text-lg font-bold text-slate-900">${drill.lessonTitle}</h2>
+          </div>
+          <p class="text-base font-medium text-slate-900 p-4 bg-slate-50 rounded-xl border border-slate-200 leading-relaxed">
+            ${q.prompt}
+          </p>
+          <div class="space-y-2.5">
+            ${q.options.map(opt => renderOptionButton(q.question_id, opt, picked, q.correct_answer)).join("")}
+          </div>
+          ${picked ? renderExplanationBox(picked === q.correct_answer, q.explanation) : ""}
+        </div>
+      `;
+      attachOptionListeners(q);
+    }
+
+    function renderWrittenDrill(container, drill) {
+      const q = drill.question;
+      const picked = state.drillAnswers[q.question_id];
+      const sentenceHtml = q.sentence_parts.map(part => {
+        if (!part.underline) return `<span>${part.text}</span>`;
+        let cls = "underline-part font-semibold text-indigo-700";
+        if (picked) {
+          if (part.underline === q.correct_answer) cls += " correct";
+          else if (part.underline === picked) cls += " wrong";
+        }
+        return `<u data-key="${part.underline}" class="${cls}" title="Chọn phần ${part.underline}">${part.text}</u><sup class="text-[10px] font-bold text-slate-500 ml-0.5">(${part.underline})</sup>`;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
+          <div>
+            <span class="text-xs font-semibold text-indigo-600">${q.question_id} • Error Identification</span>
+            <h2 class="text-lg font-bold text-slate-900">${drill.lessonTitle}</h2>
+            <p class="text-xs text-slate-500 mt-1">Bấm trực tiếp vào cụm từ gạch chân chứa lỗi sai trong câu bên dưới:</p>
+          </div>
+
+          <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 text-lg leading-loose text-slate-900">
+            ${sentenceHtml}
+          </div>
+
+          ${picked ? renderExplanationBox(
+            picked === q.correct_answer,
+            `Sửa đúng: <strong>${q.correction}</strong>. ${q.explanation}`
+          ) : ""}
+        </div>
+      `;
+
+      container.querySelectorAll("u[data-key]").forEach(el => {
+        el.addEventListener("click", () => {
+          const key = el.dataset.key;
+          state.drillAnswers[q.question_id] = key;
+          if (key !== q.correct_answer) recordMistake(q.question_id, q.correct_answer, q.explanation);
+          saveState();
+          renderSkillDrills();
+        });
+      });
+    }
+
+    function renderReadingDrill(container, drill) {
+      const p = drill.passage;
+      const q = p.questions[0];
+      const picked = state.drillAnswers[q.question_id];
+
+      const linesHtml = p.lines.map((line, idx) => {
+        const lineNum = idx + 1;
+        const isEvidence = (picked || state.showEvidence) && q.evidence_lines.includes(lineNum);
+        const numLabel = (lineNum === 1 || lineNum % 5 === 0) ? `Line ${lineNum}` : `${lineNum}`;
+        return `
+          <div class="flex gap-3 px-2 py-0.5 rounded ${isEvidence ? "bg-amber-100/90 text-slate-900 font-medium" : ""}">
+            <span class="w-12 shrink-0 text-[11px] text-slate-400 select-none text-right pt-0.5">${numLabel}</span>
+            <span class="text-sm leading-relaxed">${line}</span>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Left: Passage -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-xs font-semibold text-indigo-600">${p.passage_id}</span>
+                <h3 class="text-base font-bold text-slate-900">${p.title}</h3>
+              </div>
+              <button id="toggle-evidence-btn" class="text-xs px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 font-semibold border border-amber-200">
+                ${state.showEvidence ? "Ẩn dòng dẫn chứng" : "Hiện dòng dẫn chứng"}
+              </button>
+            </div>
+            <div class="space-y-0.5 max-h-[420px] overflow-y-auto pr-1">${linesHtml}</div>
+          </div>
+
+          <!-- Right: Questions -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <div>
+              <span class="text-xs font-semibold text-indigo-600">${q.question_id} • ${q.skill_tag}</span>
+              <h3 class="text-base font-bold text-slate-900 mt-1">${q.prompt}</h3>
+            </div>
+            <div class="space-y-2.5">
+              ${q.options.map(opt => renderOptionButton(q.question_id, opt, picked, q.correct_answer)).join("")}
+            </div>
+            ${picked ? renderExplanationBox(picked === q.correct_answer, q.explanation) : ""}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("toggle-evidence-btn").addEventListener("click", () => {
+        state.showEvidence = !state.showEvidence;
+        renderSkillDrills();
+      });
+      attachOptionListeners(q);
+    }
+
+    function renderOptionButton(qId, opt, picked, correctAns) {
+      let style = "border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 text-slate-700";
+      if (picked) {
+        if (opt.key === correctAns) style = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+        else if (opt.key === picked) style = "border-rose-400 bg-rose-50 text-rose-900";
+        else style = "border-slate-200 opacity-60";
+      }
+      return `
+        <button data-q-opt="${opt.key}" class="drill-opt w-full text-left px-4 py-3 rounded-xl border text-sm transition-all flex items-center gap-3 ${style}">
+          <span class="w-6 h-6 rounded-full bg-white border border-slate-300 flex items-center justify-center text-xs font-bold shrink-0">${opt.key}</span>
+          <span>${opt.text}</span>
+        </button>
+      `;
+    }
+
+    function renderExplanationBox(isCorrect, htmlText) {
+      return `
+        <div class="p-4 rounded-xl border ${isCorrect ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-rose-50 border-rose-200 text-rose-900"} text-sm">
+          <div class="font-bold mb-1">${isCorrect ? "Chính xác!" : "Chưa chính xác!"}</div>
+          <p class="leading-relaxed">${htmlText}</p>
+        </div>
+      `;
+    }
+
+    function attachOptionListeners(q) {
+      document.querySelectorAll(".drill-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.qOpt;
+          state.drillAnswers[q.question_id] = key;
+          if (key !== q.correct_answer) recordMistake(q.question_id, q.correct_answer, q.explanation);
+          saveState();
+          renderSkillDrills();
+        });
+      });
+    }
+
+    document.querySelectorAll(".drill-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeDrill = btn.dataset.drill;
+        saveState();
+        renderSkillDrills();
+      });
+    });
+
+    document.querySelectorAll(".step-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeDrillStep = btn.dataset.step;
+        saveState();
+        renderSkillDrills();
+      });
+    });
+
+    // ==========================================
+    // 7. VOCAB & IDIOMS FLASHCARDS
+    // ==========================================
+    function renderFlashcard() {
+      const cards = state.flashcards;
+      if (state.currentCardIdx >= cards.length) state.currentCardIdx = 0;
+      const card = cards[state.currentCardIdx];
+      document.getElementById("card-counter").textContent = `${state.currentCardIdx + 1} / ${cards.length}`;
+      document.getElementById("fc-term").textContent = card.term;
+      document.getElementById("fc-meaning").textContent = card.meaning;
+      document.getElementById("fc-example").textContent = `"${card.example}"`;
+      document.getElementById("fc-source").textContent = card.source || "Custom Card";
+
+      const badge = document.getElementById("fc-status-badge");
+      const statusLabels = { new: "Chưa ôn", again: "Cần ôn lại", good: "Tạm nhớ", mastered: "Đã thuộc" };
+      badge.textContent = statusLabels[card.status] || "Chưa ôn";
+
+      const inner = document.getElementById("flashcard-inner");
+      if (state.isFlipped) inner.classList.add("rotate-y-180");
+      else inner.classList.remove("rotate-y-180");
+    }
+
+    document.getElementById("flashcard").addEventListener("click", () => {
+      state.isFlipped = !state.isFlipped;
+      renderFlashcard();
+    });
+
+    document.getElementById("prev-card-btn").addEventListener("click", () => {
+      state.currentCardIdx = (state.currentCardIdx - 1 + state.flashcards.length) % state.flashcards.length;
+      state.isFlipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById("next-card-btn").addEventListener("click", () => {
+      state.currentCardIdx = (state.currentCardIdx + 1) % state.flashcards.length;
+      state.isFlipped = false;
+      renderFlashcard();
+    });
+
+    document.querySelectorAll(".srs-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.flashcards[state.currentCardIdx].status = btn.dataset.srs;
+        state.currentCardIdx = (state.currentCardIdx + 1) % state.flashcards.length;
+        state.isFlipped = false;
+        saveState();
+        renderFlashcard();
+      });
+    });
+
+    document.getElementById("add-card-toggle").addEventListener("click", () => {
+      document.getElementById("add-card-form").classList.toggle("hidden");
+    });
+    document.getElementById("cancel-add-card").addEventListener("click", () => {
+      document.getElementById("add-card-form").classList.add("hidden");
+    });
+    document.getElementById("add-card-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.flashcards.push({
+        id: "card_" + Date.now(),
+        term: document.getElementById("new-term").value.trim(),
+        meaning: document.getElementById("new-meaning").value.trim(),
+        example: document.getElementById("new-example").value.trim(),
+        source: "Người dùng thêm",
+        status: "new"
+      });
+      e.target.reset();
+      e.target.classList.add("hidden");
+      state.currentCardIdx = state.flashcards.length - 1;
+      state.isFlipped = false;
+      saveState();
+      renderVocabModule();
+      showToast("Đã thêm thẻ mới vào Deck!");
+    });
+
+    // Vocab Mode Switcher + Quiz + Matching
+    let vocabMode = "flashcard";
+    let vQuizState = { questions: [], index: 0, score: 0, picked: null, finished: false };
+    let vMatchState = { leftItems: [], rightItems: [], selectedLeft: null, selectedRight: null, matchedIds: [], wrongPair: null, attempts: 0 };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderVocabModule() {
+      document.querySelectorAll(".vmode-btn").forEach(btn => {
+        if (btn.dataset.vmode === vocabMode) {
+          btn.classList.add("bg-white", "text-indigo-700", "shadow-sm");
+          btn.classList.remove("text-slate-600");
+        } else {
+          btn.classList.remove("bg-white", "text-indigo-700", "shadow-sm");
+          btn.classList.add("text-slate-600");
+        }
+      });
+
+      document.getElementById("vocab-view-flashcard").classList.toggle("hidden", vocabMode !== "flashcard");
+      document.getElementById("vocab-view-quiz").classList.toggle("hidden", vocabMode !== "quiz");
+      document.getElementById("vocab-view-matching").classList.toggle("hidden", vocabMode !== "matching");
+
+      if (vocabMode === "flashcard") renderFlashcard();
+      if (vocabMode === "quiz") {
+        if (!vQuizState.questions.length) initVocabQuiz();
+        else renderVocabQuiz();
+      }
+      if (vocabMode === "matching") {
+        if (!vMatchState.leftItems.length) initVocabMatching();
+        else renderVocabMatching();
+      }
+    }
+
+    document.querySelectorAll(".vmode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        vocabMode = btn.dataset.vmode;
+        renderVocabModule();
+      });
+    });
+
+    function initVocabQuiz() {
+      const cards = state.flashcards;
+      const shuffled = shuffleArray(cards);
+      vQuizState = {
+        questions: shuffled.map(card => {
+          const distractors = shuffleArray(cards.filter(c => c.id !== card.id)).slice(0, 3);
+          const options = shuffleArray([card, ...distractors]);
+          return { card, options };
+        }),
+        index: 0,
+        score: 0,
+        picked: null,
+        finished: false
+      };
+      renderVocabQuiz();
+    }
+
+    function renderVocabQuiz() {
+      const container = document.getElementById("vocab-view-quiz");
+      if (state.flashcards.length < 2) {
+        container.innerHTML = `<div class="p-6 text-center text-sm text-slate-500 bg-slate-50 rounded-xl">Cần ít nhất 2 thẻ để tạo bài kiểm tra trắc nghiệm.</div>`;
+        return;
+      }
+      if (vQuizState.finished) {
+        const total = vQuizState.questions.length;
+        const pct = Math.round((vQuizState.score / total) * 100);
+        container.innerHTML = `
+          <div class="p-8 rounded-2xl bg-slate-900 text-white text-center space-y-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Hoàn thành kiểm tra từ vựng</div>
+            <div class="text-4xl font-extrabold text-emerald-400">${vQuizState.score} / ${total}</div>
+            <p class="text-sm text-slate-300">Độ chính xác: ${pct}%</p>
+            <button id="vq-restart-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">Làm lại bài kiểm tra</button>
+          </div>
+        `;
+        document.getElementById("vq-restart-btn").addEventListener("click", initVocabQuiz);
+        return;
+      }
+
+      const current = vQuizState.questions[vQuizState.index];
+      const total = vQuizState.questions.length;
+      const picked = vQuizState.picked;
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+          <span>Câu ${vQuizState.index + 1} / ${total}</span>
+          <span class="text-indigo-600">Điểm: ${vQuizState.score}</span>
+        </div>
+        <div class="p-6 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-center">
+          <div class="text-xs font-semibold uppercase tracking-wider text-indigo-500 mb-2">Chọn nghĩa đúng cho thành ngữ sau</div>
+          <div class="text-2xl font-bold text-slate-900">${current.card.term}</div>
+        </div>
+        <div class="space-y-2.5">
+          ${current.options.map((opt, idx) => {
+            const letter = String.fromCharCode(65 + idx);
+            let cls = "border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 text-slate-700";
+            if (picked) {
+              if (opt.id === current.card.id) cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+              else if (opt.id === picked) cls = "border-rose-400 bg-rose-50 text-rose-900";
+              else cls = "border-slate-200 opacity-60";
+            }
+            return `
+              <button data-vq-id="${opt.id}" class="vq-opt w-full text-left px-4 py-3 rounded-xl border text-sm transition-all flex items-center gap-3 ${cls}">
+                <span class="w-6 h-6 rounded-full bg-white border border-slate-300 flex items-center justify-center text-xs font-bold shrink-0">${letter}</span>
+                <span>${opt.meaning}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        ${picked ? `
+          <div class="p-4 rounded-xl border ${picked === current.card.id ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-rose-50 border-rose-200 text-rose-900"} text-sm space-y-2">
+            <div class="font-bold">${picked === current.card.id ? "Chính xác!" : "Chưa chính xác!"}</div>
+            <p class="italic text-xs">"${current.card.example}"</p>
+            <div class="pt-1 flex justify-end">
+              <button id="vq-next-btn" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
+                ${vQuizState.index + 1 < total ? "Câu tiếp theo →" : "Xem kết quả"}
+              </button>
+            </div>
+          </div>
+        ` : ""}
+      `;
+
+      if (!picked) {
+        container.querySelectorAll(".vq-opt").forEach(btn => {
+          btn.addEventListener("click", () => {
+            vQuizState.picked = btn.dataset.vqId;
+            if (vQuizState.picked === current.card.id) vQuizState.score++;
+            renderVocabQuiz();
+          });
+        });
+      } else {
+        document.getElementById("vq-next-btn").addEventListener("click", () => {
+          if (vQuizState.index + 1 < total) {
+            vQuizState.index++;
+            vQuizState.picked = null;
+          } else {
+            vQuizState.finished = true;
+          }
+          renderVocabQuiz();
+        });
+      }
+    }
+
+    function initVocabMatching() {
+      const pool = shuffleArray(state.flashcards).slice(0, 6);
+      vMatchState = {
+        leftItems: shuffleArray(pool.map(c => ({ id: c.id, text: c.term }))),
+        rightItems: shuffleArray(pool.map(c => ({ id: c.id, text: c.meaning }))),
+        selectedLeft: null,
+        selectedRight: null,
+        matchedIds: [],
+        wrongPair: null,
+        attempts: 0
+      };
+      renderVocabMatching();
+    }
+
+    function renderVocabMatching() {
+      const container = document.getElementById("vocab-view-matching");
+      const total = vMatchState.leftItems.length;
+      const doneCount = vMatchState.matchedIds.length;
+      const allDone = total > 0 && doneCount === total;
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-4 text-xs font-semibold">
+            <span class="text-indigo-700">Đã nối: ${doneCount} / ${total} cặp</span>
+            <span class="text-slate-500">Số lần thử: ${vMatchState.attempts}</span>
+          </div>
+          <button id="vm-reset-btn" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            Xáo trộn / Chơi lại
+          </button>
+        </div>
+
+        ${allDone ? `
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-semibold text-center">
+            Xuất sắc! Bạn đã nối đúng toàn bộ ${total} cặp từ vựng sau ${vMatchState.attempts} lần thử.
+          </div>
+        ` : ""}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Cột A: Term / Idiom</div>
+            ${vMatchState.leftItems.map(item => {
+              const isMatched = vMatchState.matchedIds.includes(item.id);
+              const isSelected = vMatchState.selectedLeft === item.id;
+              const isWrong = vMatchState.wrongPair && vMatchState.wrongPair.left === item.id;
+              let cls = "border-slate-200 bg-white hover:border-indigo-300 text-slate-800";
+              if (isMatched) cls = "border-emerald-300 bg-emerald-50 text-emerald-700 opacity-75 cursor-default";
+              else if (isWrong) cls = "border-rose-500 bg-rose-50 text-rose-800";
+              else if (isSelected) cls = "border-indigo-600 bg-indigo-50 text-indigo-800 ring-2 ring-indigo-200";
+              return `<button data-vm-left="${item.id}" ${isMatched ? "disabled" : ""} class="vm-left w-full text-left px-4 py-3 rounded-xl border text-sm font-semibold transition-all ${cls}">${item.text}</button>`;
+            }).join("")}
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Cột B: Nghĩa tiếng Việt</div>
+            ${vMatchState.rightItems.map(item => {
+              const isMatched = vMatchState.matchedIds.includes(item.id);
+              const isSelected = vMatchState.selectedRight === item.id;
+              const isWrong = vMatchState.wrongPair && vMatchState.wrongPair.right === item.id;
+              let cls = "border-slate-200 bg-white hover:border-indigo-300 text-slate-700";
+              if (isMatched) cls = "border-emerald-300 bg-emerald-50 text-emerald-700 opacity-75 cursor-default";
+              else if (isWrong) cls = "border-rose-500 bg-rose-50 text-rose-800";
+              else if (isSelected) cls = "border-indigo-600 bg-indigo-50 text-indigo-800 ring-2 ring-indigo-200";
+              return `<button data-vm-right="${item.id}" ${isMatched ? "disabled" : ""} class="vm-right w-full text-left px-4 py-3 rounded-xl border text-sm transition-all ${cls}">${item.text}</button>`;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("vm-reset-btn").addEventListener("click", initVocabMatching);
+
+      container.querySelectorAll(".vm-left").forEach(btn => {
+        btn.addEventListener("click", () => {
+          vMatchState.wrongPair = null;
+          vMatchState.selectedLeft = btn.dataset.vmLeft;
+          checkMatchPair();
+        });
+      });
+
+      container.querySelectorAll(".vm-right").forEach(btn => {
+        btn.addEventListener("click", () => {
+          vMatchState.wrongPair = null;
+          vMatchState.selectedRight = btn.dataset.vmRight;
+          checkMatchPair();
+        });
+      });
+    }
+
+    function checkMatchPair() {
+      if (vMatchState.selectedLeft && vMatchState.selectedRight) {
+        vMatchState.attempts++;
+        if (vMatchState.selectedLeft === vMatchState.selectedRight) {
+          vMatchState.matchedIds.push(vMatchState.selectedLeft);
+          vMatchState.selectedLeft = null;
+          vMatchState.selectedRight = null;
+        } else {
+          vMatchState.wrongPair = { left: vMatchState.selectedLeft, right: vMatchState.selectedRight };
+          vMatchState.selectedLeft = null;
+          vMatchState.selectedRight = null;
+        }
+      }
+      renderVocabMatching();
+    }
+
+    // ==========================================
+    // 8. TWE WRITING MODULE
+    // ==========================================
+    function renderTWE() {
+      document.querySelectorAll(".tpl-btn").forEach(btn => {
+        if (btn.dataset.tpl === state.tweTemplate) {
+          btn.classList.add("bg-indigo-600", "text-white", "border-indigo-600");
+          btn.classList.remove("bg-white", "text-slate-700", "border-slate-200");
+        } else {
+          btn.classList.remove("bg-indigo-600", "text-white", "border-indigo-600");
+          btn.classList.add("bg-white", "text-slate-700", "border-slate-200");
+        }
+      });
+
+      const tpl = TWE_TEMPLATES[state.tweTemplate];
+      document.getElementById("twe-template-body").innerHTML = `
+        <div class="font-bold text-slate-800">${tpl.title}</div>
+        <ul class="list-disc pl-4 space-y-1">
+          ${tpl.paragraphs.map(p => `<li>${p}</li>`).join("")}
+        </ul>
+      `;
+
+      const editor = document.getElementById("twe-editor");
+      if (editor.value !== state.tweText) editor.value = state.tweText;
+      updateWordCount(editor.value);
+    }
+
+    function updateWordCount(text) {
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const el = document.getElementById("twe-word-count");
+      el.textContent = `${words} từ`;
+      if (words >= 200 && words <= 300) el.className = "text-lg font-bold text-emerald-600";
+      else if (words > 300) el.className = "text-lg font-bold text-amber-600";
+      else el.className = "text-lg font-bold text-indigo-600";
+      const pct = Math.min(100, Math.round((words / 300) * 100));
+      document.getElementById("twe-word-bar").style.width = `${pct}%`;
+    }
+
+    function updateTWETimerDisplay() {
+      const mins = String(Math.floor(tweSecondsLeft / 60)).padStart(2, "0");
+      const secs = String(tweSecondsLeft % 60).padStart(2, "0");
+      document.getElementById("twe-timer-display").textContent = `${mins}:${secs}`;
+    }
+
+    document.getElementById("twe-start-btn").addEventListener("click", () => {
+      if (tweInterval) clearInterval(tweInterval);
+      tweInterval = setInterval(() => {
+        if (tweSecondsLeft > 0) {
+          tweSecondsLeft--;
+          updateTWETimerDisplay();
+        } else {
+          clearInterval(tweInterval);
+          showToast("Hết 30 phút làm bài TWE!");
+        }
+      }, 1000);
+    });
+    document.getElementById("twe-pause-btn").addEventListener("click", () => {
+      if (tweInterval) clearInterval(tweInterval);
+    });
+    document.getElementById("twe-reset-btn").addEventListener("click", () => {
+      if (tweInterval) clearInterval(tweInterval);
+      tweSecondsLeft = 1800;
+      updateTWETimerDisplay();
+    });
+
+    document.querySelectorAll(".tpl-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.tweTemplate = btn.dataset.tpl;
+        saveState();
+        renderTWE();
+      });
+    });
+
+    document.getElementById("insert-outline-btn").addEventListener("click", () => {
+      const editor = document.getElementById("twe-editor");
+      editor.value = TWE_TEMPLATES[state.tweTemplate].scaffold;
+      state.tweText = editor.value;
+      saveState();
+      updateWordCount(editor.value);
+      showToast("Đã chèn khung dàn ý vào trình soạn thảo.");
+    });
+
+    document.getElementById("twe-editor").addEventListener("input", (e) => {
+      state.tweText = e.target.value;
+      updateWordCount(state.tweText);
+    });
+
+    document.getElementById("twe-save-btn").addEventListener("click", () => {
+      saveState();
+      showToast("Đã lưu bài luận TWE!");
+    });
+
+    // ==========================================
+    // 9. MOCK EXAM & ETS SCORE CALCULATOR
+    // ==========================================
+    const MINI_MOCK_QUESTIONS = [
+      { id: "M1", label: "Listening (L01_Q01)", prompt: "M1: 'When did he say that?' — What does the man want to know?", options: ["A. When Mark Twain lived.", "B. What the professor said.", "C. When the professor made his remark.", "D. What books Twain wrote."], correct: "C" },
+      { id: "M2", label: "Structure (S27_Q01)", prompt: "Insects provide many beneficial services, such as ______, breaking down deadwood, and pollinating plants.", options: ["A. they condition soils", "B. to condition soil", "C. conditioning the soil", "D. soil conditioned"], correct: "C" },
+      { id: "M3", label: "Written Expression (PT1_S2_Q16)", prompt: "Tìm lỗi sai: Lenses [A: may to have] [B: either] [C: concave] or [D: convex] shapes.", options: ["A", "B", "C", "D"], correct: "A" },
+      { id: "M4", label: "Reading (R01_Q01)", prompt: "Early tomahawk heads were made of", options: ["A. stone or bone", "B. wood or sticks", "C. European iron", "D. religious weapons"], correct: "A" }
+    ];
+
+    function renderMockAndETS() {
+      const l = Number(document.getElementById("raw-listening").value);
+      const s = Number(document.getElementById("raw-structure").value);
+      const r = Number(document.getElementById("raw-reading").value);
+      document.getElementById("val-listening").textContent = l;
+      document.getElementById("val-structure").textContent = s;
+      document.getElementById("val-reading").textContent = r;
+
+      const res = calculateTOEFLPBTScore({ listening: l, structure: s, reading: r });
+      const card = document.getElementById("ets-result-card");
+      if (res.status === "INCOMPLETE") {
+        card.innerHTML = `
+          <div class="text-amber-300 font-bold text-sm">CHƯA ĐỦ ĐIỀU KIỆN CHẤM ĐIỂM</div>
+          <p class="text-xs text-slate-300 leading-relaxed">${res.message}</p>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <div>
+              <div class="text-xs text-slate-400">Tổng điểm TOEFL PBT</div>
+              <div class="text-4xl font-extrabold text-emerald-400">${res.totalPBT}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-slate-400">Quy đổi TOEFL iBT</div>
+              <div class="text-2xl font-bold text-indigo-300">~${res.estimatedIBT} / 120</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="bg-white/10 rounded-xl p-2.5">
+              <div class="text-slate-400">Listening</div>
+              <div class="text-lg font-bold">${res.scaledScores.listening}</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-2.5">
+              <div class="text-slate-400">Structure</div>
+              <div class="text-lg font-bold">${res.scaledScores.structure}</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-2.5">
+              <div class="text-slate-400">Reading</div>
+              <div class="text-lg font-bold">${res.scaledScores.reading}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Mini-mock questions
+      const mmContainer = document.getElementById("mini-mock-container");
+      mmContainer.innerHTML = MINI_MOCK_QUESTIONS.map(q => {
+        const picked = state.miniMockAnswers[q.id];
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+            <div class="text-xs font-bold text-indigo-600">${q.label}</div>
+            <div class="text-xs font-medium text-slate-900">${q.prompt}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              ${q.options.map(opt => {
+                const key = opt.charAt(0);
+                let cls = "border-slate-200 bg-white text-slate-700";
+                if (state.miniMockSubmitted) {
+                  if (key === q.correct) cls = "border-emerald-500 bg-emerald-50 text-emerald-800 font-semibold";
+                  else if (key === picked) cls = "border-rose-400 bg-rose-50 text-rose-800";
+                } else if (key === picked) {
+                  cls = "border-indigo-500 bg-indigo-50 text-indigo-800 font-semibold";
+                }
+                return `<button data-mm-q="${q.id}" data-mm-k="${key}" class="mm-opt text-left px-2.5 py-1.5 rounded-lg border text-xs ${cls}">${opt}</button>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      mmContainer.querySelectorAll(".mm-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.miniMockSubmitted) return;
+          state.miniMockAnswers[btn.dataset.mmQ] = btn.dataset.mmK;
+          renderMockAndETS();
+        });
+      });
+
+      if (state.miniMockSubmitted) {
+        const right = MINI_MOCK_QUESTIONS.filter(q => state.miniMockAnswers[q.id] === q.correct).length;
+        document.getElementById("mini-mock-score").textContent = `Kết quả: ${right} / ${MINI_MOCK_QUESTIONS.length} câu đúng`;
+      } else {
+        document.getElementById("mini-mock-score").textContent = "Chưa chấm điểm";
+      }
+    }
+
+    ["raw-listening", "raw-structure", "raw-reading"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderMockAndETS);
+    });
+
+    document.getElementById("mini-mock-submit").addEventListener("click", () => {
+      state.miniMockSubmitted = true;
+      renderMockAndETS();
+    });
+    document.getElementById("mini-mock-reset").addEventListener("click", () => {
+      state.miniMockAnswers = {};
+      state.miniMockSubmitted = false;
+      renderMockAndETS();
+    });
+
+    // ==========================================
+    // 10. INIT
+    // ==========================================
+    lucide.createIcons();
+    switchTab(state.activeTab || "study-plan");
+  </script>
+</body>
+</html>
