@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEFL PBT Idioms — Học từ vựng kiểu Anki</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --info: #0284c7;
+      --info-soft: #e0f2fe;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .controls-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    select.lesson-select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      max-width: 240px;
+    }
+
+    select.lesson-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 16px 0;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-top: 2px;
+    }
+
+    .stat-new { color: var(--info); }
+    .stat-learning { color: var(--warning); }
+    .stat-mastered { color: var(--success); }
+    .stat-total { color: var(--primary); }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: #cbd5e1;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    /* Card Surface */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Toolbar inside tabs */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    /* ============ TAB 1: FLASHCARD ============ */
+    .flashcard-stage {
+      perspective: 1200px;
+      margin: 0 auto 18px;
+      max-width: 680px;
+    }
+
+    .flashcard {
+      width: 100%;
+      min-height: 310px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .badge-row {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-status-new { background: var(--info-soft); color: var(--info); }
+    .badge-status-learning { background: var(--warning-soft); color: var(--warning); }
+    .badge-status-mastered { background: var(--success-soft); color: var(--success); }
+
+    .card-idiom {
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .speak-btn {
+      border: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .speak-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .card-hint {
+      position: absolute;
+      bottom: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .meaning-en {
+      font-size: clamp(18px, 3.2vw, 22px);
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .meaning-vi {
+      font-size: clamp(20px, 3.5vw, 26px);
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 10px 18px;
+      border-radius: 12px;
+      margin-top: 4px;
+    }
+
+    .anki-ratings {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .rate-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .rate-btn:active { transform: scale(0.96); }
+    .rate-btn small { font-size: 11px; font-weight: 600; opacity: 0.85; }
+
+    .rate-again { background: var(--danger-soft); color: var(--danger); }
+    .rate-hard { background: var(--warning-soft); color: var(--warning); }
+    .rate-good { background: var(--success-soft); color: var(--success); }
+    .rate-easy { background: var(--info-soft); color: var(--info); }
+
+    .flip-prompt {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .flip-prompt button {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+    }
+
+    /* ============ TAB 2: MATCHING ============ */
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .match-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-tile {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .match-tile:hover:not(.matched) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .match-tile.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .match-tile.matched {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+      opacity: 0.55;
+      pointer-events: none;
+      transform: scale(0.97);
+    }
+
+    .match-tile.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .match-banner {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+
+    /* ============ TAB 3: QUIZ ============ */
+    .quiz-prompt {
+      text-align: center;
+      padding: 20px 14px;
+      background: var(--surface-alt);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .quiz-prompt-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .quiz-question {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-opt {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .quiz-opt .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #14532d;
+    }
+    .quiz-opt.correct .opt-letter { background: var(--success); color: #fff; }
+
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #7f1d1d;
+    }
+    .quiz-opt.wrong .opt-letter { background: var(--danger); color: #fff; }
+
+    .quiz-feedback {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* ============ TAB 4: LISTEN & TYPE ============ */
+    .listen-box {
+      text-align: center;
+      padding: 20px 14px;
+      background: var(--surface-alt);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .listen-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .hint-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px dashed #cbd5e1;
+      font-size: 15px;
+      color: var(--text);
+      display: none;
+    }
+
+    .type-input-wrap {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .type-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 14px 16px;
+      font-size: 18px;
+      font-weight: 600;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .type-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .diff-result {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 16px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .char-ok { color: var(--success); font-weight: 800; }
+    .char-bad { color: var(--danger); background: var(--danger-soft); padding: 0 2px; border-radius: 4px; text-decoration: underline; }
+
+    .shortcuts-tip {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    .kbd {
+      background: var(--surface);
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 680px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .quiz-options { grid-template-columns: 1fr; }
+      .anki-ratings { grid-template-columns: repeat(2, 1fr); }
+      .match-tile { font-size: 13px; padding: 10px 8px; min-height: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">TP</div>
+        <div>
+          <div class="brand-title">TOEFL PBT Idioms</div>
+          <div class="brand-sub">337 thành ngữ • Anki SRS • 4 chế độ học</div>
+        </div>
+      </div>
+      <div class="controls-top">
+        <select id="lessonSelect" class="lesson-select" aria-label="Chọn bài học"></select>
+        <button id="resetProgressBtn" class="btn btn-sm" title="Xóa tiến độ đã lưu">↺ Reset tiến độ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Stats Bar -->
+    <section class="stats-bar" aria-label="Thống kê tiến độ">
+      <div class="stat-card">
+        <div id="statTotal" class="stat-value stat-total">0</div>
+        <div class="stat-label">Tổng số thẻ</div>
+      </div>
+      <div class="stat-card">
+        <div id="statNew" class="stat-value stat-new">0</div>
+        <div class="stat-label">Thẻ mới</div>
+      </div>
+      <div class="stat-card">
+        <div id="statLearning" class="stat-value stat-learning">0</div>
+        <div class="stat-label">Đang học</div>
+      </div>
+      <div class="stat-card">
+        <div id="statMastered" class="stat-value stat-mastered">0</div>
+        <div class="stat-label">Đã thuộc</div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="flashcard" role="tab">🗂 Học thẻ</button>
+      <button class="tab-btn" data-tab="match" role="tab">🧩 Ghép thẻ</button>
+      <button class="tab-btn" data-tab="quiz" role="tab">✅ Kiểm tra ABC</button>
+      <button class="tab-btn" data-tab="listen" role="tab">🎧 Nghe & Viết</button>
+    </nav>
+
+    <!-- ================= TAB 1: FLASHCARDS ================= -->
+    <section id="tab-flashcard" class="tab-panel active">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <span id="fcCounter" style="font-weight:700;color:var(--text-muted);font-size:14px;">1 / 31</span>
+          <span id="fcQueueInfo" style="font-size:13px;color:var(--text-muted);"></span>
+        </div>
+        <div class="toolbar-group">
+          <button id="fcShuffleBtn" class="btn btn-sm">🔀 Trộn thẻ</button>
+          <button id="fcRestartBtn" class="btn btn-sm">⟳ Học từ đầu</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap"><div id="fcProgress" class="progress-fill"></div></div>
+
+      <div class="flashcard-stage">
+        <div id="flashcard" class="flashcard" title="Nhấn để lật thẻ (Space)">
+          <!-- Front -->
+          <div class="card-face card-front">
+            <div class="badge-row">
+              <span id="fcLessonBadge" class="badge">Mini-Lesson 1.1</span>
+              <span id="fcStatusBadge" class="badge badge-status-new">Mới</span>
+            </div>
+            <div id="fcIdiom" class="card-idiom">about to</div>
+            <button id="fcSpeakBtn" class="speak-btn" type="button">🔊 Phát âm (en-US)</button>
+            <div class="card-hint">Nhấn vào thẻ hoặc phím <strong>Space</strong> để xem nghĩa</div>
+          </div>
+          <!-- Back -->
+          <div class="card-face card-back">
+            <div class="badge-row">
+              <span id="fcLessonBadgeBack" class="badge">Mini-Lesson 1.1</span>
+              <span id="fcIdiomMini" style="font-weight:700;font-size:13px;color:var(--text-muted);">about to</span>
+            </div>
+            <div style="font-size:12px;text-transform:uppercase;color:var(--text-muted);font-weight:700;margin-bottom:4px;">Nghĩa tiếng Anh (trong sách)</div>
+            <div id="fcEn" class="meaning-en">almost ready to</div>
+            <div style="font-size:12px;text-transform:uppercase;color:var(--text-muted);font-weight:700;margin-top:8px;margin-bottom:4px;">Nghĩa tiếng Việt</div>
+            <div id="fcVi" class="meaning-vi">sắp sửa, chuẩn bị</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="fcFlipPrompt" class="flip-prompt">
+        <button id="fcShowAnswerBtn" class="btn btn-primary">👁 Xem đáp án (Space)</button>
+      </div>
+
+      <div id="fcRatings" class="anki-ratings" style="display:none;">
+        <button class="rate-btn rate-again" data-rate="again">
+          <span>Học lại</span>
+          <small>1 • Sớm gặp lại</small>
+        </button>
+        <button class="rate-btn rate-hard" data-rate="hard">
+          <span>Khó</span>
+          <small>2 • Đang học</small>
+        </button>
+        <button class="rate-btn rate-good" data-rate="good">
+          <span>Tốt</span>
+          <small>3 • Đã nhớ</small>
+        </button>
+        <button class="rate-btn rate-easy" data-rate="easy">
+          <span>Dễ</span>
+          <small>4 • Đã thuộc</small>
+        </button>
+      </div>
+
+      <div class="shortcuts-tip">
+        Phím tắt: <span class="kbd">Space</span> Lật thẻ • <span class="kbd">1</span>–<span class="kbd">4</span> Đánh giá Anki • <span class="kbd">S</span> Nghe phát âm
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: MATCHING GAME ================= -->
+    <section id="tab-match" class="tab-panel">
+      <div class="panel-card">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <span style="font-weight:700;font-size:14px;">⏱ <span id="matchTimer">00:00</span></span>
+            <span style="font-weight:700;font-size:14px;color:var(--text-muted);">• Lượt chọn: <span id="matchMoves">0</span></span>
+          </div>
+          <div class="toolbar-group">
+            <select id="matchModeSelect" class="lesson-select" style="padding:6px 10px;font-size:13px;">
+              <option value="vi">Ghép với Nghĩa Việt</option>
+              <option value="en">Ghép với Nghĩa Anh</option>
+            </select>
+            <button id="matchRestartBtn" class="btn btn-primary btn-sm">🔄 Chơi lại (6 cặp mới)</button>
+          </div>
+        </div>
+
+        <div class="match-grid">
+          <div>
+            <div class="match-col-title">Idiom</div>
+            <div id="matchLeft" class="match-col"></div>
+          </div>
+          <div>
+            <div id="matchRightTitle" class="match-col-title">Nghĩa tiếng Việt</div>
+            <div id="matchRight" class="match-col"></div>
+          </div>
+        </div>
+
+        <div id="matchBanner" class="match-banner"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: QUIZ ABC ================= -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="panel-card">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <span style="font-weight:700;font-size:14px;">Điểm: <span id="quizScore" style="color:var(--success);">0</span> / <span id="quizTotal">0</span></span>
+          </div>
+          <div class="toolbar-group">
+            <select id="quizModeSelect" class="lesson-select" style="padding:6px 10px;font-size:13px;">
+              <option value="en2vi">Anh → Việt</option>
+              <option value="vi2en">Việt → Anh</option>
+              <option value="id2en">Idiom → Nghĩa Anh</option>
+            </select>
+            <button id="quizRestartBtn" class="btn btn-sm">⟳ Làm mới</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap"><div id="quizProgress" class="progress-fill"></div></div>
+
+        <div class="quiz-prompt">
+          <div id="quizPromptLabel" class="quiz-prompt-label">Chọn nghĩa tiếng Việt đúng cho:</div>
+          <div id="quizQuestion" class="quiz-question">about to</div>
+          <button id="quizSpeakBtn" class="speak-btn" style="margin-top:10px;" type="button">🔊 Nghe phát âm</button>
+        </div>
+
+        <div id="quizOptions" class="quiz-options"></div>
+
+        <div id="quizFeedback" class="quiz-feedback"></div>
+
+        <div style="text-align:right;">
+          <button id="quizNextBtn" class="btn btn-primary" style="display:none;">Câu tiếp theo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: LISTEN & TYPE ================= -->
+    <section id="tab-listen" class="tab-panel">
+      <div class="panel-card">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <span style="font-weight:700;font-size:14px;">Câu <span id="ltIndex">1</span> / <span id="ltTotal">0</span></span>
+            <span style="font-weight:700;font-size:14px;color:var(--success);">• Đúng: <span id="ltScore">0</span></span>
+          </div>
+          <div class="toolbar-group">
+            <button id="ltShuffleBtn" class="btn btn-sm">🔀 Trộn</button>
+            <button id="ltHintBtn" class="btn btn-sm">💡 Hiện/Ẩn gợi ý nghĩa</button>
+          </div>
+        </div>
+
+        <div class="listen-box">
+          <div style="font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:10px;">
+            Nghe phát âm và gõ lại đúng Idiom
+          </div>
+          <div class="listen-controls">
+            <button id="ltPlayNormal" class="btn btn-primary">🔊 Nghe (1.0x)</button>
+            <button id="ltPlaySlow" class="btn">🐢 Nghe chậm (0.7x)</button>
+          </div>
+          <div id="ltHintBox" class="hint-box"></div>
+        </div>
+
+        <div class="type-input-wrap">
+          <input id="ltInput" class="type-input" type="text" placeholder="Nhập idiom bạn nghe được..." autocomplete="off" spellcheck="false" />
+          <button id="ltCheckBtn" class="btn btn-primary">Kiểm tra</button>
+          <button id="ltRevealBtn" class="btn">Hiện đáp án</button>
+        </div>
+
+        <div id="ltDiff" class="diff-result"></div>
+
+        <div style="text-align:right;">
+          <button id="ltNextBtn" class="btn btn-primary">Câu tiếp theo →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU 337 TOEFL PBT IDIOMS (12 Mini-Lessons + TOEFL Barron's)
+    // =========================================================================
+    const IDIOMS = [
+      // --- Mini-Lesson 1.1 (31) ---
+      { lesson: "Mini-Lesson 1.1", idiom: "about to", en: "almost ready to", vi: "sắp sửa, chuẩn bị" },
+      { lesson: "Mini-Lesson 1.1", idiom: "above all", en: "most importantly", vi: "quan trọng nhất là" },
+      { lesson: "Mini-Lesson 1.1", idiom: "add up", en: "make sense; be logical", vi: "hợp lý, có lý" },
+      { lesson: "Mini-Lesson 1.1", idiom: "all at once", en: "suddenly; without warning", vi: "đột nhiên, bất thình lình" },
+      { lesson: "Mini-Lesson 1.1", idiom: "all of a sudden", en: "all at once; suddenly", vi: "bất chợt, đột ngột" },
+      { lesson: "Mini-Lesson 1.1", idiom: "as a matter of fact", en: "in reality; actually", vi: "thực tế là, thật ra" },
+      { lesson: "Mini-Lesson 1.1", idiom: "as a rule", en: "generally; customarily", vi: "thông thường, theo lệ" },
+      { lesson: "Mini-Lesson 1.1", idiom: "at ease", en: "not nervous; calm", vi: "thoải mái, bình tĩnh" },
+      { lesson: "Mini-Lesson 1.1", idiom: "at the drop of a hat", en: "quickly; without any preparation time", vi: "ngay lập tức, không chần chừ" },
+      { lesson: "Mini-Lesson 1.1", idiom: "back out (of)", en: "withdraw an offer", vi: "rút lui, nuốt lời" },
+      { lesson: "Mini-Lesson 1.1", idiom: "bank on", en: "depend on; count on", vi: "tin cậy, trông cậy vào" },
+      { lesson: "Mini-Lesson 1.1", idiom: "be my guest", en: "do what you want; feel free; help yourself", vi: "cứ tự nhiên" },
+      { lesson: "Mini-Lesson 1.1", idiom: "be rusty", en: "need practice or review", vi: "bị lụt nghề, cần ôn lại" },
+      { lesson: "Mini-Lesson 1.1", idiom: "beats me", en: "I don't know; I have no idea", vi: "tôi chịu, không biết nữa" },
+      { lesson: "Mini-Lesson 1.1", idiom: "better off", en: "in an improved condition", vi: "khá hơn, có lợi hơn" },
+      { lesson: "Mini-Lesson 1.1", idiom: "bite off more than one can chew", en: "take on more responsibility than one can handle", vi: "ôm đồm quá sức" },
+      { lesson: "Mini-Lesson 1.1", idiom: "bound to", en: "certain to; sure to", vi: "chắc chắn sẽ" },
+      { lesson: "Mini-Lesson 1.1", idiom: "break down", en: "stop functioning (a machine, for example)", vi: "bị hỏng (máy móc)" },
+      { lesson: "Mini-Lesson 1.1", idiom: "break in (on)", en: "interrupt", vi: "ngắt lời, xen vào" },
+      { lesson: "Mini-Lesson 1.1", idiom: "break the ice", en: "break through social barriers", vi: "phá vỡ sự ngại ngùng ban đầu" },
+      { lesson: "Mini-Lesson 1.1", idiom: "break the news (to)", en: "inform; give bad news", vi: "báo tin (thường là tin xấu)" },
+      { lesson: "Mini-Lesson 1.1", idiom: "break up", en: "end (a meeting, for example)", vi: "giải tán, kết thúc (cuộc họp)" },
+      { lesson: "Mini-Lesson 1.1", idiom: "break up (with)", en: "stop being a couple", vi: "chia tay" },
+      { lesson: "Mini-Lesson 1.1", idiom: "a breeze", en: "something very simple and easy to do", vi: "việc dễ như trở bàn tay" },
+      { lesson: "Mini-Lesson 1.1", idiom: "bring about", en: "cause to happen", vi: "gây ra, mang lại" },
+      { lesson: "Mini-Lesson 1.1", idiom: "bring up", en: "(1) raise (a child); (2) introduce (a topic)", vi: "(1) nuôi nấng; (2) đề cập chủ đề" },
+      { lesson: "Mini-Lesson 1.1", idiom: "brush up on", en: "review; study; practice", vi: "ôn lại, trau dồi lại" },
+      { lesson: "Mini-Lesson 1.1", idiom: "bump into", en: "meet unexpectedly; run into", vi: "tình cờ gặp" },
+      { lesson: "Mini-Lesson 1.1", idiom: "by and large", en: "mostly; generally; on the whole", vi: "nhìn chung, nói chung" },
+      { lesson: "Mini-Lesson 1.1", idiom: "by heart", en: "by memory; learned word for word", vi: "thuộc lòng" },
+      { lesson: "Mini-Lesson 1.1", idiom: "by no means", en: "in no way; not at all", vi: "hoàn toàn không" },
+
+      // --- Mini-Lesson 1.2 (22) ---
+      { lesson: "Mini-Lesson 1.2", idiom: "call it a day", en: "stop working for the day; go home", vi: "nghỉ tay, kết thúc ngày làm việc" },
+      { lesson: "Mini-Lesson 1.2", idiom: "call off", en: "cancel", vi: "hủy bỏ" },
+      { lesson: "Mini-Lesson 1.2", idiom: "call on", en: "visit", vi: "ghé thăm" },
+      { lesson: "Mini-Lesson 1.2", idiom: "calm down", en: "relax", vi: "bình tĩnh lại" },
+      { lesson: "Mini-Lesson 1.2", idiom: "care for", en: "(1) take care of; (2) like; feel affection for", vi: "(1) chăm sóc; (2) thích" },
+      { lesson: "Mini-Lesson 1.2", idiom: "catch on", en: "become popular", vi: "trở nên phổ biến" },
+      { lesson: "Mini-Lesson 1.2", idiom: "catch on (to)", en: "understand; learn", vi: "hiểu ra, nắm bắt được" },
+      { lesson: "Mini-Lesson 1.2", idiom: "catch up (with)", en: "go as fast as; catch", vi: "đuổi kịp" },
+      { lesson: "Mini-Lesson 1.2", idiom: "check in (or into)", en: "register (at a hotel)", vi: "làm thủ tục nhận phòng" },
+      { lesson: "Mini-Lesson 1.2", idiom: "check out (of)", en: "(1) leave (a hotel); (2) take material (from a library)", vi: "(1) trả phòng; (2) mượn sách" },
+      { lesson: "Mini-Lesson 1.2", idiom: "cheer up", en: "become cheerful; be happy", vi: "vui lên" },
+      { lesson: "Mini-Lesson 1.2", idiom: "chip in (on/for)", en: "contribute", vi: "góp tiền, chung tay" },
+      { lesson: "Mini-Lesson 1.2", idiom: "clear up", en: "(1) clarify; (2) become nice and sunny", vi: "(1) làm rõ; (2) trời quang tạnh" },
+      { lesson: "Mini-Lesson 1.2", idiom: "come across", en: "find; meet; encounter", vi: "tình cờ thấy/gặp" },
+      { lesson: "Mini-Lesson 1.2", idiom: "come around (to)", en: "begin to change one's opinion; begin to agree with", vi: "đổi ý, dần đồng tình" },
+      { lesson: "Mini-Lesson 1.2", idiom: "come down with", en: "become sick with (an illness)", vi: "mắc bệnh, bị ốm" },
+      { lesson: "Mini-Lesson 1.2", idiom: "come up with", en: "think of (an idea)", vi: "nảy ra (ý tưởng)" },
+      { lesson: "Mini-Lesson 1.2", idiom: "cost an arm and a leg", en: "be very expensive", vi: "đắt cắt cổ" },
+      { lesson: "Mini-Lesson 1.2", idiom: "count on", en: "depend on; rely on; bank on", vi: "tin cậy, dựa vào" },
+      { lesson: "Mini-Lesson 1.2", idiom: "count out", en: "eliminate; no longer consider as a factor", vi: "loại ra, không tính đến" },
+      { lesson: "Mini-Lesson 1.2", idiom: "cut off", en: "stop; discontinue (a service)", vi: "cắt, ngừng cung cấp" },
+      { lesson: "Mini-Lesson 1.2", idiom: "cut out for", en: "have an aptitude for; be qualified for", vi: "có khiếu, phù hợp với" },
+
+      // --- Mini-Lesson 1.3 (22) ---
+      { lesson: "Mini-Lesson 1.3", idiom: "day in and day out", en: "constantly; for a long time", vi: "ngày này qua ngày khác, liên tục" },
+      { lesson: "Mini-Lesson 1.3", idiom: "die down", en: "become less severe; quiet down", vi: "dịu xuống, lắng xuống" },
+      { lesson: "Mini-Lesson 1.3", idiom: "do over", en: "do again; repeat", vi: "làm lại" },
+      { lesson: "Mini-Lesson 1.3", idiom: "do without", en: "not have", vi: "xoay xở mà không cần có" },
+      { lesson: "Mini-Lesson 1.3", idiom: "down the drain", en: "wasted; done for no reason", vi: "đổ sông đổ bể, lãng phí" },
+      { lesson: "Mini-Lesson 1.3", idiom: "dream up", en: "invent; think of; come up with", vi: "nghĩ ra, bịa ra" },
+      { lesson: "Mini-Lesson 1.3", idiom: "drop (someone) a line", en: "send someone a letter", vi: "viết thư/nhắn tin cho ai" },
+      { lesson: "Mini-Lesson 1.3", idiom: "drop in (on)", en: "visit informally", vi: "tạt qua thăm" },
+      { lesson: "Mini-Lesson 1.3", idiom: "drop off", en: "(1) leave something; (2) take someone home / let out of a car", vi: "(1) gửi đồ; (2) thả ai xuống xe" },
+      { lesson: "Mini-Lesson 1.3", idiom: "drop out (of)", en: "stop attending (classes)", vi: "bỏ học" },
+      { lesson: "Mini-Lesson 1.3", idiom: "easy as pie", en: "very simple; a piece of cake", vi: "dễ ợt" },
+      { lesson: "Mini-Lesson 1.3", idiom: "eyes bigger than one's stomach", en: "take more food than one can eat", vi: "no bụng đói con mắt" },
+      { lesson: "Mini-Lesson 1.3", idiom: "fall behind", en: "not move as quickly as; lag behind", vi: "tụt lại phía sau" },
+      { lesson: "Mini-Lesson 1.3", idiom: "fall through", en: "fail to happen", vi: "thất bại, đổ bể (kế hoạch)" },
+      { lesson: "Mini-Lesson 1.3", idiom: "a far cry from", en: "not similar to; not as good as", vi: "khác xa so với" },
+      { lesson: "Mini-Lesson 1.3", idiom: "fed up (with)", en: "not able to tolerate; disgusted with", vi: "chán ngấy" },
+      { lesson: "Mini-Lesson 1.3", idiom: "feel free", en: "do something if one wants", vi: "cứ tự nhiên" },
+      { lesson: "Mini-Lesson 1.3", idiom: "feel like", en: "be inclined to; want to", vi: "muốn, có hứng" },
+      { lesson: "Mini-Lesson 1.3", idiom: "feel like a million dollars", en: "feel very good", vi: "cảm thấy cực kỳ tuyệt vời" },
+      { lesson: "Mini-Lesson 1.3", idiom: "feel up to", en: "feel able to do something; ready to", vi: "cảm thấy đủ sức làm gì" },
+      { lesson: "Mini-Lesson 1.3", idiom: "few and far between", en: "uncommon and infrequent", vi: "hiếm hoi, ít ỏi" },
+      { lesson: "Mini-Lesson 1.3", idiom: "figure out", en: "understand; solve", vi: "tìm ra, hiểu ra" },
+
+      // --- Mini-Lesson 1.4 (26) ---
+      { lesson: "Mini-Lesson 1.4", idiom: "fill in", en: "write in a blank (on a form)", vi: "điền vào chỗ trống" },
+      { lesson: "Mini-Lesson 1.4", idiom: "fill in (for)", en: "substitute for", vi: "làm thay cho ai" },
+      { lesson: "Mini-Lesson 1.4", idiom: "fill one in", en: "provide missing information", vi: "cập nhật thông tin cho ai" },
+      { lesson: "Mini-Lesson 1.4", idiom: "fill out", en: "complete (an application form)", vi: "điền hoàn chỉnh đơn" },
+      { lesson: "Mini-Lesson 1.4", idiom: "find out", en: "learn; discover", vi: "tìm ra, phát hiện ra" },
+      { lesson: "Mini-Lesson 1.4", idiom: "a fish out of water", en: "someone not in his/her normal surroundings", vi: "lạc lõng, không quen môi trường" },
+      { lesson: "Mini-Lesson 1.4", idiom: "fix up", en: "repair; renovate", vi: "sửa chữa, tân trang" },
+      { lesson: "Mini-Lesson 1.4", idiom: "follow in one's footsteps", en: "do what someone else did (especially a parent)", vi: "nối gót, theo nghề" },
+      { lesson: "Mini-Lesson 1.4", idiom: "for good", en: "permanently; forever", vi: "mãi mãi, vĩnh viễn" },
+      { lesson: "Mini-Lesson 1.4", idiom: "for the time being", en: "temporarily; for now", vi: "tạm thời, trước mắt" },
+      { lesson: "Mini-Lesson 1.4", idiom: "from out of the blue", en: "unexpectedly; without warning", vi: "bất ngờ, từ trên trời rơi xuống" },
+      { lesson: "Mini-Lesson 1.4", idiom: "get a kick out of", en: "enjoy; have fun doing something", vi: "thích thú khi làm gì" },
+      { lesson: "Mini-Lesson 1.4", idiom: "get along with", en: "have good relations with", vi: "hòa thuận với" },
+      { lesson: "Mini-Lesson 1.4", idiom: "get carried away", en: "go too far; do/buy too much", vi: "quá đà, hăng quá mức" },
+      { lesson: "Mini-Lesson 1.4", idiom: "get in one's blood", en: "become a habit; become customary", vi: "ngấm vào máu, thành thói quen" },
+      { lesson: "Mini-Lesson 1.4", idiom: "get in over one's head", en: "take on too much responsibility", vi: "vướng vào việc quá sức" },
+      { lesson: "Mini-Lesson 1.4", idiom: "get in the way", en: "block; obstruct", vi: "cản trở, ngáng đường" },
+      { lesson: "Mini-Lesson 1.4", idiom: "get in touch with", en: "contact", vi: "liên lạc với" },
+      { lesson: "Mini-Lesson 1.4", idiom: "get off", en: "leave (a vehicle)", vi: "xuống (xe, tàu)" },
+      { lesson: "Mini-Lesson 1.4", idiom: "get off the ground", en: "start to be successful", vi: "khởi sắc, bắt đầu thuận lợi" },
+      { lesson: "Mini-Lesson 1.4", idiom: "get on", en: "board (a vehicle)", vi: "lên (xe, tàu)" },
+      { lesson: "Mini-Lesson 1.4", idiom: "get over", en: "recover from (a disease)", vi: "vượt qua, khỏi bệnh" },
+      { lesson: "Mini-Lesson 1.4", idiom: "get rid of", en: "discard; no longer have", vi: "vứt bỏ, loại bỏ" },
+      { lesson: "Mini-Lesson 1.4", idiom: "get under way", en: "begin; start", vi: "bắt đầu tiến hành" },
+      { lesson: "Mini-Lesson 1.4", idiom: "give (someone) a cold shoulder", en: "act unfriendly toward someone; ignore", vi: "tỏ ra lạnh nhạt, phớt lờ" },
+      { lesson: "Mini-Lesson 1.4", idiom: "give away", en: "distribute (for free)", vi: "cho đi, phát miễn phí" },
+
+      // --- Mini-Lesson 1.5 (28) ---
+      { lesson: "Mini-Lesson 1.5", idiom: "get the hang of something", en: "learn how to do something", vi: "nắm được cách làm" },
+      { lesson: "Mini-Lesson 1.5", idiom: "give a hand", en: "applaud; clap", vi: "vỗ tay" },
+      { lesson: "Mini-Lesson 1.5", idiom: "give a hand (with)", en: "assist", vi: "giúp một tay" },
+      { lesson: "Mini-Lesson 1.5", idiom: "go easy on", en: "not punish severely", vi: "nhẹ tay với ai" },
+      { lesson: "Mini-Lesson 1.5", idiom: "go on (with)", en: "continue", vi: "tiếp tục" },
+      { lesson: "Mini-Lesson 1.5", idiom: "go overboard", en: "do too much; buy too much", vi: "làm quá lên, tiêu quá tay" },
+      { lesson: "Mini-Lesson 1.5", idiom: "go with", en: "(1) accompany; (2) look good together", vi: "(1) đi cùng; (2) hợp với (đồ mặc)" },
+      { lesson: "Mini-Lesson 1.5", idiom: "go without saying", en: "be clear; be obvious", vi: "điều hiển nhiên, khỏi cần nói" },
+      { lesson: "Mini-Lesson 1.5", idiom: "grow up", en: "to mature; to become an adult", vi: "trưởng thành" },
+      { lesson: "Mini-Lesson 1.5", idiom: "hand in", en: "give back to; return", vi: "nộp bài, trả lại" },
+      { lesson: "Mini-Lesson 1.5", idiom: "hand out", en: "distribute", vi: "phát ra" },
+      { lesson: "Mini-Lesson 1.5", idiom: "hang on", en: "wait", vi: "chờ chút" },
+      { lesson: "Mini-Lesson 1.5", idiom: "hard to come by", en: "difficult to find", vi: "khó tìm" },
+      { lesson: "Mini-Lesson 1.5", idiom: "have a heart", en: "be compassionate; show mercy", vi: "có lòng thương, nhân từ" },
+      { lesson: "Mini-Lesson 1.5", idiom: "have a hunch", en: "have an intuitive feeling", vi: "có linh cảm" },
+      { lesson: "Mini-Lesson 1.5", idiom: "have a word with (someone)", en: "talk to someone briefly", vi: "nói chuyện ngắn với ai" },
+      { lesson: "Mini-Lesson 1.5", idiom: "have on", en: "wear", vi: "đang mặc/đeo" },
+      { lesson: "Mini-Lesson 1.5", idiom: "have one's hands full", en: "be very busy; have a challenging job", vi: "bận tối mắt tối mũi" },
+      { lesson: "Mini-Lesson 1.5", idiom: "have the time of one's life", en: "have fun; have a great time", vi: "có khoảng thời gian tuyệt vời" },
+      { lesson: "Mini-Lesson 1.5", idiom: "hear firsthand (from)", en: "get information directly from someone", vi: "nghe trực tiếp từ ai" },
+      { lesson: "Mini-Lesson 1.5", idiom: "hear from", en: "be contacted by; be in touch with", vi: "nhận được tin từ ai" },
+      { lesson: "Mini-Lesson 1.5", idiom: "hear of", en: "know about; be familiar with", vi: "từng nghe nói đến" },
+      { lesson: "Mini-Lesson 1.5", idiom: "hit it off", en: "become friendly (at a first meeting)", vi: "nhanh chóng thân thiết" },
+      { lesson: "Mini-Lesson 1.5", idiom: "hit the road", en: "leave; go away", vi: "lên đường" },
+      { lesson: "Mini-Lesson 1.5", idiom: "hold on", en: "wait", vi: "đợi đã" },
+      { lesson: "Mini-Lesson 1.5", idiom: "hold on (to)", en: "grasp", vi: "nắm chặt lấy" },
+      { lesson: "Mini-Lesson 1.5", idiom: "hold still", en: "not move", vi: "đứng yên" },
+      { lesson: "Mini-Lesson 1.5", idiom: "hold up", en: "delay", vi: "làm chậm trễ" },
+
+      // --- Mini-Lesson 1.6 (29) ---
+      { lesson: "Mini-Lesson 1.6", idiom: "in a nutshell", en: "in summary; in brief", vi: "tóm lại, ngắn gọn là" },
+      { lesson: "Mini-Lesson 1.6", idiom: "in favor of", en: "in agreement with; supporting", vi: "ủng hộ, tán thành" },
+      { lesson: "Mini-Lesson 1.6", idiom: "in hot water", en: "in trouble", vi: "gặp rắc rối" },
+      { lesson: "Mini-Lesson 1.6", idiom: "in no time", en: "very soon; very quickly", vi: "nhanh chóng, chớp mắt" },
+      { lesson: "Mini-Lesson 1.6", idiom: "in person", en: "face to face", vi: "trực tiếp gặp mặt" },
+      { lesson: "Mini-Lesson 1.6", idiom: "in store", en: "in the future; coming up", vi: "sắp tới, đang chờ đón" },
+      { lesson: "Mini-Lesson 1.6", idiom: "in the dark", en: "not knowing; confused", vi: "mù tịt, không hay biết" },
+      { lesson: "Mini-Lesson 1.6", idiom: "in the long run", en: "over a long period of time", vi: "về lâu dài" },
+      { lesson: "Mini-Lesson 1.6", idiom: "in the same boat", en: "in the same situation; having the same problem", vi: "cùng chung cảnh ngộ" },
+      { lesson: "Mini-Lesson 1.6", idiom: "iron out", en: "solve (a problem)", vi: "giải quyết ổn thỏa" },
+      { lesson: "Mini-Lesson 1.6", idiom: "join the club", en: "have the same problem as other people", vi: "cùng cảnh ngộ thôi" },
+      { lesson: "Mini-Lesson 1.6", idiom: "jump to conclusions", en: "form opinions without sufficient evidence", vi: "vội kết luận" },
+      { lesson: "Mini-Lesson 1.6", idiom: "keep an eye on", en: "watch; take care of; look after", vi: "trông nom, để mắt tới" },
+      { lesson: "Mini-Lesson 1.6", idiom: "keep an eye out (for)", en: "look for", vi: "để ý tìm kiếm" },
+      { lesson: "Mini-Lesson 1.6", idiom: "keep on (with)", en: "continue", vi: "tiếp tục" },
+      { lesson: "Mini-Lesson 1.6", idiom: "keep track of", en: "know where something/someone is", vi: "theo dõi, nắm thông tin" },
+      { lesson: "Mini-Lesson 1.6", idiom: "keep up (with)", en: "maintain the same speed as", vi: "theo kịp" },
+      { lesson: "Mini-Lesson 1.6", idiom: "kill time", en: "spend time doing unimportant things", vi: "giết thời gian" },
+      { lesson: "Mini-Lesson 1.6", idiom: "know like the back of one's hand", en: "be very familiar with", vi: "biết rõ như lòng bàn tay" },
+      { lesson: "Mini-Lesson 1.6", idiom: "lay off", en: "put out of work", vi: "sa thải (tạm thời/cắt giảm)" },
+      { lesson: "Mini-Lesson 1.6", idiom: "learn the ropes", en: "become familiar with; get used to", vi: "làm quen với công việc/quy trình" },
+      { lesson: "Mini-Lesson 1.6", idiom: "leave out", en: "not include; omit", vi: "bỏ sót, lược bỏ" },
+      { lesson: "Mini-Lesson 1.6", idiom: "leave someone/something alone", en: "not disturb", vi: "để yên" },
+      { lesson: "Mini-Lesson 1.6", idiom: "let someone down", en: "disappoint", vi: "làm ai thất vọng" },
+      { lesson: "Mini-Lesson 1.6", idiom: "let up", en: "decline in intensity (rain, for example)", vi: "ngớt, giảm bớt" },
+      { lesson: "Mini-Lesson 1.6", idiom: "look after", en: "take care of; mind", vi: "chăm sóc" },
+      { lesson: "Mini-Lesson 1.6", idiom: "look for", en: "try to locate", vi: "tìm kiếm" },
+      { lesson: "Mini-Lesson 1.6", idiom: "look forward to", en: "anticipate (with pleasure)", vi: "mong đợi" },
+      { lesson: "Mini-Lesson 1.6", idiom: "look into", en: "investigate", vi: "điều tra, xem xét" },
+
+      // --- Mini-Lesson 1.7 (39) ---
+      { lesson: "Mini-Lesson 1.7", idiom: "look like", en: "resemble", vi: "trông giống" },
+      { lesson: "Mini-Lesson 1.7", idiom: "look out (for)", en: "be careful", vi: "coi chừng, cẩn thận" },
+      { lesson: "Mini-Lesson 1.7", idiom: "look over", en: "examine; read", vi: "xem qua, kiểm tra" },
+      { lesson: "Mini-Lesson 1.7", idiom: "look up", en: "(1) find information; (2) try to locate someone", vi: "(1) tra cứu; (2) tìm gặp" },
+      { lesson: "Mini-Lesson 1.7", idiom: "look up to", en: "respect; admire", vi: "kính trọng, ngưỡng mộ" },
+      { lesson: "Mini-Lesson 1.7", idiom: "make a fool of oneself", en: "act embarrassingly", vi: "tự làm bẽ mặt" },
+      { lesson: "Mini-Lesson 1.7", idiom: "make a point of", en: "make a special effort", vi: "cố ý, chú trọng làm gì" },
+      { lesson: "Mini-Lesson 1.7", idiom: "make ends meet", en: "balance a budget", vi: "xoay xở đủ sống" },
+      { lesson: "Mini-Lesson 1.7", idiom: "make sense (of)", en: "be logical and clear; understand", vi: "hiểu được, có nghĩa" },
+      { lesson: "Mini-Lesson 1.7", idiom: "make up", en: "invent; create", vi: "bịa ra, dựng lên" },
+      { lesson: "Mini-Lesson 1.7", idiom: "make up one's mind", en: "decide", vi: "quyết định" },
+      { lesson: "Mini-Lesson 1.7", idiom: "make way for", en: "allow space for; provide a path for", vi: "nhường chỗ cho" },
+      { lesson: "Mini-Lesson 1.7", idiom: "mean to", en: "intend to", vi: "có ý định" },
+      { lesson: "Mini-Lesson 1.7", idiom: "mixed up", en: "confused", vi: "bối rối, nhầm lẫn" },
+      { lesson: "Mini-Lesson 1.7", idiom: "music to one's ears", en: "something that sounds pleasant", vi: "nghe thật êm tai" },
+      { lesson: "Mini-Lesson 1.7", idiom: "a nervous wreck", en: "someone who is very nervous", vi: "người cực kỳ căng thẳng" },
+      { lesson: "Mini-Lesson 1.7", idiom: "next to nothing", en: "very little (money); cheap", vi: "rẻ bèo, chẳng đáng bao nhiêu" },
+      { lesson: "Mini-Lesson 1.7", idiom: "no doubt about it", en: "certainly; definitely", vi: "chắc chắn rồi" },
+      { lesson: "Mini-Lesson 1.7", idiom: "no harm done", en: "there was no damage done", vi: "không sao đâu, chẳng thiệt hại gì" },
+      { lesson: "Mini-Lesson 1.7", idiom: "not at all", en: "not in any way; not to any degree", vi: "không hề, không có gì" },
+      { lesson: "Mini-Lesson 1.7", idiom: "not believe one's ears/eyes", en: "be unable to believe what one hears/sees", vi: "không tin vào tai/mắt mình" },
+      { lesson: "Mini-Lesson 1.7", idiom: "not think much of", en: "not like; not have a good opinion of", vi: "không đánh giá cao" },
+      { lesson: "Mini-Lesson 1.7", idiom: "odds and ends", en: "small, miscellaneous items", vi: "đồ lặt vặt" },
+      { lesson: "Mini-Lesson 1.7", idiom: "an old hand (at)", en: "an experienced person", vi: "người lành nghề, có kinh nghiệm" },
+      { lesson: "Mini-Lesson 1.7", idiom: "on edge", en: "nervous", vi: "căng thẳng, bồn chồn" },
+      { lesson: "Mini-Lesson 1.7", idiom: "on end", en: "consecutively, without a break", vi: "liên tục không nghỉ" },
+      { lesson: "Mini-Lesson 1.7", idiom: "on hand", en: "easily available", vi: "có sẵn" },
+      { lesson: "Mini-Lesson 1.7", idiom: "on needles and pins", en: "nervous; anxious", vi: "đứng ngồi không yên" },
+      { lesson: "Mini-Lesson 1.7", idiom: "on one's own", en: "independent", vi: "tự lập, tự làm một mình" },
+      { lesson: "Mini-Lesson 1.7", idiom: "on second thought", en: "after reconsidering", vi: "nghĩ lại thì" },
+      { lesson: "Mini-Lesson 1.7", idiom: "on the go", en: "always busy; always moving", vi: "luôn bận rộn, di chuyển" },
+      { lesson: "Mini-Lesson 1.7", idiom: "on the tip of one's tongue", en: "almost able to remember", vi: "sắp nhớ ra (trên đầu lưỡi)" },
+      { lesson: "Mini-Lesson 1.7", idiom: "on the whole", en: "in general", vi: "nhìn chung" },
+      { lesson: "Mini-Lesson 1.7", idiom: "out of (something)", en: "not having something", vi: "hết sạch" },
+      { lesson: "Mini-Lesson 1.7", idiom: "out of one's mind", en: "insane; illogical; irrational", vi: "mất trí, điên rồ" },
+      { lesson: "Mini-Lesson 1.7", idiom: "out of order", en: "broken; not functioning properly", vi: "bị hỏng (máy móc)" },
+      { lesson: "Mini-Lesson 1.7", idiom: "out of the question", en: "definitely not; impossible", vi: "không đời nào, bất khả thi" },
+      { lesson: "Mini-Lesson 1.7", idiom: "over and over", en: "again and again; repeatedly", vi: "lặp đi lặp lại" },
+      { lesson: "Mini-Lesson 1.7", idiom: "over one's head", en: "not understandable; obscure", vi: "quá khó hiểu" },
+
+      // --- Mini-Lesson 1.8 (21) ---
+      { lesson: "Mini-Lesson 1.8", idiom: "part with", en: "no longer have; get rid of", vi: "rời xa, bỏ đi thứ gì" },
+      { lesson: "Mini-Lesson 1.8", idiom: "pass up", en: "not accept; not choose", vi: "bỏ qua (cơ hội)" },
+      { lesson: "Mini-Lesson 1.8", idiom: "pass with flying colors", en: "do very well (on a test)", vi: "vượt qua xuất sắc" },
+      { lesson: "Mini-Lesson 1.8", idiom: "pat oneself on the back", en: "congratulate oneself", vi: "tự khen ngợi bản thân" },
+      { lesson: "Mini-Lesson 1.8", idiom: "pay attention (to)", en: "concentrate on; focus on", vi: "chú ý tới" },
+      { lesson: "Mini-Lesson 1.8", idiom: "pick out", en: "choose; select", vi: "chọn lựa" },
+      { lesson: "Mini-Lesson 1.8", idiom: "pick up", en: "(1) take from a surface; (2) get someone/something; (3) learn informally", vi: "(1) nhặt lên; (2) đón/lấy; (3) học lỏm" },
+      { lesson: "Mini-Lesson 1.8", idiom: "pick up the tab (for)", en: "pay for", vi: "trả tiền (hóa đơn)" },
+      { lesson: "Mini-Lesson 1.8", idiom: "the picture of", en: "a perfect example of something", vi: "hình mẫu hoàn hảo của" },
+      { lesson: "Mini-Lesson 1.8", idiom: "play it by ear", en: "do something without a definite plan", vi: "tùy cơ ứng biến" },
+      { lesson: "Mini-Lesson 1.8", idiom: "play it safe", en: "choose a cautious plan", vi: "chọn phương án an toàn" },
+      { lesson: "Mini-Lesson 1.8", idiom: "point out", en: "indicate", vi: "chỉ ra" },
+      { lesson: "Mini-Lesson 1.8", idiom: "a pretty penny", en: "a lot of money", vi: "rất nhiều tiền" },
+      { lesson: "Mini-Lesson 1.8", idiom: "pull one's leg", en: "joke with someone; make up a story", vi: "trêu chọc, nói đùa" },
+      { lesson: "Mini-Lesson 1.8", idiom: "push one's luck", en: "keep taking chances", vi: "thử vận may quá đà" },
+      { lesson: "Mini-Lesson 1.8", idiom: "put aside", en: "save for later; set aside", vi: "để dành, gác lại" },
+      { lesson: "Mini-Lesson 1.8", idiom: "put away", en: "return something to its proper place", vi: "cất gọn vào chỗ cũ" },
+      { lesson: "Mini-Lesson 1.8", idiom: "put off", en: "delay; postpone", vi: "trì hoãn" },
+      { lesson: "Mini-Lesson 1.8", idiom: "put on", en: "begin to wear", vi: "mặc vào, đeo vào" },
+      { lesson: "Mini-Lesson 1.8", idiom: "put together", en: "assemble", vi: "lắp ráp, ghép lại" },
+      { lesson: "Mini-Lesson 1.8", idiom: "put up with", en: "tolerate", vi: "chịu đựng" },
+
+      // --- Mini-Lesson 1.9 (33) ---
+      { lesson: "Mini-Lesson 1.9", idiom: "right away", en: "immediately", vi: "ngay lập tức" },
+      { lesson: "Mini-Lesson 1.9", idiom: "ring a bell (with)", en: "sound familiar to", vi: "nghe quen quen" },
+      { lesson: "Mini-Lesson 1.9", idiom: "rough it", en: "experience difficult or primitive conditions", vi: "sống tạm bợ, thiếu tiện nghi" },
+      { lesson: "Mini-Lesson 1.9", idiom: "rule out", en: "say something is impossible; eliminate", vi: "loại trừ khả năng" },
+      { lesson: "Mini-Lesson 1.9", idiom: "run a temperature", en: "have a fever", vi: "bị sốt" },
+      { lesson: "Mini-Lesson 1.9", idiom: "run for office", en: "try to get elected", vi: "tranh cử" },
+      { lesson: "Mini-Lesson 1.9", idiom: "run into", en: "(1) meet unexpectedly; (2) collide with", vi: "(1) tình cờ gặp; (2) đụng vào" },
+      { lesson: "Mini-Lesson 1.9", idiom: "run late", en: "be late; be in a hurry", vi: "bị trễ, đang vội" },
+      { lesson: "Mini-Lesson 1.9", idiom: "run of the mill", en: "ordinary", vi: "bình thường, tầm thường" },
+      { lesson: "Mini-Lesson 1.9", idiom: "run out of", en: "exhaust the supply of", vi: "hết sạch" },
+      { lesson: "Mini-Lesson 1.9", idiom: "save one's breath", en: "don't bother asking someone", vi: "đừng tốn công nói vô ích" },
+      { lesson: "Mini-Lesson 1.9", idiom: "search me", en: "I don't know; beats me", vi: "tôi chịu, không biết" },
+      { lesson: "Mini-Lesson 1.9", idiom: "see eye to eye (with/on)", en: "have the same opinion; be in agreement", vi: "đồng quan điểm" },
+      { lesson: "Mini-Lesson 1.9", idiom: "see (someone) off", en: "accompany (to an airport/station)", vi: "tiễn ai đi" },
+      { lesson: "Mini-Lesson 1.9", idiom: "see to", en: "take care of; check on; fix", vi: "lo liệu, kiểm tra, sửa" },
+      { lesson: "Mini-Lesson 1.9", idiom: "serve one right", en: "receive the proper punishment", vi: "đáng đời" },
+      { lesson: "Mini-Lesson 1.9", idiom: "short for", en: "a nickname for", vi: "tên viết tắt của" },
+      { lesson: "Mini-Lesson 1.9", idiom: "show around", en: "orient; give a tour", vi: "dẫn đi tham quan" },
+      { lesson: "Mini-Lesson 1.9", idiom: "show off", en: "try to attract attention by unusual behavior", vi: "khoe khoang, làm màu" },
+      { lesson: "Mini-Lesson 1.9", idiom: "show up", en: "arrive", vi: "xuất hiện, tới nơi" },
+      { lesson: "Mini-Lesson 1.9", idiom: "shut down", en: "close", vi: "đóng cửa, ngừng hoạt động" },
+      { lesson: "Mini-Lesson 1.9", idiom: "sign up (for)", en: "enroll (for a class)", vi: "đăng ký học/tham gia" },
+      { lesson: "Mini-Lesson 1.9", idiom: "sing another tune", en: "change one's opinion; feel differently", vi: "đổi giọng, đổi thái độ" },
+      { lesson: "Mini-Lesson 1.9", idiom: "size up", en: "measure; estimate", vi: "đánh giá, ước lượng" },
+      { lesson: "Mini-Lesson 1.9", idiom: "sleep on it", en: "postpone a decision until the next day", vi: "để mai tính/suy nghĩ thêm" },
+      { lesson: "Mini-Lesson 1.9", idiom: "slowly but surely", en: "gradually; steadily", vi: "chậm mà chắc" },
+      { lesson: "Mini-Lesson 1.9", idiom: "snowed under", en: "very busy", vi: "ngập đầu trong việc" },
+      { lesson: "Mini-Lesson 1.9", idiom: "so far, so good", en: "up until now, there are no problems", vi: "đến giờ vẫn ổn" },
+      { lesson: "Mini-Lesson 1.9", idiom: "sooner or later", en: "at some indefinite future time", vi: "sớm hay muộn" },
+      { lesson: "Mini-Lesson 1.9", idiom: "speak one's mind", en: "say what one is thinking", vi: "nói thẳng suy nghĩ" },
+      { lesson: "Mini-Lesson 1.9", idiom: "speak up", en: "speak more loudly", vi: "nói to lên" },
+      { lesson: "Mini-Lesson 1.9", idiom: "speak up for", en: "support verbally", vi: "lên tiếng bênh vực" },
+      { lesson: "Mini-Lesson 1.9", idiom: "spell out (for)", en: "make something very clear; explain in detail", vi: "giải thích cặn kẽ" },
+
+      // --- Mini-Lesson 1.10 (21) ---
+      { lesson: "Mini-Lesson 1.10", idiom: "spick and span", en: "extremely clean; spotless", vi: "sạch bóng, gọn gàng" },
+      { lesson: "Mini-Lesson 1.10", idiom: "stack up against", en: "compare with", vi: "so sánh với" },
+      { lesson: "Mini-Lesson 1.10", idiom: "stamp out", en: "eliminate; wipe out", vi: "dập tắt, xóa bỏ" },
+      { lesson: "Mini-Lesson 1.10", idiom: "stand for", en: "(1) tolerate; (2) symbolize; represent", vi: "(1) chịu đựng; (2) viết tắt/tượng trưng cho" },
+      { lesson: "Mini-Lesson 1.10", idiom: "stand out", en: "be noticeable", vi: "nổi bật" },
+      { lesson: "Mini-Lesson 1.10", idiom: "stay out", en: "not come home", vi: "đi chơi chưa về nhà" },
+      { lesson: "Mini-Lesson 1.10", idiom: "stay out/up to all hours", en: "come home (or go to bed) very late", vi: "về khuya / thức rất khuya" },
+      { lesson: "Mini-Lesson 1.10", idiom: "stay up", en: "not go to bed", vi: "thức khuya" },
+      { lesson: "Mini-Lesson 1.10", idiom: "stick with", en: "not change; stay with", vi: "kiên trì bám theo" },
+      { lesson: "Mini-Lesson 1.10", idiom: "stock up on", en: "get a large supply of something", vi: "tích trữ số lượng lớn" },
+      { lesson: "Mini-Lesson 1.10", idiom: "a stone's throw from", en: "not far away from; close to", vi: "rất gần" },
+      { lesson: "Mini-Lesson 1.10", idiom: "stop by", en: "visit informally; go to see", vi: "ghé qua" },
+      { lesson: "Mini-Lesson 1.10", idiom: "straighten up", en: "clean up; make tidy", vi: "dọn dẹp gọn gàng" },
+      { lesson: "Mini-Lesson 1.10", idiom: "stuck with", en: "have something one cannot get rid of", vi: "bị mắc kẹt với thứ gì" },
+      { lesson: "Mini-Lesson 1.10", idiom: "take a break", en: "stop working for a short time", vi: "nghỉ giải lao" },
+      { lesson: "Mini-Lesson 1.10", idiom: "take a lot of nerve", en: "require a lot of courage", vi: "cần nhiều can đảm" },
+      { lesson: "Mini-Lesson 1.10", idiom: "take a lot out of (someone)", en: "drain energy from someone", vi: "làm ai kiệt sức" },
+      { lesson: "Mini-Lesson 1.10", idiom: "take advantage of", en: "utilize; make use of; exploit", vi: "tận dụng, lợi dụng" },
+      { lesson: "Mini-Lesson 1.10", idiom: "take after", en: "resemble; look like", vi: "giống (người thân)" },
+      { lesson: "Mini-Lesson 1.10", idiom: "take apart", en: "disassemble", vi: "tháo rời" },
+      { lesson: "Mini-Lesson 1.10", idiom: "take it easy", en: "relax; calm down", vi: "thư giãn, bình tĩnh" },
+
+      // --- Mini-Lesson 1.11 (22) ---
+      { lesson: "Mini-Lesson 1.11", idiom: "take a short cut", en: "take a more direct or faster route", vi: "đi đường tắt" },
+      { lesson: "Mini-Lesson 1.11", idiom: "take off", en: "(1) remove (clothing); (2) ascend (plane); (3) become popular quickly", vi: "(1) cởi ra; (2) cất cánh; (3) phất nhanh" },
+      { lesson: "Mini-Lesson 1.11", idiom: "take over", en: "assume control or responsibility", vi: "tiếp quản" },
+      { lesson: "Mini-Lesson 1.11", idiom: "take part (in)", en: "participate in", vi: "tham gia" },
+      { lesson: "Mini-Lesson 1.11", idiom: "take the plunge", en: "finally take action; do something different", vi: "liều thử, bắt đầu hành động" },
+      { lesson: "Mini-Lesson 1.11", idiom: "take time off (from)", en: "take a vacation or a break from work/school", vi: "xin nghỉ phép" },
+      { lesson: "Mini-Lesson 1.11", idiom: "take up", en: "begin to study some topic or activity", vi: "bắt đầu theo đuổi (môn/sở thích)" },
+      { lesson: "Mini-Lesson 1.11", idiom: "talk down to", en: "speak to someone as if a child; patronize", vi: "nói giọng bề trên" },
+      { lesson: "Mini-Lesson 1.11", idiom: "talk into", en: "persuade; convince", vi: "thuyết phục làm gì" },
+      { lesson: "Mini-Lesson 1.11", idiom: "talk out of", en: "dissuade; convince not to do something", vi: "khuyên ngăn đừng làm" },
+      { lesson: "Mini-Lesson 1.11", idiom: "talk over", en: "discuss", vi: "thảo luận" },
+      { lesson: "Mini-Lesson 1.11", idiom: "tear oneself away from", en: "stop doing something interesting", vi: "dứt ra khỏi việc đang thích" },
+      { lesson: "Mini-Lesson 1.11", idiom: "tear up", en: "rip into small pieces", vi: "xé vụn" },
+      { lesson: "Mini-Lesson 1.11", idiom: "tell apart", en: "distinguish", vi: "phân biệt" },
+      { lesson: "Mini-Lesson 1.11", idiom: "things are looking up", en: "the situation is improving", vi: "tình hình đang tốt lên" },
+      { lesson: "Mini-Lesson 1.11", idiom: "think over", en: "consider", vi: "cân nhắc kỹ" },
+      { lesson: "Mini-Lesson 1.11", idiom: "throw away", en: "discard; get rid of", vi: "vứt đi" },
+      { lesson: "Mini-Lesson 1.11", idiom: "throw cold water on", en: "discourage; force to cancel", vi: "dội gáo nước lạnh, làm nản lòng" },
+      { lesson: "Mini-Lesson 1.11", idiom: "throw the book at someone", en: "give someone the maximum punishment", vi: "phạt mức nặng nhất" },
+      { lesson: "Mini-Lesson 1.11", idiom: "try on", en: "test clothing before buying", vi: "thử quần áo" },
+      { lesson: "Mini-Lesson 1.11", idiom: "try out", en: "test a product before buying", vi: "dùng thử" },
+      { lesson: "Mini-Lesson 1.11", idiom: "try out (for)", en: "audition for; attempt to join", vi: "thử vai, thi tuyển vào đội" },
+
+      // --- Mini-Lesson 1.12 (20) ---
+      { lesson: "Mini-Lesson 1.12", idiom: "turn around", en: "face in a different direction", vi: "quay lại" },
+      { lesson: "Mini-Lesson 1.12", idiom: "turn down", en: "(1) reject an offer; (2) decrease the intensity of", vi: "(1) từ chối; (2) vặn nhỏ" },
+      { lesson: "Mini-Lesson 1.12", idiom: "turn in", en: "(1) return; hand in; (2) go to bed", vi: "(1) nộp lại; (2) đi ngủ" },
+      { lesson: "Mini-Lesson 1.12", idiom: "turn into", en: "change to; transform into", vi: "biến thành" },
+      { lesson: "Mini-Lesson 1.12", idiom: "turn off", en: "stop the operation; shut off", vi: "tắt" },
+      { lesson: "Mini-Lesson 1.12", idiom: "turn on", en: "start the operation", vi: "bật" },
+      { lesson: "Mini-Lesson 1.12", idiom: "turn out", en: "(1) result; end up; (2) produce; (3) arrive/gather", vi: "(1) hóa ra; (2) sản xuất; (3) có mặt" },
+      { lesson: "Mini-Lesson 1.12", idiom: "turn up", en: "(1) increase in intensity; (2) arrive", vi: "(1) vặn to lên; (2) xuất hiện" },
+      { lesson: "Mini-Lesson 1.12", idiom: "under the weather", en: "slightly ill", vi: "hơi mệt, khó ở" },
+      { lesson: "Mini-Lesson 1.12", idiom: "use up", en: "use completely", vi: "dùng hết sạch" },
+      { lesson: "Mini-Lesson 1.12", idiom: "wait on", en: "serve", vi: "phục vụ" },
+      { lesson: "Mini-Lesson 1.12", idiom: "walk on air", en: "be very happy", vi: "vui như đi trên mây" },
+      { lesson: "Mini-Lesson 1.12", idiom: "warm up", en: "(1) heat; (2) practice; prepare for", vi: "(1) hâm nóng; (2) khởi động" },
+      { lesson: "Mini-Lesson 1.12", idiom: "warm up (to)", en: "become friendly with; start to enjoy", vi: "bắt đầu có thiện cảm" },
+      { lesson: "Mini-Lesson 1.12", idiom: "watch out (for)", en: "be alert; look out for", vi: "coi chừng, đề phòng" },
+      { lesson: "Mini-Lesson 1.12", idiom: "wear out", en: "become no longer useful because of wear", vi: "sờn rách, hao mòn" },
+      { lesson: "Mini-Lesson 1.12", idiom: "what the doctor ordered", en: "exactly what was needed; the perfect thing", vi: "đúng thứ đang cần" },
+      { lesson: "Mini-Lesson 1.12", idiom: "wipe out", en: "eliminate; stamp out", vi: "xóa sổ, quét sạch" },
+      { lesson: "Mini-Lesson 1.12", idiom: "without a hitch", en: "without a problem", vi: "suôn sẻ không trục trặc" },
+      { lesson: "Mini-Lesson 1.12", idiom: "work out", en: "(1) exercise; (2) bring to a successful conclusion; solve", vi: "(1) tập thể dục; (2) giải quyết ổn thỏa" },
+
+      // --- TOEFL Barron's (23) ---
+      { lesson: "TOEFL Barron's", idiom: "about time", en: "indicates that something should have happened earlier", vi: "đã đến lúc (lẽ ra phải sớm hơn)" },
+      { lesson: "TOEFL Barron's", idiom: "ahead of time", en: "early, in advance", vi: "sớm, trước thời hạn" },
+      { lesson: "TOEFL Barron's", idiom: "all along", en: "from the beginning, always, all the time", vi: "ngay từ đầu, suốt từ trước" },
+      { lesson: "TOEFL Barron's", idiom: "all day long", en: "the entire day", vi: "suốt cả ngày" },
+      { lesson: "TOEFL Barron's", idiom: "all in all", en: "everything taken into account", vi: "xét chung lại" },
+      { lesson: "TOEFL Barron's", idiom: "all the time", en: "continually, regularly", vi: "luôn luôn, suốt" },
+      { lesson: "TOEFL Barron's", idiom: "as for", en: "referring to, concerning, regarding", vi: "về phần, đối với" },
+      { lesson: "TOEFL Barron's", idiom: "as usual", en: "as occurs most of the time, typically", vi: "như thường lệ" },
+      { lesson: "TOEFL Barron's", idiom: "at first", en: "at the beginning", vi: "lúc đầu" },
+      { lesson: "TOEFL Barron's", idiom: "at last", en: "finally, after a long time", vi: "cuối cùng thì" },
+      { lesson: "TOEFL Barron's", idiom: "at (the) least", en: "no less than, minimum", vi: "ít nhất là" },
+      { lesson: "TOEFL Barron's", idiom: "at (the) most", en: "maximum, not more than", vi: "tối đa là" },
+      { lesson: "TOEFL Barron's", idiom: "be broke", en: "have no money", vi: "hết sạch tiền, cháy túi" },
+      { lesson: "TOEFL Barron's", idiom: "be short of", en: "not have enough", vi: "thiếu hụt" },
+      { lesson: "TOEFL Barron's", idiom: "be/get used to", en: "be/get accustomed to", vi: "quen với" },
+      { lesson: "TOEFL Barron's", idiom: "by far", en: "greatly, clearly, by a large margin", vi: "bỏ xa, vượt trội hơn hẳn" },
+      { lesson: "TOEFL Barron's", idiom: "by the way", en: "mention in passing, incidentally", vi: "nhân tiện đây" },
+      { lesson: "TOEFL Barron's", idiom: "catch a cold", en: "to become ill with a cold", vi: "bị cảm lạnh" },
+      { lesson: "TOEFL Barron's", idiom: "change (one's) mind", en: "alter/change an earlier decision/opinion", vi: "đổi ý" },
+      { lesson: "TOEFL Barron's", idiom: "clean up", en: "make clean and organized", vi: "dọn dẹp sạch sẽ" },
+      { lesson: "TOEFL Barron's", idiom: "get hold of", en: "talk to, reach, contact", vi: "liên lạc được với" },
+      { lesson: "TOEFL Barron's", idiom: "have (someone) over", en: "invite for a visit", vi: "mời ai tới nhà chơi" },
+      { lesson: "TOEFL Barron's", idiom: "lose one's cool / fly off the handle / blow one's stack", en: "get angry", vi: "nổi nóng, mất bình tĩnh" }
+    ];
+
+    // Gán ID duy nhất cho từng thẻ
+    IDIOMS.forEach((item, idx) => { item.id = `${item.lesson}::${idx}`; });
+
+    // =========================================================================
+    // STATE & LOCALSTORAGE (Anki SRS Tracking)
+    // =========================================================================
+    const STORAGE_KEY = "toefl_pbt_idioms_progress_v1";
+    let progress = loadProgress();
+    let currentLesson = "ALL";
+    let activePool = [];
+
+    function loadProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch {}
+    }
+
+    function getCardStatus(id) {
+      return progress[id]?.status || "new"; // 'new' | 'learning' | 'mastered'
+    }
+
+    function updateStats() {
+      const total = activePool.length;
+      let n = 0, l = 0, m = 0;
+      for (const c of activePool) {
+        const st = getCardStatus(c.id);
+        if (st === "mastered") m++;
+        else if (st === "learning") l++;
+        else n++;
+      }
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statNew").textContent = n;
+      document.getElementById("statLearning").textContent = l;
+      document.getElementById("statMastered").textContent = m;
+    }
+
+    // Speech Synthesis Helper
+    function speak(text, rate = 1.0) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      // Làm sạch văn bản trong ngoặc khi đọc để tự nhiên hơn
+      const clean = text.replace(/\//g, " or ");
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = "en-US";
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // =========================================================================
+    // LESSON SELECTOR & TABS
+    // =========================================================================
+    function initLessonSelect() {
+      const sel = document.getElementById("lessonSelect");
+      const lessons = [...new Set(IDIOMS.map(i => i.lesson))];
+      sel.innerHTML = `<option value="ALL">Tất cả (${IDIOMS.length} thẻ)</option>`;
+      lessons.forEach(l => {
+        const count = IDIOMS.filter(i => i.lesson === l).length;
+        const opt = document.createElement("option");
+        opt.value = l;
+        opt.textContent = `${l} (${count})`;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener("change", () => {
+        currentLesson = sel.value;
+        applyLessonFilter();
+      });
+    }
+
+    function applyLessonFilter() {
+      activePool = currentLesson === "ALL"
+        ? [...IDIOMS]
+        : IDIOMS.filter(i => i.lesson === currentLesson);
+      updateStats();
+      initFlashcards();
+      initMatching();
+      initQuiz();
+      initListen();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById(`tab-${tab}`).classList.add("active");
+        if (tab === "listen") {
+          setTimeout(() => document.getElementById("ltInput").focus(), 100);
+        }
+      });
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      if (confirm("Bạn có chắc muốn xóa toàn bộ tiến độ học đã lưu?")) {
+        progress = {};
+        saveProgress();
+        updateStats();
+        renderFlashcard();
+      }
+    });
+
+    // =========================================================================
+    // TAB 1: FLASHCARDS (ANKI STYLE)
+    // =========================================================================
+    let fcQueue = [];
+    let fcDoneCount = 0;
+    let fcTotalInitial = 0;
+    let fcFlipped = false;
+
+    function initFlashcards(doShuffle = false) {
+      fcQueue = doShuffle ? shuffle(activePool) : [...activePool];
+      fcDoneCount = 0;
+      fcTotalInitial = fcQueue.length;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const cardEl = document.getElementById("flashcard");
+      cardEl.classList.remove("flipped");
+      fcFlipped = false;
+      document.getElementById("fcFlipPrompt").style.display = "block";
+      document.getElementById("fcRatings").style.display = "none";
+
+      if (fcQueue.length === 0) {
+        document.getElementById("fcIdiom").textContent = "🎉 Hoàn thành lượt ôn!";
+        document.getElementById("fcEn").textContent = "Bạn đã duyệt hết các thẻ trong bài này.";
+        document.getElementById("fcVi").textContent = "Nhấn 'Học từ đầu' hoặc chọn bài khác.";
+        document.getElementById("fcCounter").textContent = `${fcTotalInitial} / ${fcTotalInitial}`;
+        document.getElementById("fcProgress").style.width = "100%";
+        document.getElementById("fcFlipPrompt").style.display = "none";
+        return;
+      }
+
+      const item = fcQueue[0];
+      const st = getCardStatus(item.id);
+      const stLabel = st === "mastered" ? "Đã thuộc" : st === "learning" ? "Đang học" : "Mới";
+
+      document.getElementById("fcLessonBadge").textContent = item.lesson;
+      document.getElementById("fcLessonBadgeBack").textContent = item.lesson;
+      const statusBadge = document.getElementById("fcStatusBadge");
+      statusBadge.textContent = stLabel;
+      statusBadge.className = `badge badge-status-${st}`;
+
+      document.getElementById("fcIdiom").textContent = item.idiom;
+      document.getElementById("fcIdiomMini").textContent = item.idiom;
+      document.getElementById("fcEn").textContent = item.en;
+      document.getElementById("fcVi").textContent = item.vi;
+
+      document.getElementById("fcCounter").textContent = `${Math.min(fcDoneCount + 1, fcTotalInitial)} / ${fcTotalInitial}`;
+      document.getElementById("fcQueueInfo").textContent = `(Còn ${fcQueue.length} thẻ trong hàng đợi)`;
+      const pct = fcTotalInitial ? Math.round((fcDoneCount / fcTotalInitial) * 100) : 0;
+      document.getElementById("fcProgress").style.width = `${pct}%`;
+    }
+
+    function flipCard() {
+      if (fcQueue.length === 0) return;
+      fcFlipped = !fcFlipped;
+      document.getElementById("flashcard").classList.toggle("flipped", fcFlipped);
+      if (fcFlipped) {
+        document.getElementById("fcFlipPrompt").style.display = "none";
+        document.getElementById("fcRatings").style.display = "grid";
+      } else {
+        document.getElementById("fcFlipPrompt").style.display = "block";
+        document.getElementById("fcRatings").style.display = "none";
+      }
+    }
+
+    function rateCard(rating) {
+      if (fcQueue.length === 0) return;
+      const item = fcQueue.shift();
+      const now = Date.now();
+      let status = "learning";
+      let interval = 1;
+
+      if (rating === "again") {
+        status = "learning";
+        interval = 0;
+        // Đưa thẻ quay lại sau 2-3 thẻ để ôn ngay
+        const insertPos = Math.min(2, fcQueue.length);
+        fcQueue.splice(insertPos, 0, item);
+      } else if (rating === "hard") {
+        status = "learning";
+        interval = 1;
+        fcDoneCount++;
+      } else if (rating === "good") {
+        status = "mastered";
+        interval = 3;
+        fcDoneCount++;
+      } else if (rating === "easy") {
+        status = "mastered";
+        interval = 7;
+        fcDoneCount++;
+      }
+
+      progress[item.id] = { status, interval, lastSeen: now };
+      saveProgress();
+      updateStats();
+      renderFlashcard();
+    }
+
+    document.getElementById("flashcard").addEventListener("click", (e) => {
+      if (e.target.closest("#fcSpeakBtn")) return;
+      flipCard();
+    });
+    document.getElementById("fcShowAnswerBtn").addEventListener("click", flipCard);
+    document.getElementById("fcSpeakBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (fcQueue.length > 0) speak(fcQueue[0].idiom);
+    });
+    document.getElementById("fcShuffleBtn").addEventListener("click", () => initFlashcards(true));
+    document.getElementById("fcRestartBtn").addEventListener("click", () => initFlashcards(false));
+
+    document.querySelectorAll(".rate-btn").forEach(btn => {
+      btn.addEventListener("click", () => rateCard(btn.dataset.rate));
+    });
+
+    // Keyboard shortcuts for Flashcards
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("tab-flashcard").classList.contains("active")) return;
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        flipCard();
+      } else if (fcFlipped && e.key === "1") rateCard("again");
+      else if (fcFlipped && e.key === "2") rateCard("hard");
+      else if (fcFlipped && e.key === "3") rateCard("good");
+      else if (fcFlipped && e.key === "4") rateCard("easy");
+      else if (e.key.toLowerCase() === "s" && fcQueue.length > 0) speak(fcQueue[0].idiom);
+    });
+
+    // =========================================================================
+    // TAB 2: MATCHING GAME
+    // =========================================================================
+    let matchSelectedLeft = null;
+    let matchSelectedRight = null;
+    let matchPairsRemaining = 0;
+    let matchMoves = 0;
+    let matchSeconds = 0;
+    let matchTimerId = null;
+
+    function startMatchTimer() {
+      clearInterval(matchTimerId);
+      matchSeconds = 0;
+      document.getElementById("matchTimer").textContent = "00:00";
+      matchTimerId = setInterval(() => {
+        matchSeconds++;
+        const m = String(Math.floor(matchSeconds / 60)).padStart(2, "0");
+        const s = String(matchSeconds % 60).padStart(2, "0");
+        document.getElementById("matchTimer").textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function initMatching() {
+      const mode = document.getElementById("matchModeSelect").value;
+      document.getElementById("matchRightTitle").textContent = mode === "vi" ? "Nghĩa tiếng Việt" : "Nghĩa tiếng Anh";
+      const banner = document.getElementById("matchBanner");
+      banner.style.display = "none";
+
+      matchSelectedLeft = null;
+      matchSelectedRight = null;
+      matchMoves = 0;
+      document.getElementById("matchMoves").textContent = "0";
+
+      const sample = shuffle(activePool).slice(0, Math.min(6, activePool.length));
+      matchPairsRemaining = sample.length;
+
+      const leftEl = document.getElementById("matchLeft");
+      const rightEl = document.getElementById("matchRight");
+      leftEl.innerHTML = "";
+      rightEl.innerHTML = "";
+
+      const leftItems = shuffle(sample);
+      const rightItems = shuffle(sample);
+
+      leftItems.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "match-tile";
+        div.textContent = item.idiom;
+        div.dataset.id = item.id;
+        div.addEventListener("click", () => handleMatchClick("left", div));
+        leftEl.appendChild(div);
+      });
+
+      rightItems.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "match-tile";
+        div.textContent = mode === "vi" ? item.vi : item.en;
+        div.dataset.id = item.id;
+        div.addEventListener("click", () => handleMatchClick("right", div));
+        rightEl.appendChild(div);
+      });
+
+      startMatchTimer();
+    }
+
+    function handleMatchClick(side, el) {
+      if (el.classList.contains("matched")) return;
+
+      if (side === "left") {
+        if (matchSelectedLeft) matchSelectedLeft.classList.remove("selected");
+        matchSelectedLeft = el;
+        el.classList.add("selected");
+        speak(el.textContent);
+      } else {
+        if (matchSelectedRight) matchSelectedRight.classList.remove("selected");
+        matchSelectedRight = el;
+        el.classList.add("selected");
+      }
+
+      if (matchSelectedLeft && matchSelectedRight) {
+        matchMoves++;
+        document.getElementById("matchMoves").textContent = matchMoves;
+        const a = matchSelectedLeft;
+        const b = matchSelectedRight;
+
+        if (a.dataset.id === b.dataset.id) {
+          a.classList.remove("selected");
+          b.classList.remove("selected");
+          a.classList.add("matched");
+          b.classList.add("matched");
+          matchPairsRemaining--;
+          if (matchPairsRemaining === 0) {
+            clearInterval(matchTimerId);
+            const banner = document.getElementById("matchBanner");
+            banner.textContent = `🎉 Tuyệt vời! Bạn ghép đúng tất cả sau ${matchMoves} lượt trong ${document.getElementById("matchTimer").textContent}.`;
+            banner.style.display = "block";
+          }
+        } else {
+          a.classList.add("wrong");
+          b.classList.add("wrong");
+          setTimeout(() => {
+            a.classList.remove("wrong", "selected");
+            b.classList.remove("wrong", "selected");
+          }, 400);
+        }
+        matchSelectedLeft = null;
+        matchSelectedRight = null;
+      }
+    }
+
+    document.getElementById("matchRestartBtn").addEventListener("click", initMatching);
+    document.getElementById("matchModeSelect").addEventListener("change", initMatching);
+
+    // =========================================================================
+    // TAB 3: MULTIPLE CHOICE QUIZ
+    // =========================================================================
+    let quizQueue = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function initQuiz() {
+      quizQueue = shuffle(activePool);
+      quizIndex = 0;
+      quizScore = 0;
+      document.getElementById("quizTotal").textContent = quizQueue.length;
+      document.getElementById("quizScore").textContent = "0";
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      document.getElementById("quizFeedback").style.display = "none";
+      document.getElementById("quizNextBtn").style.display = "none";
+
+      if (quizIndex >= quizQueue.length) {
+        document.getElementById("quizPromptLabel").textContent = "Kết quả bài kiểm tra";
+        document.getElementById("quizQuestion").textContent = `Bạn đạt ${quizScore} / ${quizQueue.length} điểm!`;
+        document.getElementById("quizOptions").innerHTML = "";
+        document.getElementById("quizProgress").style.width = "100%";
+        document.getElementById("quizSpeakBtn").style.display = "none";
+        return;
+      }
+
+      const mode = document.getElementById("quizModeSelect").value;
+      const current = quizQueue[quizIndex];
+      document.getElementById("quizProgress").style.width = `${Math.round((quizIndex / quizQueue.length) * 100)}%`;
+
+      const speakBtn = document.getElementById("quizSpeakBtn");
+      if (mode === "en2vi") {
+        document.getElementById("quizPromptLabel").textContent = "Chọn nghĩa tiếng Việt đúng cho:";
+        document.getElementById("quizQuestion").textContent = current.idiom;
+        speakBtn.style.display = "inline-flex";
+      } else if (mode === "vi2en") {
+        document.getElementById("quizPromptLabel").textContent = "Chọn Idiom tiếng Anh đúng cho:";
+        document.getElementById("quizQuestion").textContent = current.vi;
+        speakBtn.style.display = "none";
+      } else {
+        document.getElementById("quizPromptLabel").textContent = "Chọn nghĩa tiếng Anh (theo sách) đúng cho:";
+        document.getElementById("quizQuestion").textContent = current.idiom;
+        speakBtn.style.display = "inline-flex";
+      }
+
+      const distractors = shuffle(IDIOMS.filter(i => i.id !== current.id)).slice(0, 3);
+      const options = shuffle([current, ...distractors]);
+      const letters = ["A", "B", "C", "D"];
+      const container = document.getElementById("quizOptions");
+      container.innerHTML = "";
+
+      options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-opt";
+        const labelText = mode === "en2vi" ? opt.vi : mode === "vi2en" ? opt.idiom : opt.en;
+        btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${labelText}</span>`;
+        btn.addEventListener("click", () => handleQuizAnswer(btn, opt, current, container));
+        container.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(btn, selected, current, container) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const isCorrect = selected.id === current.id;
+      const allBtns = container.querySelectorAll(".quiz-opt");
+
+      allBtns.forEach(b => b.disabled = true);
+      if (isCorrect) {
+        btn.classList.add("correct");
+        quizScore++;
+        document.getElementById("quizScore").textContent = quizScore;
+      } else {
+        btn.classList.add("wrong");
+        // Highlight đáp án đúng
+        const mode = document.getElementById("quizModeSelect").value;
+        const rightText = mode === "en2vi" ? current.vi : mode === "vi2en" ? current.idiom : current.en;
+        allBtns.forEach(b => {
+          if (b.textContent.includes(rightText)) b.classList.add("correct");
+        });
+      }
+
+      const fb = document.getElementById("quizFeedback");
+      fb.style.display = "block";
+      fb.innerHTML = `
+        <div style="font-weight:800;margin-bottom:4px;color:${isCorrect ? "var(--success)" : "var(--danger)"};">
+          ${isCorrect ? "✅ Chính xác!" : "❌ Chưa đúng!"}
+        </div>
+        <div><strong>${current.idiom}</strong> <span style="color:var(--text-muted);font-size:13px;">(${current.lesson})</span></div>
+        <div style="color:#334155;">• Anh: ${current.en}</div>
+        <div style="color:var(--primary);font-weight:600;">• Việt: ${current.vi}</div>
+      `;
+      document.getElementById("quizNextBtn").style.display = "inline-flex";
+    }
+
+    document.getElementById("quizSpeakBtn").addEventListener("click", () => {
+      if (quizIndex < quizQueue.length) speak(quizQueue[quizIndex].idiom);
+    });
+    document.getElementById("quizNextBtn").addEventListener("click", () => {
+      quizIndex++;
+      renderQuizQuestion();
+    });
+    document.getElementById("quizRestartBtn").addEventListener("click", initQuiz);
+    document.getElementById("quizModeSelect").addEventListener("change", initQuiz);
+
+    // =========================================================================
+    // TAB 4: LISTEN & TYPE
+    // =========================================================================
+    let ltQueue = [];
+    let ltIndex = 0;
+    let ltScore = 0;
+    let ltCheckedCurrent = false;
+
+    function initListen(doShuffle = true) {
+      ltQueue = doShuffle ? shuffle(activePool) : [...activePool];
+      ltIndex = 0;
+      ltScore = 0;
+      document.getElementById("ltTotal").textContent = ltQueue.length;
+      document.getElementById("ltScore").textContent = "0";
+      renderListenQuestion();
+    }
+
+    function renderListenQuestion() {
+      ltCheckedCurrent = false;
+      document.getElementById("ltDiff").style.display = "none";
+      document.getElementById("ltHintBox").style.display = "none";
+      document.getElementById("ltInput").value = "";
+      document.getElementById("ltIndex").textContent = Math.min(ltIndex + 1, ltQueue.length);
+
+      if (ltQueue.length === 0) return;
+      const item = ltQueue[ltIndex];
+      document.getElementById("ltHintBox").innerHTML = `<strong>Việt:</strong> ${item.vi} <br><strong>Anh:</strong> ${item.en}`;
+    }
+
+    function normalizeText(s) {
+      return s.trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function checkListenAnswer() {
+      if (ltQueue.length === 0) return;
+      const item = ltQueue[ltIndex];
+      const userRaw = document.getElementById("ltInput").value;
+      const userNorm = normalizeText(userRaw);
+      const targetNorm = normalizeText(item.idiom);
+      const diffEl = document.getElementById("ltDiff");
+      diffEl.style.display = "block";
+
+      if (userNorm === targetNorm) {
+        if (!ltCheckedCurrent) {
+          ltScore++;
+          document.getElementById("ltScore").textContent = ltScore;
+          ltCheckedCurrent = true;
+        }
+        diffEl.innerHTML = `
+          <div style="color:var(--success);font-weight:800;margin-bottom:4px;">✅ Tuyệt vời! Bạn viết chính xác!</div>
+          <div><strong>${item.idiom}</strong> — ${item.vi} (${item.en})</div>
+        `;
+      } else {
+        // Highlight character differences
+        let html = "";
+        const maxLen = Math.max(userNorm.length, targetNorm.length);
+        for (let i = 0; i < maxLen; i++) {
+          const uc = userNorm[i] || "";
+          const tc = targetNorm[i] || "";
+          if (uc === tc) {
+            html += `<span class="char-ok">${uc === " " ? "&nbsp;" : uc}</span>`;
+          } else {
+            html += `<span class="char-bad">${uc === "" ? "_" : uc === " " ? "&nbsp;" : uc}</span>`;
+          }
+        }
+        diffEl.innerHTML = `
+          <div style="color:var(--danger);font-weight:800;margin-bottom:6px;">❌ Chưa khớp hoàn toàn:</div>
+          <div style="font-family:monospace;font-size:17px;margin-bottom:6px;">Bạn gõ: ${html}</div>
+          <div><strong>Gợi ý:</strong> ${item.vi}</div>
+        `;
+      }
+    }
+
+    document.getElementById("ltPlayNormal").addEventListener("click", () => {
+      if (ltQueue[ltIndex]) speak(ltQueue[ltIndex].idiom, 1.0);
+    });
+    document.getElementById("ltPlaySlow").addEventListener("click", () => {
+      if (ltQueue[ltIndex]) speak(ltQueue[ltIndex].idiom, 0.7);
+    });
+    document.getElementById("ltHintBtn").addEventListener("click", () => {
+      const box = document.getElementById("ltHintBox");
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    });
+    document.getElementById("ltCheckBtn").addEventListener("click", checkListenAnswer);
+    document.getElementById("ltInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkListenAnswer();
+    });
+    document.getElementById("ltRevealBtn").addEventListener("click", () => {
+      if (!ltQueue[ltIndex]) return;
+      const item = ltQueue[ltIndex];
+      const diffEl = document.getElementById("ltDiff");
+      diffEl.style.display = "block";
+      diffEl.innerHTML = `
+        <div style="font-weight:800;margin-bottom:4px;color:var(--primary);">Đáp án: ${item.idiom}</div>
+        <div>• Anh: ${item.en}</div>
+        <div>• Việt: ${item.vi}</div>
+      `;
+    });
+    document.getElementById("ltNextBtn").addEventListener("click", () => {
+      ltIndex = (ltIndex + 1) % ltQueue.length;
+      renderListenQuestion();
+      if (ltQueue[ltIndex]) speak(ltQueue[ltIndex].idiom, 1.0);
+      document.getElementById("ltInput").focus();
+    });
+    document.getElementById("ltShuffleBtn").addEventListener("click", () => initListen(true));
+
+    // =========================================================================
+    // INIT APP
+    // =========================================================================
+    initLessonSelect();
+    applyLessonFilter();
+  </script>
+</body>
+</html>
