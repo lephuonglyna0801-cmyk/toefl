@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Global Success 6 – Từ Vựng & Đề Thi 50 Phút</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --secondary: #06b6d4;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: white;
+      padding: 22px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.94rem;
+      opacity: 0.95;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 2px solid transparent;
+      padding: 12px 6px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      background: #eef2ff;
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Cards & Quiz */
+    .section-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    /* Vocab Filter & Grid */
+    .vocab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .vocab-controls select,
+    .vocab-controls input {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 10px;
+    }
+
+    .vocab-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .vocab-chip strong { color: var(--text); }
+    .vocab-chip span { font-size: 0.78rem; color: var(--primary); font-weight: 600; }
+
+    /* Quiz Items */
+    .q-item {
+      padding: 16px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .q-item:last-child { border-bottom: none; }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .q-text u {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--primary);
+      font-weight: 800;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border: 2px solid var(--border);
+      background: white;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f5f3ff;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: #eef2ff;
+      font-weight: 600;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opt-btn.incorrect {
+      border-color: var(--danger);
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .explain {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.89rem;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .explain.show { display: block; }
+    .explain.ok { background: #ecfdf5; color: #065f46; border-left: 4px solid var(--success); }
+    .explain.err { background: #fef2f2; color: #991b1b; border-left: 4px solid var(--danger); }
+
+    .text-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 10px 12px;
+      font-size: 0.98rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .text-input:focus { border-color: var(--primary); }
+    .text-input.correct { border-color: var(--success); background: #ecfdf5; }
+    .text-input.incorrect { border-color: var(--danger); background: #fef2f2; }
+
+    .btn {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-outline { background: white; border: 1px solid var(--border); color: var(--text); }
+
+    .timer-box {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .score-banner {
+      display: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 16px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .score-banner.show { display: block; }
+
+    .action-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 780px) {
+      .tabs { grid-template-columns: repeat(3, 1fr); }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Global Success 6 – Luyện Tập Toàn Diện (Units 1–6)</h1>
+  <p>Tích hợp 90 từ vựng trọng tâm • 5 dạng bài mới • Đề thi thử 50 phút</p>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('pronun', this)">1. Phát âm</button>
+    <button class="tab-btn" onclick="switchTab('grammar', this)">2. Trắc nghiệm</button>
+    <button class="tab-btn" onclick="switchTab('error', this)">3. Sửa lỗi sai</button>
+    <button class="tab-btn" onclick="switchTab('fill', this)">4. Chia ĐT / Điền từ</button>
+    <button class="tab-btn" onclick="switchTab('vocab', this)">5. Kho 90 Từ vựng</button>
+    <button class="tab-btn" onclick="switchTab('mock', this)">6. Thi thử (50')</button>
+  </div>
+
+  <!-- TAB 1: PRONUNCIATION -->
+  <section id="panel-pronun" class="panel active">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">Dạng 1: Chọn từ có phần gạch chân phát âm khác (Từ vựng Units 1–6)</div>
+        <span class="badge" id="score-pronun">Điểm: 0 / 0</span>
+      </div>
+      <div id="list-pronun"></div>
+      <div class="action-bar">
+        <button class="btn btn-outline" onclick="renderMCQ('pronun', PRONUN_DATA)">🔄 Làm lại</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: GRAMMAR & VOCAB MCQ -->
+  <section id="panel-grammar" class="panel">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">Dạng 2: Trắc nghiệm Ngữ pháp & Từ vựng trọng tâm</div>
+        <span class="badge" id="score-grammar">Điểm: 0 / 0</span>
+      </div>
+      <div id="list-grammar"></div>
+      <div class="action-bar">
+        <button class="btn btn-outline" onclick="renderMCQ('grammar', GRAMMAR_DATA)">🔄 Làm lại</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ERROR CORRECTION -->
+  <section id="panel-error" class="panel">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">Dạng 3: Tìm lỗi sai trong câu</div>
+        <span class="badge" id="score-error">Điểm: 0 / 0</span>
+      </div>
+      <div id="list-error"></div>
+      <div class="action-bar">
+        <button class="btn btn-outline" onclick="renderMCQ('error', ERROR_DATA)">🔄 Làm lại</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: FILL IN THE BLANK -->
+  <section id="panel-fill" class="panel">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">Dạng 4: Chia động từ / Điền từ thích hợp</div>
+        <span class="badge" id="score-fill">Điểm: 0 / 0</span>
+      </div>
+      <div id="list-fill"></div>
+      <div class="action-bar">
+        <button class="btn btn-success" onclick="checkAllFill()">✅ Chấm điểm tất cả</button>
+        <button class="btn btn-outline" onclick="renderFill()">🔄 Làm lại</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: VOCABULARY BANK -->
+  <section id="panel-vocab" class="panel">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">Kho 90 từ vựng & cụm từ Global Success 6</div>
+        <span class="badge" id="vocab-count">Hiển thị: 90 / 90</span>
+      </div>
+      <div class="vocab-controls">
+        <select id="vocabUnit" onchange="renderVocab()">
+          <option value="all">Tất cả (Units 1–6)</option>
+          <option value="Unit 1">Unit 1 (15 từ)</option>
+          <option value="Unit 2">Unit 2 (18 từ)</option>
+          <option value="Unit 3">Unit 3 (17 từ)</option>
+          <option value="Unit 4">Unit 4 (16 từ)</option>
+          <option value="Unit 5">Unit 5 (8 từ)</option>
+          <option value="Unit 6">Unit 6 (16 từ)</option>
+        </select>
+        <input type="text" id="vocabSearch" placeholder="Tìm từ vựng..." oninput="renderVocab()" />
+      </div>
+      <div class="vocab-grid" id="vocabGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: MOCK TEST 50 MINUTES -->
+  <section id="panel-mock" class="panel">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">Dạng 6: Đề thi thử tổng hợp (40 câu – 50 phút)</div>
+        <div class="timer-box" id="mockTimer">⏱ 50:00</div>
+      </div>
+      <div class="score-banner" id="mockBanner"></div>
+      <div id="list-mock"></div>
+      <div class="action-bar">
+        <button class="btn btn-primary" id="mockSubmitBtn" onclick="submitMock()">📝 Nộp bài & Xem điểm</button>
+        <button class="btn btn-outline" onclick="initMock()">🔄 Tạo đề thi mới</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // KHO 90 TỪ VỰNG GLOBAL SUCCESS 6
+  const VOCAB_DATA = [
+    // Unit 1 (15)
+    { u: "Unit 1", w: "activity (n)" }, { u: "Unit 1", w: "art (n)" }, { u: "Unit 1", w: "boarding school (n)" },
+    { u: "Unit 1", w: "calculator (n)" }, { u: "Unit 1", w: "classmate (n)" }, { u: "Unit 1", w: "compass (n)" },
+    { u: "Unit 1", w: "favourite (adj)" }, { u: "Unit 1", w: "help (n, v)" }, { u: "Unit 1", w: "international (adj)" },
+    { u: "Unit 1", w: "interview (n, v)" }, { u: "Unit 1", w: "knock (v)" }, { u: "Unit 1", w: "remember (v)" },
+    { u: "Unit 1", w: "share (v)" }, { u: "Unit 1", w: "smart (adj)" }, { u: "Unit 1", w: "swimming pool (n)" },
+    // Unit 2 (18)
+    { u: "Unit 2", w: "between (pre)" }, { u: "Unit 2", w: "chest of drawers" }, { u: "Unit 2", w: "cooker (n)" },
+    { u: "Unit 2", w: "country house (n)" }, { u: "Unit 2", w: "crazy (adj)" }, { u: "Unit 2", w: "cupboard (n)" },
+    { u: "Unit 2", w: "department store (n)" }, { u: "Unit 2", w: "dishwasher (n)" }, { u: "Unit 2", w: "flat (n)" },
+    { u: "Unit 2", w: "furniture (n)" }, { u: "Unit 2", w: "hall (n)" }, { u: "Unit 2", w: "in front of (pre)" },
+    { u: "Unit 2", w: "next to (pre)" }, { u: "Unit 2", w: "shelf (n)" }, { u: "Unit 2", w: "sink (n)" },
+    { u: "Unit 2", w: "strange (adj)" }, { u: "Unit 2", w: "town house (n)" }, { u: "Unit 2", w: "wardrobe (n)" },
+    // Unit 3 (17)
+    { u: "Unit 3", w: "active (adj)" }, { u: "Unit 3", w: "appearance (n)" }, { u: "Unit 3", w: "careful (adj)" },
+    { u: "Unit 3", w: "caring (adj)" }, { u: "Unit 3", w: "cheek (n)" }, { u: "Unit 3", w: "clever (adj)" },
+    { u: "Unit 3", w: "confident (adj)" }, { u: "Unit 3", w: "creative (adj)" }, { u: "Unit 3", w: "friendly (adj)" },
+    { u: "Unit 3", w: "funny (adj)" }, { u: "Unit 3", w: "hard-working (adj)" }, { u: "Unit 3", w: "kind (adj)" },
+    { u: "Unit 3", w: "loving (adj)" }, { u: "Unit 3", w: "personality (n)" }, { u: "Unit 3", w: "shoulder (n)" },
+    { u: "Unit 3", w: "shy (adj)" }, { u: "Unit 3", w: "slim (adj)" },
+    // Unit 4 (16)
+    { u: "Unit 4", w: "art gallery (n)" }, { u: "Unit 4", w: "busy (adj)" }, { u: "Unit 4", w: "cathedral (n)" },
+    { u: "Unit 4", w: "cross (v)" }, { u: "Unit 4", w: "dislike (v)" }, { u: "Unit 4", w: "famous (adj)" },
+    { u: "Unit 4", w: "faraway (adj)" }, { u: "Unit 4", w: "finally (adv)" }, { u: "Unit 4", w: "narrow (adj)" },
+    { u: "Unit 4", w: "outdoor (adj)" }, { u: "Unit 4", w: "railway station" }, { u: "Unit 4", w: "sandy (adj)" },
+    { u: "Unit 4", w: "square (n)" }, { u: "Unit 4", w: "suburb (n)" }, { u: "Unit 4", w: "turning (n)" },
+    { u: "Unit 4", w: "workshop (n)" },
+    // Unit 5 (8)
+    { u: "Unit 5", w: "amazing (adj)" }, { u: "Unit 5", w: "backpack (n)" }, { u: "Unit 5", w: "boat (n)" },
+    { u: "Unit 5", w: "compass (n)" }, { u: "Unit 5", w: "desert (n)" }, { u: "Unit 5", w: "island (n)" },
+    { u: "Unit 5", w: "join in (v)" }, { u: "Unit 5", w: "landscape (n)" },
+    // Unit 6 (16)
+    { u: "Unit 6", w: "behave (v)" }, { u: "Unit 6", w: "celebrate (v)" }, { u: "Unit 6", w: "cheer (v)" },
+    { u: "Unit 6", w: "decorate (v)" }, { u: "Unit 6", w: "family gathering" }, { u: "Unit 6", w: "firework (n)" },
+    { u: "Unit 6", w: "fun (n)" }, { u: "Unit 6", w: "luck (n)" }, { u: "Unit 6", w: "lucky money" },
+    { u: "Unit 6", w: "mochi rice cake" }, { u: "Unit 6", w: "relative (n)" }, { u: "Unit 6", w: "strike (v)" },
+    { u: "Unit 6", w: "temple (n)" }, { u: "Unit 6", w: "throw (v)" }, { u: "Unit 6", w: "welcome (v)" },
+    { u: "Unit 6", w: "wish (n, v)" }
+  ];
+
+  // DẠNG 1: PHÁT ÂM (10 CÂU MỚI)
+  const PRONUN_DATA = [
+    { unit: "Unit 1 (/ɑː/ & /ʌ/)", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["sm<u>ar</u>t", "<u>ar</u>t", "f<u>u</u>n", "p<u>ar</u>k"], ans: 2, exp: "'fun' đọc là /ʌ/, các từ còn lại đọc là /ɑː/." },
+    { unit: "Unit 1 (/ɑː/ & /ʌ/)", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["c<u>o</u>mpass", "l<u>u</u>ck", "m<u>o</u>ther", "cl<u>a</u>ssmate"], ans: 3, exp: "'classmate' có âm /ɑː/, các từ còn lại có âm /ʌ/." },
+    { unit: "Unit 2 (/s/ & /z/)", q: "Chọn từ có đuôi -s phát âm khác:", opts: ["sink<u>s</u>", "cupboard<u>s</u>", "wardrobe<u>s</u>", "drawer<u>s</u>"], ans: 0, exp: "'sinks' kết thúc bằng âm vô thanh /k/ nên -s đọc là /s/. Các từ còn lại đọc là /z/." },
+    { unit: "Unit 2 (/s/ & /z/)", q: "Chọn từ có đuôi -s phát âm khác:", opts: ["flat<u>s</u>", "cat<u>s</u>", "book<u>s</u>", "hall<u>s</u>"], ans: 3, exp: "'halls' kết thúc bằng âm hữu thanh /l/ nên -s đọc là /z/. Các từ còn lại đọc là /s/." },
+    { unit: "Unit 3 (/b/ & /p/)", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["<u>b</u>ackpack", "<u>p</u>ersonality", "<u>b</u>oat", "<u>b</u>usy"], ans: 1, exp: "'personality' bắt đầu bằng /p/, các từ còn lại bắt đầu bằng /b/." },
+    { unit: "Unit 4 (/ɪ/ & /iː/)", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["sl<u>i</u>m", "ch<u>ee</u>k", "b<u>i</u>g", "f<u>i</u>sh"], ans: 1, exp: "'cheek' có âm /iː/ (dài), các từ còn lại có âm /ɪ/ (ngắn)." },
+    { unit: "Unit 4 (/ɪ/ & /iː/)", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["b<u>ea</u>ch", "p<u>ea</u>ceful", "t<u>ea</u>m", "d<u>i</u>slike"], ans: 3, exp: "'dislike' có âm /ɪ/, các từ còn lại có âm /iː/." },
+    { unit: "Unit 5 (/t/ & /d/)", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["<u>t</u>emple", "<u>t</u>urning", "<u>d</u>esert", "<u>t</u>hrow"], ans: 2, exp: "'desert' bắt đầu bằng /d/, các từ còn lại bắt đầu bằng /t/." },
+    { unit: "Unit 6 (/s/ & /ʃ/)", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["<u>sh</u>oulder", "<u>sh</u>y", "<u>s</u>quare", "<u>sh</u>are"], ans: 2, exp: "'square' bắt đầu bằng /s/, các từ còn lại bắt đầu bằng /ʃ/." },
+    { unit: "Unit 6 (/s/ & /ʃ/)", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["wi<u>sh</u>", "<u>s</u>uburb", "<u>s</u>andy", "<u>s</u>ink"], ans: 0, exp: "'wish' có âm /ʃ/, các từ còn lại có âm /s/." }
+  ];
+
+  // DẠNG 2: TRẮC NGHIỆM NGỮ PHÁP & TỪ VỰNG (20 CÂU MỚI)
+  const GRAMMAR_DATA = [
+    { unit: "Unit 1", q: "Students live and study at a ______ during the week.", opts: ["boarding school", "swimming pool", "department store", "railway station"], ans: 0, exp: "Trường nội trú nơi học sinh vừa học vừa ở là 'boarding school'." },
+    { unit: "Unit 1", q: "I always use a ______ in maths class to do quick calculations.", opts: ["compass", "calculator", "firework", "wardrobe"], ans: 1, exp: "Máy tính cầm tay dùng trong giờ toán là 'calculator'." },
+    { unit: "Unit 1", q: "My classmate usually ______ her notes with me.", opts: ["share", "shares", "sharing", "is share"], ans: 1, exp: "Chủ ngữ số ít 'My classmate' ở HT đơn → shares." },
+    { unit: "Unit 1", q: "How often ______ they knock on the door before entering?", opts: ["do", "does", "are", "is"], ans: 0, exp: "Chủ ngữ 'they' với động từ thường 'knock' dùng trợ động từ 'do'." },
+    { unit: "Unit 2", q: "We keep all our clean clothes in the ______.", opts: ["dishwasher", "sink", "wardrobe", "cooker"], ans: 2, exp: "Tủ đựng quần áo là 'wardrobe'." },
+    { unit: "Unit 2", q: "The new ______ washes the plates and cups automatically.", opts: ["dishwasher", "chest of drawers", "cupboard", "shelf"], ans: 0, exp: "Máy rửa chén là 'dishwasher'." },
+    { unit: "Unit 2", q: "This is my ______ country house.", opts: ["grandparents's", "grandparents'", "grandparent", "grandparents"], ans: 1, exp: "Danh từ số nhiều kết thúc bằng -s tạo sở hữu cách bằng dấu nháy đơn (')." },
+    { unit: "Unit 2", q: "The sink is ______ the cupboard and the cooker.", opts: ["between", "in front", "next", "opposite of"], ans: 0, exp: "Cấu trúc 'between A and B' nghĩa là ở giữa hai vật." },
+    { unit: "Unit 3", q: "She is very ______; she always helps everyone and thinks about others.", opts: ["shy", "caring", "narrow", "sandy"], ans: 1, exp: "'caring' nghĩa là chu đáo, hay quan tâm giúp đỡ người khác." },
+    { unit: "Unit 3", q: "My best friend is ______; she gets good marks because she studies a lot.", opts: ["hard-working", "strange", "faraway", "busy"], ans: 0, exp: "'hard-working' nghĩa là chăm chỉ." },
+    { unit: "Unit 3", q: "Look! That confident boy ______ the teachers about the school club.", opts: ["interview", "interviews", "is interviewing", "are interviewing"], ans: 2, exp: "Dấu hiệu 'Look!' → thì hiện tại tiếp diễn: is interviewing." },
+    { unit: "Unit 4", q: "The streets in the old town are ______ than the streets in the suburb.", opts: ["narrower", "more narrow", "more narrower", "narrow"], ans: 0, exp: "Tính từ ngắn/2 âm tiết kết thúc -ow ('narrow') dùng 'narrower than'." },
+    { unit: "Unit 4", q: "You can see many famous paintings at the ______.", opts: ["art gallery", "railway station", "desert", "cathedral"], ans: 0, exp: "Phòng trưng bày tranh/nghệ thuật là 'art gallery'." },
+    { unit: "Unit 4", q: "Living in a big city is ______ than living in a faraway village.", opts: ["busier", "more busy", "busyer", "busy"], ans: 0, exp: "'busy' đổi y thành i rồi thêm -er → busier." },
+    { unit: "Unit 5", q: "Bring a ______ when you hike in the desert so you don't get lost.", opts: ["compass", "dishwasher", "relative", "mochi rice cake"], ans: 0, exp: "La bàn dùng để định hướng là 'compass'." },
+    { unit: "Unit 5", q: "How ______ furniture is there in your flat?", opts: ["many", "much", "any", "a"], ans: 1, exp: "'furniture' (nội thất) là danh từ không đếm được nên dùng 'How much'." },
+    { unit: "Unit 5", q: "You ______ bring a backpack and water for the island trip.", opts: ["must", "must to", "mustn't", "are must"], ans: 0, exp: "Cấu trúc bắt buộc: must + V nguyên mẫu (không có 'to')." },
+    { unit: "Unit 6", q: "At Tet, children receive ______ in red envelopes from their relatives.", opts: ["lucky money", "firework", "furniture", "turning"], ans: 0, exp: "Tiền lì xì đầu năm là 'lucky money'." },
+    { unit: "Unit 6", q: "People go to the ______ to wish for good luck in the new year.", opts: ["temple", "workshop", "sink", "hall"], ans: 0, exp: "Ngôi đền/chùa để cầu may mắn là 'temple'." },
+    { unit: "Unit 6", q: "We don't have ______ fireworks for New Year's Eve yet.", opts: ["some", "any", "a", "an"], ans: 1, exp: "Trong câu phủ định, dùng 'any' với danh từ đếm được số nhiều." }
+  ];
+
+  // DẠNG 3: TÌM LỖI SAI (10 CÂU MỚI)
+  const ERROR_DATA = [
+    { unit: "Unit 1", q: "Tìm lỗi sai: My classmate <u>always</u> <u>remember</u> to <u>help</u> me.", opts: ["always", "remember", "help", "Không có lỗi"], ans: 1, exp: "Chủ ngữ số ít 'My classmate' → sửa 'remember' thành 'remembers'." },
+    { unit: "Unit 1", q: "Tìm lỗi sai: Is <u>she</u> <u>usually</u> <u>go</u> to the swimming pool?", opts: ["Is", "usually", "go", "Không có lỗi"], ans: 0, exp: "Động từ thường 'go' phải mượn trợ động từ 'Does' thay vì 'Is'." },
+    { unit: "Unit 2", q: "Tìm lỗi sai: There is a <u>chest</u> of drawers <u>next</u> <u>the</u> wardrobe.", opts: ["chest", "next", "the", "Không có lỗi"], ans: 1, exp: "Thiếu 'to' → phải là 'next to the wardrobe'." },
+    { unit: "Unit 2", q: "Tìm lỗi sai: Those are <u>my</u> <u>sisters's</u> favourite <u>shelves</u>.", opts: ["my", "sisters's", "shelves", "Không có lỗi"], ans: 1, exp: "Danh từ số nhiều có -s → sửa thành 'sisters''." },
+    { unit: "Unit 3", q: "Tìm lỗi sai: Listen! The <u>funny</u> boy <u>are</u> <u>telling</u> a joke.", opts: ["funny", "are", "telling", "Không có lỗi"], ans: 1, exp: "Chủ ngữ số ít 'The funny boy' đi với 'is'." },
+    { unit: "Unit 4", q: "Tìm lỗi sai: The square in the city is <u>more</u> <u>bigger</u> than the one in the <u>suburb</u>.", opts: ["more", "bigger", "suburb", "Không có lỗi"], ans: 0, exp: "Thừa 'more' → chỉ dùng 'bigger than'." },
+    { unit: "Unit 4", q: "Tìm lỗi sai: This art gallery is <u>famousest</u> <u>than</u> the <u>workshop</u>.", opts: ["famousest", "than", "workshop", "Không có lỗi"], ans: 0, exp: "'famous' là tính từ dài → sửa thành 'more famous'." },
+    { unit: "Unit 5", q: "Tìm lỗi sai: You <u>mustn't</u> <u>to</u> throw rubbish on the <u>sandy</u> beach.", opts: ["mustn't", "to", "sandy", "Không có lỗi"], ans: 1, exp: "Sau 'mustn't' là V nguyên mẫu không 'to'." },
+    { unit: "Unit 6", q: "Tìm lỗi sai: Children <u>should</u> <u>behaving</u> well during the <u>family gathering</u>.", opts: ["should", "behaving", "family gathering", "Không có lỗi"], ans: 1, exp: "Sau 'should' là V nguyên mẫu → sửa thành 'behave'." },
+    { unit: "Unit 6", q: "Tìm lỗi sai: Do you have <u>some</u> <u>mochi rice cake</u> for your <u>relatives</u>?", opts: ["some", "mochi rice cake", "relatives", "Không có lỗi"], ans: 0, exp: "Câu hỏi thông thường dùng 'any' thay cho 'some'." }
+  ];
+
+  // DẠNG 4: CHIA ĐỘNG TỪ / ĐIỀN TỪ (10 CÂU MỚI)
+  const FILL_DATA = [
+    { unit: "Unit 1", q: "Remember to (knock) ______ before you enter the room.", ans: ["knock"], exp: "Cấu trúc 'Remember to + V nguyên mẫu'." },
+    { unit: "Unit 1", q: "He (help) ______ his classmate with homework every afternoon.", ans: ["helps"], exp: "Chủ ngữ 'He' ở HT đơn → helps." },
+    { unit: "Unit 2", q: "The department store is in front ______ the railway station.", ans: ["of"], exp: "Cụm giới từ: in front of." },
+    { unit: "Unit 3", q: "Look! She (share) ______ her lunch with the shy girl.", ans: ["is sharing"], exp: "Dấu hiệu 'Look!' → hiện tại tiếp diễn: is sharing." },
+    { unit: "Unit 3", q: "My brother is very (create) ______; he can draw amazing pictures.", ans: ["creative"], exp: "Tính từ chỉ tính cách: creative (sáng tạo)." },
+    { unit: "Unit 4", q: "This cathedral is (famous) ______ than the old hall.", ans: ["more famous"], exp: "Tính từ dài → more famous." },
+    { unit: "Unit 5", q: "How ______ islands are there in the landscape?", ans: ["many"], exp: "'islands' là danh từ đếm được số nhiều → many." },
+    { unit: "Unit 5", q: "You must (join) ______ in the boat trip safely.", ans: ["join"], exp: "Sau 'must' dùng V nguyên mẫu → join." },
+    { unit: "Unit 6", q: "We (decorate) ______ our house to welcome the new year every Tet.", ans: ["decorate"], exp: "Chủ ngữ 'We' ở HT đơn → decorate." },
+    { unit: "Unit 6", q: "You shouldn't (throw) ______ things away at Tet.", ans: ["throw"], exp: "Sau 'shouldn't' dùng V nguyên mẫu → throw." }
+  ];
+
+  // CHUYỂN TAB
+  function switchTab(name, btn) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + name).classList.add("active");
+  }
+
+  // RENDER VOCABULARY BANK
+  function renderVocab() {
+    const unit = document.getElementById("vocabUnit").value;
+    const kw = document.getElementById("vocabSearch").value.trim().toLowerCase();
+    const list = VOCAB_DATA.filter(v =>
+      (unit === "all" || v.u === unit) && v.w.toLowerCase().includes(kw)
+    );
+    document.getElementById("vocab-count").textContent = `Hiển thị: ${list.length} / ${VOCAB_DATA.length}`;
+    const grid = document.getElementById("vocabGrid");
+    grid.innerHTML = "";
+    list.forEach((item, idx) => {
+      const div = document.createElement("div");
+      div.className = "vocab-chip";
+      div.innerHTML = `<span>${item.u}</span><strong>${idx + 1}. ${item.w}</strong>`;
+      grid.appendChild(div);
+    });
+  }
+
+  // RENDER MCQ
+  const scores = { pronun: 0, grammar: 0, error: 0 };
+
+  function renderMCQ(key, data) {
+    scores[key] = 0;
+    document.getElementById(`score-${key}`).textContent = `Điểm: 0 / ${data.length}`;
+    const container = document.getElementById(`list-${key}`);
+    container.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+
+    data.forEach((item, idx) => {
+      const div = document.createElement("div");
+      div.className = "q-item";
+      div.innerHTML = `
+        <span class="badge">${item.unit}</span>
+        <div class="q-text">Câu ${idx + 1}: ${item.q}</div>
+        <div class="options-grid" id="${key}-opts-${idx}"></div>
+        <div class="explain" id="${key}-exp-${idx}"></div>
+      `;
+      container.appendChild(div);
+
+      const optsDiv = div.querySelector(`#${key}-opts-${idx}`);
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.innerHTML = `<strong>${letters[i]}.</strong> ${opt}`;
+        b.onclick = () => {
+          const allBtns = optsDiv.querySelectorAll(".opt-btn");
+          allBtns.forEach(x => x.disabled = true);
+          const exp = document.getElementById(`${key}-exp-${idx}`);
+          if (i === item.ans) {
+            b.classList.add("correct");
+            scores[key]++;
+            exp.className = "explain show ok";
+            exp.textContent = "✅ Chính xác! " + item.exp;
+          } else {
+            b.classList.add("incorrect");
+            allBtns[item.ans].classList.add("correct");
+            exp.className = "explain show err";
+            exp.textContent = "❌ Chưa đúng. " + item.exp;
+          }
+          document.getElementById(`score-${key}`).textContent = `Điểm: ${scores[key]} / ${data.length}`;
+        };
+        optsDiv.appendChild(b);
+      });
+    });
+  }
+
+  // RENDER FILL
+  function renderFill() {
+    document.getElementById("score-fill").textContent = `Điểm: 0 / ${FILL_DATA.length}`;
+    const container = document.getElementById("list-fill");
+    container.innerHTML = "";
+    FILL_DATA.forEach((item, idx) => {
+      const div = document.createElement("div");
+      div.className = "q-item";
+      div.innerHTML = `
+        <span class="badge">${item.unit}</span>
+        <div class="q-text">Câu ${idx + 1}: ${item.q}</div>
+        <input type="text" class="text-input" id="fill-in-${idx}" placeholder="Nhập đáp án..." />
+        <div class="explain" id="fill-exp-${idx}"></div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function checkAllFill() {
+    let score = 0;
+    FILL_DATA.forEach((item, idx) => {
+      const inp = document.getElementById(`fill-in-${idx}`);
+      const exp = document.getElementById(`fill-exp-${idx}`);
+      const val = inp.value.trim().toLowerCase().replace(/\s+/g, " ");
+      const isOk = item.ans.includes(val);
+      inp.classList.remove("correct", "incorrect");
+      if (isOk) {
+        score++;
+        inp.classList.add("correct");
+        exp.className = "explain show ok";
+        exp.textContent = `✅ Đúng rồi! ${item.exp}`;
+      } else {
+        inp.classList.add("incorrect");
+        exp.className = "explain show err";
+        exp.textContent = `❌ Đáp án đúng: "${item.ans[0]}". ${item.exp}`;
+      }
+    });
+    document.getElementById("score-fill").textContent = `Điểm: ${score} / ${FILL_DATA.length}`;
+  }
+
+  // ĐỀ THI THỬ 50 PHÚT (40 CÂU)
+  let mockList = [];
+  let mockChoices = {};
+  let timerInterval = null;
+  let timeLeft = 3000; // 50 phút = 3000 giây
+
+  function shuffle(arr) {
+    return [...arr].sort(() => Math.random() - 0.5);
+  }
+
+  function initMock() {
+    clearInterval(timerInterval);
+    timeLeft = 3000;
+    mockChoices = {};
+    document.getElementById("mockBanner").className = "score-banner";
+    document.getElementById("mockSubmitBtn").disabled = false;
+
+    const pool = [...PRONUN_DATA, ...GRAMMAR_DATA, ...ERROR_DATA];
+    mockList = shuffle(pool).slice(0, 40);
+    const container = document.getElementById("list-mock");
+    container.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+
+    mockList.forEach((item, idx) => {
+      const div = document.createElement("div");
+      div.className = "q-item";
+      div.innerHTML = `
+        <span class="badge">${item.unit}</span>
+        <div class="q-text">Câu ${idx + 1}: ${item.q}</div>
+        <div class="options-grid" id="mock-opts-${idx}"></div>
+        <div class="explain" id="mock-exp-${idx}"></div>
+      `;
+      container.appendChild(div);
+
+      const optsDiv = div.querySelector(`#mock-opts-${idx}`);
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.innerHTML = `<strong>${letters[i]}.</strong> ${opt}`;
+        b.onclick = () => {
+          optsDiv.querySelectorAll(".opt-btn").forEach(x => x.classList.remove("selected"));
+          b.classList.add("selected");
+          mockChoices[idx] = i;
+        };
+        optsDiv.appendChild(b);
+      });
+    });
+
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      updateTimerDisplay();
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        submitMock();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+    const s = String(timeLeft % 60).padStart(2, "0");
+    document.getElementById("mockTimer").textContent = `⏱ ${m}:${s}`;
+  }
+
+  function submitMock() {
+    clearInterval(timerInterval);
+    document.getElementById("mockSubmitBtn").disabled = true;
+    let score = 0;
+
+    mockList.forEach((item, idx) => {
+      const optsDiv = document.getElementById(`mock-opts-${idx}`);
+      const btns = optsDiv.querySelectorAll(".opt-btn");
+      btns.forEach(b => b.disabled = true);
+      const exp = document.getElementById(`mock-exp-${idx}`);
+      const choice = mockChoices[idx];
+
+      if (choice === item.ans) {
+        score++;
+        btns[choice].classList.remove("selected");
+        btns[choice].classList.add("correct");
+        exp.className = "explain show ok";
+        exp.textContent = "✅ Chính xác! " + item.exp;
+      } else {
+        if (choice !== undefined) {
+          btns[choice].classList.remove("selected");
+          btns[choice].classList.add("incorrect");
+        }
+        btns[item.ans].classList.add("correct");
+        exp.className = "explain show err";
+        exp.textContent = "❌ Chưa đúng. " + item.exp;
+      }
+    });
+
+    const mark10 = ((score / mockList.length) * 10).toFixed(1);
+    const banner = document.getElementById("mockBanner");
+    banner.textContent = `🎉 Kết quả: ${score} / ${mockList.length} câu đúng (${mark10} / 10 điểm)`;
+    banner.classList.add("show");
+    banner.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  // KHỞI TẠO
+  renderMCQ("pronun", PRONUN_DATA);
+  renderMCQ("grammar", GRAMMAR_DATA);
+  renderMCQ("error", ERROR_DATA);
+  renderFill();
+  renderVocab();
+  initMock();
+</script>
+</body>
+</html>
