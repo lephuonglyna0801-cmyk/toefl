@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Success 6 - Anki Grammar & Pronunciation</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: white;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .filter-bar select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: white;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .stats {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 2px solid transparent;
+      padding: 12px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .tab-btn:hover {
+      background: #eef2ff;
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    /* Mode 1: Flashcards */
+    .flashcard-wrap {
+      perspective: 1000px;
+      margin: 10px auto 20px;
+      max-width: 600px;
+      height: 310px;
+      cursor: pointer;
+    }
+
+    .flashcard {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: #f8fafc;
+    }
+
+    .unit-badge {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      background: #e0e7ff;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .speak-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: #f1f5f9;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .speak-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .card-front-text {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .card-hint {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .card-back-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .card-back-example {
+      font-size: 0.96rem;
+      color: var(--text);
+      background: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border-left: 4px solid var(--primary);
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    .card-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-outline { background: white; border: 1px solid var(--border); color: var(--text); }
+
+    /* Mode 2: Matching */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-item {
+      background: white;
+      border: 2px solid var(--border);
+      padding: 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.93rem;
+      line-height: 1.35;
+      transition: all 0.2s;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .match-item.selected {
+      border-color: var(--primary);
+      background: #eef2ff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .match-item.matched {
+      border-color: var(--success);
+      background: #ecfdf5;
+      color: #065f46;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .match-item.wrong {
+      border-color: var(--danger);
+      background: #fef2f2;
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Mode 3 & 4: Quiz Boxes */
+    .quiz-box {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .quiz-question {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 12px 0 20px;
+      line-height: 1.5;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      background: white;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f5f3ff;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .opt-btn.incorrect {
+      border-color: var(--danger);
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .feedback.err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    .typing-input {
+      width: 100%;
+      padding: 14px;
+      font-size: 1.05rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .typing-input:focus {
+      border-color: var(--primary);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    @media (max-width: 640px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .match-grid { grid-template-columns: 1fr; }
+      .card-front-text { font-size: 1.25rem; }
+      .flashcard-wrap { height: 290px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Global Success 6 – Ôn Tập Ngữ Pháp & Phát Âm</h1>
+  <p>Ứng dụng học theo kiểu Anki • Units 1–6 (4 chế độ luyện tập)</p>
+</header>
+
+<div class="container">
+  <div class="filter-bar">
+    <div>
+      <label for="unitSelect" style="font-weight:600; margin-right:6px;">Chọn bài:</label>
+      <select id="unitSelect" onchange="changeUnit()">
+        <option value="all">Tất cả (Units 1–6)</option>
+        <option value="Unit 1">Unit 1: My New School</option>
+        <option value="Unit 2">Unit 2: My House</option>
+        <option value="Unit 3">Unit 3: My Friends</option>
+        <option value="Unit 4">Unit 4: My Neighbourhood</option>
+        <option value="Unit 5">Unit 5: Natural Wonders of Viet Nam</option>
+        <option value="Unit 6">Unit 6: Our Tet Holiday</option>
+      </select>
+    </div>
+    <div class="stats" id="globalStats">Đã thuộc: 0 / 0 thẻ</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('flashcard', this)">1. Học thẻ (Anki)</button>
+    <button class="tab-btn" onclick="switchTab('matching', this)">2. Ghép thẻ</button>
+    <button class="tab-btn" onclick="switchTab('quiz', this)">3. Kiểm tra ABC</button>
+    <button class="tab-btn" onclick="switchTab('typing', this)">4. Điền từ nhanh</button>
+  </div>
+
+  <!-- TAB 1: FLASHCARD -->
+  <section id="panel-flashcard" class="panel active">
+    <div class="flashcard-wrap" onclick="flipCard()">
+      <div class="flashcard" id="flashcard">
+        <div class="card-face card-front">
+          <span class="unit-badge" id="fcUnit">Unit 1</span>
+          <button class="speak-btn" onclick="event.stopPropagation(); speakCurrentCard()" title="Nghe phát âm">🔊</button>
+          <div class="card-front-text" id="fcFront">...</div>
+          <div class="card-hint">Nhấn vào thẻ để xem đáp án & ví dụ</div>
+        </div>
+        <div class="card-face card-back">
+          <span class="unit-badge" id="fcUnitBack">Unit 1</span>
+          <div class="card-back-title" id="fcBack">...</div>
+          <div class="card-back-example" id="fcExample">...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-controls">
+      <button class="btn btn-outline" onclick="prevCard()">⬅ Thẻ trước</button>
+      <button class="btn btn-danger" onclick="markCard(false)">Cần ôn lại</button>
+      <button class="btn btn-success" onclick="markCard(true)">Đã thuộc ✓</button>
+      <button class="btn btn-outline" onclick="nextCard()">Thẻ tiếp ➡</button>
+    </div>
+    <div style="text-align:center; color:var(--muted); font-size:0.9rem;" id="fcCounter">Thẻ 1 / 24</div>
+  </section>
+
+  <!-- TAB 2: MATCHING -->
+  <section id="panel-matching" class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <p style="font-weight:600; color:var(--muted);">Ghép 6 cặp thẻ ngẫu nhiên (Thuật ngữ ↔ Nghĩa/Công thức):</p>
+      <button class="btn btn-primary" onclick="initMatching()">🔄 Tạo lượt mới</button>
+    </div>
+    <div id="matchMsg" style="margin-top:10px; font-weight:700; color:var(--success); text-align:center;"></div>
+    <div class="match-grid">
+      <div class="match-col" id="matchLeft"></div>
+      <div class="match-col" id="matchRight"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: MULTIPLE CHOICE -->
+  <section id="panel-quiz" class="panel">
+    <div class="quiz-box">
+      <div class="progress-bar"><div class="progress-fill" id="quizProgress"></div></div>
+      <div style="display:flex; justify-content:space-between; font-size:0.88rem; color:var(--muted);">
+        <span id="quizCounter">Câu 1 / 13</span>
+        <span id="quizScore">Điểm: 0</span>
+      </div>
+      <div class="quiz-question" id="quizQuestion">...</div>
+      <div class="options-list" id="quizOptions"></div>
+      <div class="feedback" id="quizFeedback"></div>
+      <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn btn-outline" onclick="initQuiz()">Làm lại từ đầu</button>
+        <button class="btn btn-primary" id="quizNextBtn" onclick="nextQuiz()" style="display:none;">Câu tiếp theo ➡</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: TYPING QUIZ -->
+  <section id="panel-typing" class="panel">
+    <div class="quiz-box">
+      <div style="display:flex; justify-content:space-between; font-size:0.88rem; color:var(--muted); margin-bottom:8px;">
+        <span id="typeCounter">Câu 1 / 11</span>
+        <span id="typeScore">Điểm: 0</span>
+      </div>
+      <div class="quiz-question" id="typeQuestion">...</div>
+      <input type="text" class="typing-input" id="typeInput" placeholder="Gõ đáp án tiếng Anh vào đây..." onkeypress="if(event.key==='Enter') checkTyping()" />
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="checkTyping()">Kiểm tra</button>
+        <button class="btn btn-outline" id="typeNextBtn" onclick="nextTyping()" style="display:none;">Câu tiếp theo ➡</button>
+        <button class="btn btn-outline" onclick="initTyping()">Đổi bộ câu hỏi</button>
+      </div>
+      <div class="feedback" id="typeFeedback"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const CARDS = [
+    // Unit 1
+    { id: 1, unit: "Unit 1", front: "Present Simple (Động từ thường)", back: "S + V(s/es) | Phủ định: S + do/does not + V | Hỏi: Do/Does + S + V?", example: "She goes to school by bike. / They don't play football on Monday." },
+    { id: 2, unit: "Unit 1", front: "Present Simple (To be)", back: "I am | He/She/It is | You/We/They are", example: "She is always friendly. (Phủ định thêm not, hỏi đảo lên đầu)" },
+    { id: 3, unit: "Unit 1", front: "Adverbs of Frequency (Vị trí)", back: "Đứng TRƯỚC động từ thường, đứng SAU động từ to be", example: "I usually walk to school. / She is always happy." },
+    { id: 4, unit: "Unit 1", front: "Pronunciation Unit 1", back: "/ɑː/ (âm a dài) và /ʌ/ (âm ă ngắn)", example: "Hỏi tần suất: How often do you play badminton? – Twice a week." },
+
+    // Unit 2
+    { id: 5, unit: "Unit 2", front: "Possessive Case (Sở hữu cách)", back: "Số ít / tên riêng: +'s | Số nhiều có -s: +' | Bất quy tắc: +'s", example: "my mother's room | my parents' bedroom | children's books" },
+    { id: 6, unit: "Unit 2", front: "Prepositions of Place", back: "in, on, under, behind, in front of, next to/beside, between, opposite, near", example: "The sofa is in front of the window. / The books are on the table." },
+    { id: 7, unit: "Unit 2", front: "Lỗi thường gặp Unit 2", back: "Tránh 'my parents's room' (đúng: parents') và dùng đủ 2 vật với 'between'", example: "The cat is between the sofa and the table." },
+    { id: 8, unit: "Unit 2", front: "Pronunciation Unit 2", back: "/s/ và /z/", example: "Hỏi vị trí: Where is the TV? – It's on the wall." },
+
+    // Unit 3
+    { id: 9, unit: "Unit 3", front: "Present Continuous (Cấu trúc)", back: "S + am/is/are + V-ing | Phủ định: thêm not | Hỏi: đảo Am/Is/Are", example: "They are playing football now. / Is she reading a book?" },
+    { id: 10, unit: "Unit 3", front: "Dấu hiệu & Quy tắc thêm -ing", back: "now, right now, at the moment, Look!, Listen!, today | bỏ -e, gấp đôi phụ âm (run → running), ie → y", example: "write → writing | lie → lying" },
+    { id: 11, unit: "Unit 3", front: "Present Simple vs Present Continuous", back: "HT đơn: thói quen/lịch trình | HT tiếp diễn: đang xảy ra", example: "He plays tennis every Sunday. / He is playing tennis now." },
+    { id: 12, unit: "Unit 3", front: "Pronunciation Unit 3", back: "/b/ và /p/", example: "Lưu ý động từ trạng thái (like, love, know, want) thường không dùng tiếp diễn." },
+
+    // Unit 4
+    { id: 13, unit: "Unit 4", front: "Comparative: Tính từ ngắn", back: "S + be + adj-er + than + ...", example: "This street is longer than that one. (large → larger, busy → busier, big → bigger)" },
+    { id: 14, unit: "Unit 4", front: "Comparative: Tính từ dài", back: "S + be + more + long adj + than + ...", example: "This neighbourhood is more peaceful than the city centre." },
+    { id: 15, unit: "Unit 4", front: "So sánh hơn bất quy tắc", back: "good → better | bad → worse | far → farther/further", example: "Nhấn mạnh bằng much / a lot: much bigger, a lot more convenient." },
+    { id: 16, unit: "Unit 4", front: "Pronunciation Unit 4", back: "/ɪ/ (ngắn) và /iː/ (dài)", example: "Lỗi thường gặp: không dùng 'more cheaper' hoặc 'beautifuler'." },
+
+    // Unit 5
+    { id: 17, unit: "Unit 5", front: "Countable vs Uncountable Nouns", back: "Đếm được: có số ít/nhiều, dùng a/an | Không đếm được: không a/an, không -s", example: "a cave, two caves | water, rice, sand, information" },
+    { id: 18, unit: "Unit 5", front: "How many vs How much", back: "How many + N đếm được số nhiều | How much + N không đếm được", example: "How many caves are there? / How much water do we need?" },
+    { id: 19, unit: "Unit 5", front: "Must / Mustn't + V", back: "must: phải làm (bắt buộc) | mustn't: cấm/không được phép", example: "You must follow the guide. / You mustn't litter." },
+    { id: 20, unit: "Unit 5", front: "Pronunciation Unit 5", back: "/t/ và /d/", example: "Lưu ý 'island' phát âm /ˈaɪlənd/ (không có 'to' sau must/mustn't)." },
+
+    // Unit 6
+    { id: 21, unit: "Unit 6", front: "Should / Shouldn't + V", back: "should: nên làm (lời khuyên) | shouldn't: không nên làm", example: "You should visit your grandparents. / You shouldn't eat too much candy." },
+    { id: 22, unit: "Unit 6", front: "Some vs Any", back: "some: câu khẳng định, lời mời | any: câu phủ định, câu hỏi", example: "We need some flowers. / We don't have any rice. / Do you have any questions?" },
+    { id: 23, unit: "Unit 6", front: "Lỗi thường gặp Unit 6", back: "Không dùng 'to' sau should/shouldn't; dùng 'any' trong câu phủ định/nghi vấn cơ bản", example: "Đúng: You should help your parents. / We don't have any flowers." },
+    { id: 24, unit: "Unit 6", front: "Pronunciation Unit 6", back: "/s/ và /ʃ/", example: "Would you like some tea? (lời mời dùng some)" }
+  ];
+
+  const QUIZ_BANK = [
+    { unit: "Unit 1", q: "Chọn câu đúng ngữ pháp:", opts: ["She go to school.", "Does he likes music?", "I usually walk to school.", "I am usually go to school by bus."], ans: 2, exp: "Trạng từ tần suất 'usually' đứng trước động từ thường 'walk' và không đi kèm 'am'." },
+    { unit: "Unit 1", q: "She ______ always friendly.", opts: ["do", "is", "are", "does"], ans: 1, exp: "Chủ ngữ 'She' đi với 'is', và trạng từ tần suất đứng sau động từ to be." },
+    { unit: "Unit 2", q: "Chọn cách viết sở hữu cách đúng cho danh từ số nhiều 'parents':", opts: ["my parents's bedroom", "my parent's bedroom", "my parents' bedroom", "my parents bedroom"], ans: 2, exp: "Danh từ số nhiều kết thúc bằng -s chỉ cần thêm dấu nháy đơn (') ở sau." },
+    { unit: "Unit 2", q: "The cat is ______ the sofa and the table.", opts: ["between", "behind", "in", "on"], ans: 0, exp: "Cấu trúc 'between A and B' dùng để chỉ vị trí ở giữa hai vật." },
+    { unit: "Unit 3", q: "Look! They ______ football in the yard.", opts: ["play", "plays", "are playing", "is playing"], ans: 2, exp: "Dấu hiệu 'Look!' chỉ hành động đang diễn ra → dùng thì hiện tại tiếp diễn: are playing." },
+    { unit: "Unit 3", q: "Câu nào dưới đây viết đúng ngữ pháp?", opts: ["She playing the piano.", "They are play football.", "I am liking this song.", "I like this song."], ans: 3, exp: "Động từ chỉ trạng thái như 'like' thường không chia ở thì tiếp diễn." },
+    { unit: "Unit 4", q: "This street is ______ than that one.", opts: ["more longer", "longer", "long", "more long"], ans: 1, exp: "'long' là tính từ ngắn nên dạng so sánh hơn là 'longer' (không dùng more longer)." },
+    { unit: "Unit 4", q: "This neighbourhood is ______ than the city centre.", opts: ["peacefuler", "more peaceful", "peaceful", "most peaceful"], ans: 1, exp: "'peaceful' là tính từ dài nên dùng 'more peaceful than'." },
+    { unit: "Unit 5", q: "______ water do we need for the trip?", opts: ["How many", "How much", "How often", "How long"], ans: 1, exp: "'water' là danh từ không đếm được nên phải hỏi bằng 'How much'." },
+    { unit: "Unit 5", q: "You ______ litter in the natural wonder.", opts: ["mustn't to", "must to", "mustn't", "don't must"], ans: 2, exp: "Sau 'must/mustn't' là động từ nguyên mẫu không 'to'. mustn't = cấm/không được phép." },
+    { unit: "Unit 6", q: "You ______ help your parents clean the house before Tet.", opts: ["should to", "should", "shouldn't to", "are should"], ans: 1, exp: "Cấu trúc đưa ra lời khuyên: S + should + V nguyên mẫu (không có 'to')." },
+    { unit: "Unit 6", q: "We don't have ______ flowers for Tet yet.", opts: ["some", "any", "a", "an"], ans: 1, exp: "Trong câu phủ định, ta dùng 'any' với danh từ đếm được số nhiều hoặc không đếm được." },
+    { unit: "Unit 6", q: "Would you like ______ tea?", opts: ["any", "some", "many", "a"], ans: 1, exp: "Trong lời mời/đề nghị lịch sự, ta thường dùng 'some'." }
+  ];
+
+  const TYPING_BANK = [
+    { unit: "Unit 1", q: "Chia động từ: She (go) ______ to school by bike.", ans: "goes" },
+    { unit: "Unit 1", q: "Điền trợ động từ: ______ he like music?", ans: "does" },
+    { unit: "Unit 2", q: "Sở hữu cách: Đây là nhà của Lan → Lan______ house.", ans: "'s" },
+    { unit: "Unit 3", q: "Thêm -ing đúng quy tắc: write → ______", ans: "writing" },
+    { unit: "Unit 3", q: "Thêm -ing đúng quy tắc: run → ______", ans: "running" },
+    { unit: "Unit 4", q: "So sánh hơn của 'good': ______", ans: "better" },
+    { unit: "Unit 4", q: "So sánh hơn của 'bad': ______", ans: "worse" },
+    { unit: "Unit 5", q: "Điền từ hỏi: How ______ caves are there?", ans: "many" },
+    { unit: "Unit 5", q: "Điền từ cấm (dạng rút gọn): You ______ litter.", ans: "mustn't" },
+    { unit: "Unit 6", q: "Điền lời khuyên: You ______ visit your grandparents at Tet.", ans: "should" },
+    { unit: "Unit 6", q: "Điền some/any: Do you have ______ questions?", ans: "any" }
+  ];
+
+  let currentUnit = "all";
+  let filteredCards = [...CARDS];
+  let fcIndex = 0;
+  let knownIds = new Set(JSON.parse(localStorage.getItem("gs6_known") || "[]"));
+
+  function updateGlobalStats() {
+    document.getElementById("globalStats").textContent = `Đã thuộc: ${knownIds.size} / ${CARDS.length} thẻ`;
+  }
+
+  function changeUnit() {
+    currentUnit = document.getElementById("unitSelect").value;
+    filteredCards = currentUnit === "all" ? [...CARDS] : CARDS.filter(c => c.unit === currentUnit);
+    fcIndex = 0;
+    renderFlashcard();
+    initMatching();
+    initQuiz();
+    initTyping();
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + name).classList.add("active");
+  }
+
+  /* FLASHCARDS */
+  function renderFlashcard() {
+    if (!filteredCards.length) return;
+    const card = filteredCards[fcIndex];
+    document.getElementById("flashcard").classList.remove("flipped");
+    document.getElementById("fcUnit").textContent = card.unit;
+    document.getElementById("fcUnitBack").textContent = card.unit + (knownIds.has(card.id) ? " ✓" : "");
+    document.getElementById("fcFront").textContent = card.front;
+    document.getElementById("fcBack").textContent = card.back;
+    document.getElementById("fcExample").textContent = "Ví dụ: " + card.example;
+    document.getElementById("fcCounter").textContent = `Thẻ ${fcIndex + 1} / ${filteredCards.length}`;
+  }
+
+  function flipCard() {
+    document.getElementById("flashcard").classList.toggle("flipped");
+  }
+
+  function nextCard() {
+    fcIndex = (fcIndex + 1) % filteredCards.length;
+    renderFlashcard();
+  }
+
+  function prevCard() {
+    fcIndex = (fcIndex - 1 + filteredCards.length) % filteredCards.length;
+    renderFlashcard();
+  }
+
+  function markCard(isKnown) {
+    const card = filteredCards[fcIndex];
+    if (isKnown) knownIds.add(card.id);
+    else knownIds.delete(card.id);
+    localStorage.setItem("gs6_known", JSON.stringify([...knownIds]));
+    updateGlobalStats();
+    nextCard();
+  }
+
+  function speakCurrentCard() {
+    if (!("speechSynthesis" in window)) return;
+    const card = filteredCards[fcIndex];
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(card.front);
+    utter.lang = "en-GB";
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  }
+
+  /* MATCHING */
+  let selectedLeft = null;
+  let matchedCount = 0;
+  let currentMatchTotal = 0;
+
+  function shuffle(arr) {
+    return [...arr].sort(() => Math.random() - 0.5);
+  }
+
+  function initMatching() {
+    selectedLeft = null;
+    matchedCount = 0;
+    document.getElementById("matchMsg").textContent = "";
+    const pool = shuffle(filteredCards).slice(0, Math.min(6, filteredCards.length));
+    currentMatchTotal = pool.length;
+
+    const leftCol = document.getElementById("matchLeft");
+    const rightCol = document.getElementById("matchRight");
+    leftCol.innerHTML = "";
+    rightCol.innerHTML = "";
+
+    shuffle(pool).forEach(item => {
+      const div = document.createElement("div");
+      div.className = "match-item";
+      div.dataset.id = item.id;
+      div.textContent = item.front;
+      div.onclick = () => selectLeft(div);
+      leftCol.appendChild(div);
+    });
+
+    shuffle(pool).forEach(item => {
+      const div = document.createElement("div");
+      div.className = "match-item";
+      div.dataset.id = item.id;
+      div.textContent = item.back;
+      div.onclick = () => selectRight(div);
+      rightCol.appendChild(div);
+    });
+  }
+
+  function selectLeft(el) {
+    document.querySelectorAll("#matchLeft .match-item").forEach(i => i.classList.remove("selected"));
+    el.classList.add("selected");
+    selectedLeft = el;
+  }
+
+  function selectRight(el) {
+    if (!selectedLeft) return;
+    if (selectedLeft.dataset.id === el.dataset.id) {
+      selectedLeft.classList.remove("selected");
+      selectedLeft.classList.add("matched");
+      el.classList.add("matched");
+      selectedLeft = null;
+      matchedCount++;
+      if (matchedCount === currentMatchTotal) {
+        document.getElementById("matchMsg").textContent = "🎉 Xuất sắc! Bạn đã ghép đúng tất cả các cặp!";
+      }
+    } else {
+      el.classList.add("wrong");
+      setTimeout(() => el.classList.remove("wrong"), 350);
+    }
+  }
+
+  /* QUIZ ABC */
+  let quizList = [];
+  let qIndex = 0;
+  let qScore = 0;
+
+  function initQuiz() {
+    const base = currentUnit === "all" ? QUIZ_BANK : QUIZ_BANK.filter(q => q.unit === currentUnit);
+    quizList = shuffle(base.length ? base : QUIZ_BANK);
+    qIndex = 0;
+    qScore = 0;
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    const item = quizList[qIndex];
+    document.getElementById("quizCounter").textContent = `Câu ${qIndex + 1} / ${quizList.length}`;
+    document.getElementById("quizScore").textContent = `Điểm: ${qScore}`;
+    document.getElementById("quizProgress").style.width = `${((qIndex + 1) / quizList.length) * 100}%`;
+    document.getElementById("quizQuestion").textContent = `[${item.unit}] ${item.q}`;
+    document.getElementById("quizFeedback").className = "feedback";
+    document.getElementById("quizNextBtn").style.display = "none";
+
+    const list = document.getElementById("quizOptions");
+    list.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+    item.opts.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.className = "opt-btn";
+      btn.textContent = `${letters[i]}. ${opt}`;
+      btn.onclick = () => checkQuiz(i, btn);
+      list.appendChild(btn);
+    });
+  }
+
+  function checkQuiz(choice, btn) {
+    const item = quizList[qIndex];
+    const btns = document.querySelectorAll("#quizOptions .opt-btn");
+    btns.forEach(b => b.disabled = true);
+
+    const fb = document.getElementById("quizFeedback");
+    if (choice === item.ans) {
+      btn.classList.add("correct");
+      qScore++;
+      fb.textContent = "Chính xác! " + item.exp;
+      fb.className = "feedback show ok";
+    } else {
+      btn.classList.add("incorrect");
+      btns[item.ans].classList.add("correct");
+      fb.textContent = "Chưa đúng. " + item.exp;
+      fb.className = "feedback show err";
+    }
+    document.getElementById("quizScore").textContent = `Điểm: ${qScore}`;
+    document.getElementById("quizNextBtn").style.display = "inline-block";
+  }
+
+  function nextQuiz() {
+    if (qIndex < quizList.length - 1) {
+      qIndex++;
+      renderQuiz();
+    } else {
+      document.getElementById("quizQuestion").textContent = `Hoàn thành! Bạn đạt ${qScore} / ${quizList.length} điểm.`;
+      document.getElementById("quizOptions").innerHTML = "";
+      document.getElementById("quizNextBtn").style.display = "none";
+      document.getElementById("quizFeedback").className = "feedback";
+    }
+  }
+
+  /* TYPING QUIZ */
+  let typeList = [];
+  let tIndex = 0;
+  let tScore = 0;
+
+  function initTyping() {
+    const base = currentUnit === "all" ? TYPING_BANK : TYPING_BANK.filter(t => t.unit === currentUnit);
+    typeList = shuffle(base.length ? base : TYPING_BANK);
+    tIndex = 0;
+    tScore = 0;
+    renderTyping();
+  }
+
+  function renderTyping() {
+    const item = typeList[tIndex];
+    document.getElementById("typeCounter").textContent = `Câu ${tIndex + 1} / ${typeList.length}`;
+    document.getElementById("typeScore").textContent = `Điểm: ${tScore}`;
+    document.getElementById("typeQuestion").textContent = `[${item.unit}] ${item.q}`;
+    document.getElementById("typeInput").value = "";
+    document.getElementById("typeInput").disabled = false;
+    document.getElementById("typeFeedback").className = "feedback";
+    document.getElementById("typeNextBtn").style.display = "none";
+  }
+
+  function checkTyping() {
+    const item = typeList[tIndex];
+    const val = document.getElementById("typeInput").value.trim().toLowerCase();
+    if (!val) return;
+    const fb = document.getElementById("typeFeedback");
+    document.getElementById("typeInput").disabled = true;
+
+    if (val === item.ans.toLowerCase()) {
+      tScore++;
+      fb.textContent = `Chính xác! Đáp án là "${item.ans}".`;
+      fb.className = "feedback show ok";
+    } else {
+      fb.textContent = `Chưa đúng. Đáp án đúng là: "${item.ans}".`;
+      fb.className = "feedback show err";
+    }
+    document.getElementById("typeScore").textContent = `Điểm: ${tScore}`;
+    document.getElementById("typeNextBtn").style.display = "inline-block";
+  }
+
+  function nextTyping() {
+    if (tIndex < typeList.length - 1) {
+      tIndex++;
+      renderTyping();
+    } else {
+      document.getElementById("typeQuestion").textContent = `Hoàn thành! Bạn gõ đúng ${tScore} / ${typeList.length} câu.`;
+      document.getElementById("typeNextBtn").style.display = "none";
+      document.getElementById("typeFeedback").className = "feedback";
+    }
+  }
+
+  // Init
+  updateGlobalStats();
+  renderFlashcard();
+  initMatching();
+  initQuiz();
+  initTyping();
+</script>
+</body>
+</html>
