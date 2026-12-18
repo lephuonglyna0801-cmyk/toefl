@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Global Success 6 – Đầy Đủ Các Dạng Bài</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --secondary: #06b6d4;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: white;
+      padding: 22px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.94rem;
+      opacity: 0.95;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 2px solid transparent;
+      padding: 12px 6px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      background: #eef2ff;
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Cards & Quiz */
+    .section-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .q-item {
+      padding: 16px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .q-item:last-child { border-bottom: none; }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .q-text u {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--primary);
+      font-weight: 800;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border: 2px solid var(--border);
+      background: white;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f5f3ff;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: #eef2ff;
+      font-weight: 600;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opt-btn.incorrect {
+      border-color: var(--danger);
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .explain {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.89rem;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .explain.show { display: block; }
+    .explain.ok { background: #ecfdf5; color: #065f46; border-left: 4px solid var(--success); }
+    .explain.err { background: #fef2f2; color: #991b1b; border-left: 4px solid var(--danger); }
+
+    .text-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 10px 12px;
+      font-size: 0.98rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .text-input:focus { border-color: var(--primary); }
+    .text-input.correct { border-color: var(--success); background: #ecfdf5; }
+    .text-input.incorrect { border-color: var(--danger); background: #fef2f2; }
+
+    .btn {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-outline { background: white; border: 1px solid var(--border); color: var(--text); }
+
+    .timer-box {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .score-banner {
+      display: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 16px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .score-banner.show { display: block; }
+
+    .action-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 720px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Bộ Đề Ôn Thi Global Success 6 (Units 1–6)</h1>
+  <p>Tổng hợp đầy đủ 5 dạng bài tập hay ra thi • Chấm điểm & Giải thích chi tiết</p>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('pronun', this)">1. Phát âm</button>
+    <button class="tab-btn" onclick="switchTab('grammar', this)">2. Trắc nghiệm</button>
+    <button class="tab-btn" onclick="switchTab('error', this)">3. Sửa lỗi sai</button>
+    <button class="tab-btn" onclick="switchTab('fill', this)">4. Chia ĐT / Điền từ</button>
+    <button class="tab-btn" onclick="switchTab('mock', this)">5. Đề thi thử (15')</button>
+  </div>
+
+  <!-- TAB 1: PRONUNCIATION -->
+  <section id="panel-pronun" class="panel active">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">Dạng 1: Chọn từ có phần gạch chân phát âm khác</div>
+        <span class="badge" id="score-pronun">Điểm: 0 / 0</span>
+      </div>
+      <div id="list-pronun"></div>
+      <div class="action-bar">
+        <button class="btn btn-outline" onclick="renderMCQ('pronun', PRONUN_DATA)">🔄 Làm lại</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: GRAMMAR MCQ -->
+  <section id="panel-grammar" class="panel">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">Dạng 2: Trắc nghiệm Ngữ pháp trọng tâm</div>
+        <span class="badge" id="score-grammar">Điểm: 0 / 0</span>
+      </div>
+      <div id="list-grammar"></div>
+      <div class="action-bar">
+        <button class="btn btn-outline" onclick="renderMCQ('grammar', GRAMMAR_DATA)">🔄 Làm lại</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ERROR CORRECTION -->
+  <section id="panel-error" class="panel">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">Dạng 3: Tìm lỗi sai trong câu (Hay ra thi!)</div>
+        <span class="badge" id="score-error">Điểm: 0 / 0</span>
+      </div>
+      <div id="list-error"></div>
+      <div class="action-bar">
+        <button class="btn btn-outline" onclick="renderMCQ('error', ERROR_DATA)">🔄 Làm lại</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: FILL IN THE BLANK -->
+  <section id="panel-fill" class="panel">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">Dạng 4: Chia động từ / Điền từ thích hợp</div>
+        <span class="badge" id="score-fill">Điểm: 0 / 0</span>
+      </div>
+      <div id="list-fill"></div>
+      <div class="action-bar">
+        <button class="btn btn-success" onclick="checkAllFill()">✅ Chấm điểm tất cả</button>
+        <button class="btn btn-outline" onclick="renderFill()">🔄 Làm lại</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: MOCK TEST -->
+  <section id="panel-mock" class="panel">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">Dạng 5: Đề thi thử tổng hợp (15 câu ngẫu nhiên)</div>
+        <div class="timer-box" id="mockTimer">⏱ 15:00</div>
+      </div>
+      <div class="score-banner" id="mockBanner"></div>
+      <div id="list-mock"></div>
+      <div class="action-bar">
+        <button class="btn btn-primary" id="mockSubmitBtn" onclick="submitMock()">📝 Nộp bài & Xem điểm</button>
+        <button class="btn btn-outline" onclick="initMock()">🔄 Tạo đề thi mới</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // DẠNG 1: PHÁT ÂM (Units 1-6)
+  const PRONUN_DATA = [
+    { unit: "Unit 1 (/ɑː/ & /ʌ/)", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["c<u>ar</u>", "st<u>ar</u>t", "l<u>u</u>nch", "p<u>ar</u>k"], ans: 2, exp: "'lunch' đọc là /ʌ/ (âm ă ngắn), các từ còn lại đọc là /ɑː/ (âm a dài)." },
+    { unit: "Unit 1 (/ɑː/ & /ʌ/)", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["s<u>u</u>n", "c<u>u</u>p", "b<u>u</u>s", "cl<u>a</u>ss"], ans: 3, exp: "'class' đọc là /ɑː/, các từ còn lại đọc là /ʌ/." },
+    { unit: "Unit 2 (/s/ & /z/)", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["lamp<u>s</u>", "sink<u>s</u>", "room<u>s</u>", "flat<u>s</u>"], ans: 2, exp: "'rooms' có âm cuối là /m/ (hữu thanh) nên -s đọc là /z/. Các từ còn lại đọc là /s/." },
+    { unit: "Unit 3 (/b/ & /p/)", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["<u>b</u>ook", "<u>p</u>en", "<u>b</u>ag", "<u>b</u>ig"], ans: 1, exp: "'pen' bắt đầu bằng âm /p/ (vô thanh), các từ còn lại bắt đầu bằng /b/ (hữu thanh)." },
+    { unit: "Unit 4 (/ɪ/ & /iː/)", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["s<u>i</u>t", "f<u>i</u>sh", "str<u>ee</u>t", "b<u>i</u>g"], ans: 2, exp: "'street' đọc là /iː/ (nguyên âm dài), các từ còn lại đọc là /ɪ/ (nguyên âm ngắn)." },
+    { unit: "Unit 4 (/ɪ/ & /iː/)", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["ch<u>ea</u>p", "p<u>ea</u>ceful", "t<u>ea</u>m", "h<u>i</u>storic"], ans: 3, exp: "'historic' có âm /ɪ/, các từ còn lại có âm /iː/." },
+    { unit: "Unit 5 (/t/ & /d/)", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["<u>t</u>ree", "<u>t</u>able", "<u>d</u>esert", "<u>t</u>our"], ans: 2, exp: "'desert' bắt đầu bằng âm /d/, các từ còn lại bắt đầu bằng âm /t/." },
+    { unit: "Unit 6 (/s/ & /ʃ/)", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["<u>s</u>hop", "<u>sh</u>e", "<u>s</u>pring", "<u>s</u>ugar"], ans: 2, exp: "'spring' bắt đầu bằng âm /s/, các từ còn lại bắt đầu bằng âm /ʃ/." }
+  ];
+
+  // DẠNG 2: TRẮC NGHIỆM NGỮ PHÁP
+  const GRAMMAR_DATA = [
+    { unit: "Unit 1", q: "She ______ to school by bike every day.", opts: ["go", "goes", "going", "is go"], ans: 1, exp: "Thì hiện tại đơn với chủ ngữ 'She' (ngôi thứ 3 số ít), động từ tận cùng -o thêm -es → goes." },
+    { unit: "Unit 1", q: "She is ______ friendly to her classmates.", opts: ["always is", "is always", "always", "do always"], ans: 2, exp: "Trạng từ tần suất đứng SAU động từ to be (is): She is always friendly." },
+    { unit: "Unit 1", q: "______ do you play badminton? – Twice a week.", opts: ["How many", "How much", "How often", "What time"], ans: 2, exp: "Câu trả lời 'Twice a week' chỉ tần suất nên dùng câu hỏi 'How often'." },
+    { unit: "Unit 2", q: "This is my ______ bedroom.", opts: ["parents's", "parents'", "parent's", "parents"], ans: 1, exp: "Danh từ số nhiều kết thúc bằng -s ('parents') khi tạo sở hữu cách chỉ cần thêm dấu nháy đơn (')." },
+    { unit: "Unit 2", q: "The cat is ______ the sofa and the table.", opts: ["in", "on", "between", "behind"], ans: 2, exp: "Cấu trúc 'between A and B' nghĩa là ở giữa hai vật." },
+    { unit: "Unit 2", q: "Where are your books? – ______ in my schoolbag.", opts: ["It's", "They're", "There is", "He's"], ans: 1, exp: "'your books' là danh từ số nhiều nên đại từ thay thế là 'They're'." },
+    { unit: "Unit 3", q: "Look! They ______ football in the yard now.", opts: ["play", "plays", "are playing", "is playing"], ans: 2, exp: "Dấu hiệu 'Look!' và 'now' → dùng thì hiện tại tiếp diễn: are playing." },
+    { unit: "Unit 3", q: "He ______ tennis every Sunday, but now he ______ a book.", opts: ["plays / is reading", "is playing / reads", "play / reads", "plays / reads"], ans: 0, exp: "Vế 1 có 'every Sunday' (thói quen) → HT đơn (plays); vế 2 có 'now' → HT tiếp diễn (is reading)." },
+    { unit: "Unit 4", q: "This street is ______ than that one.", opts: ["more long", "longer", "more longer", "long"], ans: 1, exp: "'long' là tính từ ngắn nên dạng so sánh hơn là 'longer than'." },
+    { unit: "Unit 4", q: "This neighbourhood is ______ than the city centre.", opts: ["peacefuler", "more peaceful", "peaceful", "most peaceful"], ans: 1, exp: "'peaceful' là tính từ dài nên so sánh hơn là 'more peaceful than'." },
+    { unit: "Unit 4", q: "The countryside is usually ______ than the city.", opts: ["more quiet", "quieter", "quiet", "quietter"], ans: 1, exp: "Trong cách học cơ bản, 'quiet' chuyển sang so sánh hơn là 'quieter'." },
+    { unit: "Unit 5", q: "______ water do we need for the trip?", opts: ["How many", "How much", "How often", "How long"], ans: 1, exp: "'water' là danh từ không đếm được nên phải hỏi bằng 'How much'." },
+    { unit: "Unit 5", q: "You ______ follow the guide in the cave.", opts: ["must to", "must", "mustn't", "mustn't to"], ans: 1, exp: "Cấu trúc bắt buộc: S + must + V nguyên mẫu (không có 'to')." },
+    { unit: "Unit 5", q: "You ______ drop litter in the natural wonder.", opts: ["must", "mustn't", "don't must", "mustn't to"], ans: 1, exp: "'mustn't + V' nghĩa là cấm, không được phép làm." },
+    { unit: "Unit 6", q: "You ______ visit your grandparents at Tet.", opts: ["should to", "should", "shouldn't to", "are should"], ans: 1, exp: "Lời khuyên: S + should + V nguyên mẫu (không có 'to')." },
+    { unit: "Unit 6", q: "We don't have ______ rice left.", opts: ["some", "any", "a", "an"], ans: 1, exp: "Trong câu phủ định cơ bản, dùng 'any' với danh từ đếm được số nhiều hoặc không đếm được." },
+    { unit: "Unit 6", q: "Would you like ______ tea?", opts: ["any", "some", "many", "a"], ans: 1, exp: "Dùng 'some' trong lời mời / đề nghị lịch sự." }
+  ];
+
+  // DẠNG 3: TÌM LỖI SAI
+  const ERROR_DATA = [
+    { unit: "Unit 1", q: "Tìm lỗi sai: Does <u>he</u> <u>likes</u> <u>music</u>?", opts: ["he", "likes", "music", "Không có lỗi"], ans: 1, exp: "Sai ở 'likes' → sửa thành 'like' (sau Does dùng V nguyên mẫu)." },
+    { unit: "Unit 1", q: "Tìm lỗi sai: I <u>am</u> <u>usually</u> <u>go</u> to school by bus.", opts: ["am", "usually", "go", "Không có lỗi"], ans: 0, exp: "Thừa 'am' → câu đúng là 'I usually go to school by bus.'." },
+    { unit: "Unit 1", q: "Tìm lỗi sai: She <u>always</u> <u>is</u> <u>happy</u> at school.", opts: ["always", "is", "happy", "Không có lỗi"], ans: 0, exp: "Trạng từ tần suất đứng sau to be → sửa thành 'She is always happy'." },
+    { unit: "Unit 2", q: "Tìm lỗi sai: This is my <u>parents's</u> <u>room</u> on the second <u>floor</u>.", opts: ["parents's", "room", "floor", "Không có lỗi"], ans: 0, exp: "Sai ở 'parents's' → sửa thành 'parents'' (số nhiều có -s chỉ thêm dấu nháy đơn)." },
+    { unit: "Unit 2", q: "Tìm lỗi sai: The cat is <u>between</u> <u>the</u> <u>sofa</u>.", opts: ["between", "the", "sofa", "Thiếu 'and + vật thứ 2'"], ans: 3, exp: "'between' phải dùng với hai vật/người, ví dụ: 'between the sofa and the table'." },
+    { unit: "Unit 3", q: "Tìm lỗi sai: <u>They</u> are <u>play</u> football <u>now</u>.", opts: ["They", "play", "now", "Không có lỗi"], ans: 1, exp: "Sai ở 'play' → sửa thành 'playing' (am/is/are + V-ing)." },
+    { unit: "Unit 3", q: "Tìm lỗi sai: I <u>am</u> <u>liking</u> this <u>song</u> very much.", opts: ["am", "liking", "song", "Không có lỗi"], ans: 1, exp: "Động từ chỉ trạng thái 'like' thường không chia ở tiếp diễn → 'I like this song.'." },
+    { unit: "Unit 4", q: "Tìm lỗi sai: This shop is <u>more</u> <u>cheaper</u> than <u>that one</u>.", opts: ["more", "cheaper", "that one", "Không có lỗi"], ans: 0, exp: "Thừa 'more' → chỉ cần 'cheaper than that one'." },
+    { unit: "Unit 4", q: "Tìm lỗi sai: Ha Long Bay is <u>beautifuler</u> <u>than</u> many other <u>places</u>.", opts: ["beautifuler", "than", "places", "Không có lỗi"], ans: 0, exp: "'beautiful' là tính từ dài → sửa thành 'more beautiful'." },
+    { unit: "Unit 5", q: "Tìm lỗi sai: How <u>many</u> <u>water</u> do we <u>need</u>?", opts: ["many", "water", "need", "Không có lỗi"], ans: 0, exp: "Sai ở 'many' → sửa thành 'much' (water là danh từ không đếm được)." },
+    { unit: "Unit 5", q: "Tìm lỗi sai: You <u>must</u> <u>to</u> wear a <u>helmet</u>.", opts: ["must", "to", "helmet", "Không có lỗi"], ans: 1, exp: "Thừa 'to' → sau must/mustn't dùng động từ nguyên mẫu không 'to'." },
+    { unit: "Unit 6", q: "Tìm lỗi sai: You <u>should</u> <u>to</u> help your <u>parents</u> before Tet.", opts: ["should", "to", "parents", "Không có lỗi"], ans: 1, exp: "Thừa 'to' → sửa thành 'You should help your parents.'." },
+    { unit: "Unit 6", q: "Tìm lỗi sai: We <u>don't</u> have <u>some</u> <u>flowers</u> yet.", opts: ["don't", "some", "flowers", "Không có lỗi"], ans: 1, exp: "Sai ở 'some' → câu phủ định dùng 'any'." }
+  ];
+
+  // DẠNG 4: CHIA ĐỘNG TỪ / ĐIỀN TỪ
+  const FILL_DATA = [
+    { unit: "Unit 1", q: "She (go) ______ to school by bike.", ans: ["goes"], exp: "Thì hiện tại đơn với chủ ngữ 'She' → goes." },
+    { unit: "Unit 1", q: "They (not / play) ______ football on Monday.", ans: ["don't play", "do not play"], exp: "Phủ định HT đơn với 'They' → don't play." },
+    { unit: "Unit 2", q: "Sở hữu cách: Những quyển sách của trẻ em → ______ books.", ans: ["children's"], exp: "Danh từ số nhiều bất quy tắc không có -s ('children') thêm 's → children's." },
+    { unit: "Unit 3", q: "Thêm -ing đúng quy tắc: write → ______", ans: ["writing"], exp: "Động từ tận cùng -e bỏ e rồi thêm -ing → writing." },
+    { unit: "Unit 3", q: "Thêm -ing đúng quy tắc: run → ______", ans: ["running"], exp: "Phụ âm-nguyên âm-phụ âm gấp đôi phụ âm cuối → running." },
+    { unit: "Unit 4", q: "So sánh hơn của 'good': ______", ans: ["better"], exp: "Bất quy tắc: good → better." },
+    { unit: "Unit 4", q: "So sánh hơn của 'bad': ______", ans: ["worse"], exp: "Bất quy tắc: bad → worse." },
+    { unit: "Unit 5", q: "How ______ caves are there in the bay?", ans: ["many"], exp: "'caves' là danh từ đếm được số nhiều → dùng 'many'." },
+    { unit: "Unit 5", q: "You ______ litter. (dạng rút gọn của must not)", ans: ["mustn't"], exp: "Cấm/không được phép: mustn't." },
+    { unit: "Unit 6", q: "Do you have ______ questions?", ans: ["any"], exp: "Câu hỏi thông thường dùng 'any'." },
+    { unit: "Unit 6", q: "What ______ you do before Tet? – I should clean my house.", ans: ["should"], exp: "Dùng 'should' để hỏi/đưa ra lời khuyên." }
+  ];
+
+  // CHUYỂN TAB
+  function switchTab(name, btn) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + name).classList.add("active");
+  }
+
+  // RENDER MCQ CHO TAB 1, 2, 3
+  const scores = { pronun: 0, grammar: 0, error: 0 };
+
+  function renderMCQ(key, data) {
+    scores[key] = 0;
+    document.getElementById(`score-${key}`).textContent = `Điểm: 0 / ${data.length}`;
+    const container = document.getElementById(`list-${key}`);
+    container.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+
+    data.forEach((item, idx) => {
+      const div = document.createElement("div");
+      div.className = "q-item";
+      div.innerHTML = `
+        <span class="badge">${item.unit}</span>
+        <div class="q-text">Câu ${idx + 1}: ${item.q}</div>
+        <div class="options-grid" id="${key}-opts-${idx}"></div>
+        <div class="explain" id="${key}-exp-${idx}"></div>
+      `;
+      container.appendChild(div);
+
+      const optsDiv = div.querySelector(`#${key}-opts-${idx}`);
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.innerHTML = `<strong>${letters[i]}.</strong> ${opt}`;
+        b.onclick = () => {
+          const allBtns = optsDiv.querySelectorAll(".opt-btn");
+          allBtns.forEach(x => x.disabled = true);
+          const exp = document.getElementById(`${key}-exp-${idx}`);
+          if (i === item.ans) {
+            b.classList.add("correct");
+            scores[key]++;
+            exp.className = "explain show ok";
+            exp.textContent = "✅ Chính xác! " + item.exp;
+          } else {
+            b.classList.add("incorrect");
+            allBtns[item.ans].classList.add("correct");
+            exp.className = "explain show err";
+            exp.textContent = "❌ Chưa đúng. " + item.exp;
+          }
+          document.getElementById(`score-${key}`).textContent = `Điểm: ${scores[key]} / ${data.length}`;
+        };
+        optsDiv.appendChild(b);
+      });
+    });
+  }
+
+  // RENDER DẠNG 4: ĐIỀN TỪ
+  function renderFill() {
+    document.getElementById("score-fill").textContent = `Điểm: 0 / ${FILL_DATA.length}`;
+    const container = document.getElementById("list-fill");
+    container.innerHTML = "";
+    FILL_DATA.forEach((item, idx) => {
+      const div = document.createElement("div");
+      div.className = "q-item";
+      div.innerHTML = `
+        <span class="badge">${item.unit}</span>
+        <div class="q-text">Câu ${idx + 1}: ${item.q}</div>
+        <input type="text" class="text-input" id="fill-in-${idx}" placeholder="Nhập đáp án..." />
+        <div class="explain" id="fill-exp-${idx}"></div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function checkAllFill() {
+    let score = 0;
+    FILL_DATA.forEach((item, idx) => {
+      const inp = document.getElementById(`fill-in-${idx}`);
+      const exp = document.getElementById(`fill-exp-${idx}`);
+      const val = inp.value.trim().toLowerCase().replace(/\s+/g, " ");
+      const isOk = item.ans.includes(val);
+      inp.classList.remove("correct", "incorrect");
+      if (isOk) {
+        score++;
+        inp.classList.add("correct");
+        exp.className = "explain show ok";
+        exp.textContent = `✅ Đúng rồi! ${item.exp}`;
+      } else {
+        inp.classList.add("incorrect");
+        exp.className = "explain show err";
+        exp.textContent = `❌ Đáp án đúng: "${item.ans[0]}". ${item.exp}`;
+      }
+    });
+    document.getElementById("score-fill").textContent = `Điểm: ${score} / ${FILL_DATA.length}`;
+  }
+
+  // DẠNG 5: ĐỀ THI THỬ 15 PHÚT
+  let mockList = [];
+  let mockChoices = {};
+  let timerInterval = null;
+  let timeLeft = 900;
+
+  function shuffle(arr) {
+    return [...arr].sort(() => Math.random() - 0.5);
+  }
+
+  function initMock() {
+    clearInterval(timerInterval);
+    timeLeft = 900;
+    mockChoices = {};
+    document.getElementById("mockBanner").className = "score-banner";
+    document.getElementById("mockSubmitBtn").disabled = false;
+
+    const pool = [...PRONUN_DATA, ...GRAMMAR_DATA, ...ERROR_DATA];
+    mockList = shuffle(pool).slice(0, 15);
+    const container = document.getElementById("list-mock");
+    container.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+
+    mockList.forEach((item, idx) => {
+      const div = document.createElement("div");
+      div.className = "q-item";
+      div.innerHTML = `
+        <span class="badge">${item.unit}</span>
+        <div class="q-text">Câu ${idx + 1}: ${item.q}</div>
+        <div class="options-grid" id="mock-opts-${idx}"></div>
+        <div class="explain" id="mock-exp-${idx}"></div>
+      `;
+      container.appendChild(div);
+
+      const optsDiv = div.querySelector(`#mock-opts-${idx}`);
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.innerHTML = `<strong>${letters[i]}.</strong> ${opt}`;
+        b.onclick = () => {
+          optsDiv.querySelectorAll(".opt-btn").forEach(x => x.classList.remove("selected"));
+          b.classList.add("selected");
+          mockChoices[idx] = i;
+        };
+        optsDiv.appendChild(b);
+      });
+    });
+
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      updateTimerDisplay();
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        submitMock();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+    const s = String(timeLeft % 60).padStart(2, "0");
+    document.getElementById("mockTimer").textContent = `⏱ ${m}:${s}`;
+  }
+
+  function submitMock() {
+    clearInterval(timerInterval);
+    document.getElementById("mockSubmitBtn").disabled = true;
+    let score = 0;
+
+    mockList.forEach((item, idx) => {
+      const optsDiv = document.getElementById(`mock-opts-${idx}`);
+      const btns = optsDiv.querySelectorAll(".opt-btn");
+      btns.forEach(b => b.disabled = true);
+      const exp = document.getElementById(`mock-exp-${idx}`);
+      const choice = mockChoices[idx];
+
+      if (choice === item.ans) {
+        score++;
+        btns[choice].classList.remove("selected");
+        btns[choice].classList.add("correct");
+        exp.className = "explain show ok";
+        exp.textContent = "✅ Chính xác! " + item.exp;
+      } else {
+        if (choice !== undefined) {
+          btns[choice].classList.remove("selected");
+          btns[choice].classList.add("incorrect");
+        }
+        btns[item.ans].classList.add("correct");
+        exp.className = "explain show err";
+        exp.textContent = "❌ Chưa đúng. " + item.exp;
+      }
+    });
+
+    const mark10 = ((score / mockList.length) * 10).toFixed(1);
+    const banner = document.getElementById("mockBanner");
+    banner.textContent = `🎉 Kết quả: ${score} / ${mockList.length} câu đúng (${mark10} / 10 điểm)`;
+    banner.classList.add("show");
+    banner.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  // KHỞI TẠO
+  renderMCQ("pronun", PRONUN_DATA);
+  renderMCQ("grammar", GRAMMAR_DATA);
+  renderMCQ("error", ERROR_DATA);
+  renderFill();
+  initMock();
+</script>
+</body>
+</html>
